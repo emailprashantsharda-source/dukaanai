@@ -176,6 +176,36 @@ article.post{padding-top:40px;padding-bottom:24px}
 </style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
+<style id="hn-cta-css">.hn-magnet{margin:32px 0;padding:22px;border:1.5px solid var(--y-border,#F2D98A);border-radius:16px;background:linear-gradient(180deg,#FFFBEE 0%,#fff 100%)}
+.hn-magnet .hn-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFE9A8;border-radius:999px;padding:3px 10px}
+.hn-magnet h2,.hn-magnet h3{margin:10px 0 6px;font-size:21px;line-height:1.25}
+.hn-magnet p{margin:0 0 12px}
+.hn-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.hn-form input[type=tel]{flex:1 1 190px;min-width:0;padding:12px 14px;font-size:16px;border:1.5px solid #D9D2C3;border-radius:12px;font-family:inherit;background:#fff}
+.hn-form input[type=tel]:focus{outline:2px solid #FFC043;border-color:#FFC043}
+.hn-form button{flex:0 0 auto;padding:12px 20px;font-size:15px;font-weight:700;color:#fff;background:#000;border:0;border-radius:999px;cursor:pointer;font-family:inherit}
+.hn-form button[disabled]{opacity:.6;cursor:wait}
+.hn-fine{margin:10px 0 0!important;font-size:12.5px;color:#6b6b6b}
+.hn-fine a{color:inherit}
+.hn-err{display:none;margin:8px 0 0;font-size:13.5px;color:#B3261E}
+.hn-ok{display:none;margin:0;padding:12px 14px;border-radius:12px;background:#E6F4EA;color:#14532D;font-weight:600}
+.hn-ok a{color:#14532D}
+.hn-inline-cta{margin:30px 0;padding:18px 20px;border-left:4px solid #FFC043;background:#FFFBEE;border-radius:0 14px 14px 0}
+.hn-inline-cta h3{margin:0 0 4px;font-size:18px}
+.hn-inline-cta p{margin:0 0 10px}
+.hn-inline-cta .hn-row{display:flex;gap:10px;flex-wrap:wrap}
+.hn-btn{display:inline-block;padding:10px 18px;font-size:14.5px;font-weight:700;border-radius:999px;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid #000}
+.post a.hn-btn,.post .hn-sticky a{text-decoration:none}
+.hn-btn-fill{background:#000;color:#fff}
+.hn-btn-line{background:#fff;color:#000}
+.cta .hn-form{margin-top:14px}
+.cta .hn-alt{margin:12px 0 0;font-size:14px}
+.hn-sticky{position:fixed;left:12px;right:84px;bottom:14px;z-index:9990;display:none;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:#2B1810;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}
+.hn-sticky.hn-on{display:flex}
+.hn-sticky a{flex:0 0 auto;padding:8px 14px;font-weight:700;color:#2B1810;background:#FFC043;border-radius:999px;text-decoration:none;white-space:nowrap}
+.hn-sticky button{flex:0 0 auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.7;padding:2px 4px}
+@media(min-width:760px){.hn-sticky{display:none!important}}</style>
+<script src="/hn-blog-cta.js" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -204,6 +234,20 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>To see how food costing influences menu pricing, consider this: Suppose you have a dish that costs ₹150 to prepare, including all ingredients. If you want to achieve a profit margin, you might price the dish at ₹250. This price covers the cost of ingredients and contributes to other expenses like rent and salaries.</p>
 <p>By regularly reviewing food costs, you can adjust menu prices as needed. If ingredient prices rise, you may need to increase your menu prices to maintain profitability. Conversely, if you find a cheaper supplier, you can lower your costs and either keep prices the same for better margins or offer promotions to attract more customers.</p>
 <p>In summary, understanding food costing helps you manage your restaurant effectively, ensuring you set prices that support your business goals.</p>
+<!-- HN_BLOG_CTA_START -->
+<aside class="hn-magnet" id="free-template" data-hn-block="magnet">
+    <span class="hn-badge">Free template</span>
+    <h3>Free recipe and food costing sheet (Excel)</h3>
+    <p>Cost any dish or bake. Get the cost per portion, the price for your target food cost and your profit.</p>
+    <form class="hn-form" data-kind="magnet" data-slug="food-costing" data-cat="restaurant" data-file="/tools/recipe-costing-excel.xlsx" data-lang="en" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Your mobile number" aria-label="Your mobile number" required>
+      <button type="submit">Send me the free sheet</button>
+    </form>
+    <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
+    <p class="hn-ok" role="status" data-file="/tools/recipe-costing-excel.xlsx">Thanks! Your download is starting. <a href="/tools/recipe-costing-excel.xlsx" download>Not starting? Download here</a></p>
+    <p class="hn-fine">We will also message you on WhatsApp with tips. No spam. Privacy: <a href="/legal/privacy.html">Privacy</a></p>
+  </aside>
+<!-- HN_BLOG_CTA_END -->
 <h2>Components of Food Costing</h2>
 <p>Understanding the components of food costing is essential for running a successful restaurant. Food costing involves both direct and indirect costs.</p>
 <p><strong>Direct costs</strong> are the expenses related to ingredients. This includes the price of vegetables, meats, spices, and other items used in your dishes. For example, if you use ₹100 worth of chicken, ₹50 worth of vegetables, and ₹20 in spices for a single dish, your direct cost for that dish is ₹170.</p>
@@ -243,6 +287,11 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>Using a POS system like HisaabNow also ensures accurate billing. When customers pay, the system updates your sales data and profit margins in real time. This helps you keep a close eye on your financial performance, allowing for better decision-making.</p>
 
 <p>In summary, leveraging technology not only streamlines food costing but also enhances overall operational efficiency in your restaurant.</p>
+<aside class="hn-inline-cta" data-hn-block="inline">
+    <h3>See the profit on every dish you sell</h3>
+    <p>HisaabNow shows dish-level margins with GST billing, so you know what each item on your menu earns.</p>
+    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/restaurant-pos" data-hn-cta="inline_trial">See how it works</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">Chat with us</button></div>
+  </aside>
 <h2>Understanding GST and Food Costing</h2>
 <p></p><p></p><p>When calculating food costs, it’s important to factor in GST. This helps ensure you are pricing your dishes correctly to cover costs and maintain profitability. If you don’t account for GST in your pricing strategy, you might end up with lower profit margins than expected.</p><p></p><p></p>
 
@@ -283,12 +332,19 @@ article.post{padding-top:40px;padding-bottom:24px}
     </ul>
   </aside>
   <aside class="cta">
-    <h2>Run your shop on HisaabNow</h2>
-    <p>GST billing, stock and real profit on every sale — in English or Hindi. Start with a 7-day free trial.</p>
-    <a class="btn" href="/restaurant-pos">Try HisaabNow free</a>
+    <h2>Want this done for you automatically?</h2>
+    <p>HisaabNow does the billing, GST and profit tracking for your shop. Leave your number and we will show you how, or start your free trial yourself.</p>
+    <form class="hn-form" data-kind="callback" data-slug="food-costing" data-cat="restaurant" data-lang="en" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Your mobile number" aria-label="Your mobile number" required>
+      <button type="submit">Call me for a free demo</button>
+    </form>
+    <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
+    <p class="hn-ok" role="status">Thanks! Our team will contact you on this number.</p>
+    <p class="hn-alt">or <a href="/restaurant-pos" data-hn-cta="end_trial">Start free trial</a></p>
   </aside>
 </article>
 </main>
+<div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="Free template"><span>Free recipe and food costing sheet (Excel)</span><a href="#free-template">Get it</a><button type="button" aria-label="Close">×</button></div>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>© 2026 HisaabNow · Made in India 🇮🇳</div>

@@ -193,6 +193,36 @@ article.post{padding-top:40px;padding-bottom:24px}
 </style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
+<style id="hn-cta-css">.hn-magnet{margin:32px 0;padding:22px;border:1.5px solid var(--y-border,#F2D98A);border-radius:16px;background:linear-gradient(180deg,#FFFBEE 0%,#fff 100%)}
+.hn-magnet .hn-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFE9A8;border-radius:999px;padding:3px 10px}
+.hn-magnet h2,.hn-magnet h3{margin:10px 0 6px;font-size:21px;line-height:1.25}
+.hn-magnet p{margin:0 0 12px}
+.hn-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.hn-form input[type=tel]{flex:1 1 190px;min-width:0;padding:12px 14px;font-size:16px;border:1.5px solid #D9D2C3;border-radius:12px;font-family:inherit;background:#fff}
+.hn-form input[type=tel]:focus{outline:2px solid #FFC043;border-color:#FFC043}
+.hn-form button{flex:0 0 auto;padding:12px 20px;font-size:15px;font-weight:700;color:#fff;background:#000;border:0;border-radius:999px;cursor:pointer;font-family:inherit}
+.hn-form button[disabled]{opacity:.6;cursor:wait}
+.hn-fine{margin:10px 0 0!important;font-size:12.5px;color:#6b6b6b}
+.hn-fine a{color:inherit}
+.hn-err{display:none;margin:8px 0 0;font-size:13.5px;color:#B3261E}
+.hn-ok{display:none;margin:0;padding:12px 14px;border-radius:12px;background:#E6F4EA;color:#14532D;font-weight:600}
+.hn-ok a{color:#14532D}
+.hn-inline-cta{margin:30px 0;padding:18px 20px;border-left:4px solid #FFC043;background:#FFFBEE;border-radius:0 14px 14px 0}
+.hn-inline-cta h3{margin:0 0 4px;font-size:18px}
+.hn-inline-cta p{margin:0 0 10px}
+.hn-inline-cta .hn-row{display:flex;gap:10px;flex-wrap:wrap}
+.hn-btn{display:inline-block;padding:10px 18px;font-size:14.5px;font-weight:700;border-radius:999px;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid #000}
+.post a.hn-btn,.post .hn-sticky a{text-decoration:none}
+.hn-btn-fill{background:#000;color:#fff}
+.hn-btn-line{background:#fff;color:#000}
+.cta .hn-form{margin-top:14px}
+.cta .hn-alt{margin:12px 0 0;font-size:14px}
+.hn-sticky{position:fixed;left:12px;right:84px;bottom:14px;z-index:9990;display:none;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:#2B1810;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}
+.hn-sticky.hn-on{display:flex}
+.hn-sticky a{flex:0 0 auto;padding:8px 14px;font-weight:700;color:#2B1810;background:#FFC043;border-radius:999px;text-decoration:none;white-space:nowrap}
+.hn-sticky button{flex:0 0 auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.7;padding:2px 4px}
+@media(min-width:760px){.hn-sticky{display:none!important}}</style>
+<script src="/hn-blog-cta.js" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -223,6 +253,20 @@ article.post{padding-top:40px;padding-bottom:24px}
 
 <p>A kirana also has strengths that larger retailers find hard to copy. You can buy from nearby wholesalers or farmers for fresher stock, know your regular customers and stock what they ask for, and offer small conveniences such as home delivery and UPI payments. Decide which of these you will lean on, because it becomes your unique selling point in the next section.</p>
 
+<!-- HN_BLOG_CTA_START -->
+<aside class="hn-magnet" id="free-template" data-hn-block="magnet">
+    <span class="hn-badge">Free template</span>
+    <h3>Free kirana store plan and break-even sheet (Excel)</h3>
+    <p>Put in your rent, stock and margin. See your break-even sales, monthly profit and how long to earn back your set-up money.</p>
+    <form class="hn-form" data-kind="magnet" data-slug="kirana-store-business-plan" data-cat="kirana" data-file="/tools/kirana-store-business-plan-excel.xlsx" data-lang="en" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Your mobile number" aria-label="Your mobile number" required>
+      <button type="submit">Send me the free sheet</button>
+    </form>
+    <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
+    <p class="hn-ok" role="status" data-file="/tools/kirana-store-business-plan-excel.xlsx">Thanks! Your download is starting. <a href="/tools/kirana-store-business-plan-excel.xlsx" download>Not starting? Download here</a></p>
+    <p class="hn-fine">We will also message you on WhatsApp with tips. No spam. Privacy: <a href="/legal/privacy.html">Privacy</a></p>
+  </aside>
+<!-- HN_BLOG_CTA_END -->
 <h2>Defining Your Business Goals</h2>
 <p>Next, identify your unique selling proposition (USP). This is what sets your store apart from competitors. Maybe you offer organic products, home delivery, or exceptional customer service. Clearly defining your USP helps you focus your marketing efforts and attract the right customers.</p>
 
@@ -257,6 +301,11 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>Additionally, using a system that tracks expiry dates can be particularly beneficial for perishable items. This way, you can manage your stock more efficiently and reduce waste.</p>
 
 <p>By leveraging technology for inventory management, you can streamline operations, save time, and ultimately improve your store’s profitability.</p>
+<aside class="hn-inline-cta" data-hn-block="inline">
+    <h3>Know the real margin on every item in your kirana</h3>
+    <p>HisaabNow gives you barcode billing, udhaar tracking with WhatsApp reminders and the profit on every item.</p>
+    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/kirana-billing-app" data-hn-cta="inline_trial">See how it works</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">Chat with us</button></div>
+  </aside>
 <h2>Utilizing Technology for Efficiency</h2>
 <p>A billing or POS app is the most useful technology for a small shop. This app simplifies transactions, allowing you to generate bills quickly and accurately. No more manual calculations or long queues at the checkout. With just a few taps, you can complete a sale, making the shopping experience pleasant for your customers.</p>
 
@@ -297,12 +346,19 @@ article.post{padding-top:40px;padding-bottom:24px}
     </ul>
   </aside>
   <aside class="cta">
-    <h2>Run your shop on HisaabNow</h2>
-    <p>GST billing, stock and real profit on every sale — in English or Hindi. Start with a 7-day free trial.</p>
-    <a class="btn" href="/kirana-billing-app">Try HisaabNow free</a>
+    <h2>Want this done for you automatically?</h2>
+    <p>HisaabNow does the billing, GST and profit tracking for your shop. Leave your number and we will show you how, or start your free trial yourself.</p>
+    <form class="hn-form" data-kind="callback" data-slug="kirana-store-business-plan" data-cat="kirana" data-lang="en" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Your mobile number" aria-label="Your mobile number" required>
+      <button type="submit">Call me for a free demo</button>
+    </form>
+    <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
+    <p class="hn-ok" role="status">Thanks! Our team will contact you on this number.</p>
+    <p class="hn-alt">or <a href="/kirana-billing-app" data-hn-cta="end_trial">Start free trial</a></p>
   </aside>
 </article>
 </main>
+<div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="Free template"><span>Free kirana store plan and break-even sheet (Excel)</span><a href="#free-template">Get it</a><button type="button" aria-label="Close">×</button></div>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>© 2026 HisaabNow · Made in India 🇮🇳</div>

@@ -185,6 +185,36 @@ article.post{padding-top:40px;padding-bottom:24px}
 </style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
+<style id="hn-cta-css">.hn-magnet{margin:32px 0;padding:22px;border:1.5px solid var(--y-border,#F2D98A);border-radius:16px;background:linear-gradient(180deg,#FFFBEE 0%,#fff 100%)}
+.hn-magnet .hn-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFE9A8;border-radius:999px;padding:3px 10px}
+.hn-magnet h2,.hn-magnet h3{margin:10px 0 6px;font-size:21px;line-height:1.25}
+.hn-magnet p{margin:0 0 12px}
+.hn-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.hn-form input[type=tel]{flex:1 1 190px;min-width:0;padding:12px 14px;font-size:16px;border:1.5px solid #D9D2C3;border-radius:12px;font-family:inherit;background:#fff}
+.hn-form input[type=tel]:focus{outline:2px solid #FFC043;border-color:#FFC043}
+.hn-form button{flex:0 0 auto;padding:12px 20px;font-size:15px;font-weight:700;color:#fff;background:#000;border:0;border-radius:999px;cursor:pointer;font-family:inherit}
+.hn-form button[disabled]{opacity:.6;cursor:wait}
+.hn-fine{margin:10px 0 0!important;font-size:12.5px;color:#6b6b6b}
+.hn-fine a{color:inherit}
+.hn-err{display:none;margin:8px 0 0;font-size:13.5px;color:#B3261E}
+.hn-ok{display:none;margin:0;padding:12px 14px;border-radius:12px;background:#E6F4EA;color:#14532D;font-weight:600}
+.hn-ok a{color:#14532D}
+.hn-inline-cta{margin:30px 0;padding:18px 20px;border-left:4px solid #FFC043;background:#FFFBEE;border-radius:0 14px 14px 0}
+.hn-inline-cta h3{margin:0 0 4px;font-size:18px}
+.hn-inline-cta p{margin:0 0 10px}
+.hn-inline-cta .hn-row{display:flex;gap:10px;flex-wrap:wrap}
+.hn-btn{display:inline-block;padding:10px 18px;font-size:14.5px;font-weight:700;border-radius:999px;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid #000}
+.post a.hn-btn,.post .hn-sticky a{text-decoration:none}
+.hn-btn-fill{background:#000;color:#fff}
+.hn-btn-line{background:#fff;color:#000}
+.cta .hn-form{margin-top:14px}
+.cta .hn-alt{margin:12px 0 0;font-size:14px}
+.hn-sticky{position:fixed;left:12px;right:84px;bottom:14px;z-index:9990;display:none;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:#2B1810;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}
+.hn-sticky.hn-on{display:flex}
+.hn-sticky a{flex:0 0 auto;padding:8px 14px;font-weight:700;color:#2B1810;background:#FFC043;border-radius:999px;text-decoration:none;white-space:nowrap}
+.hn-sticky button{flex:0 0 auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.7;padding:2px 4px}
+@media(min-width:760px){.hn-sticky{display:none!important}}</style>
+<script src="/hn-blog-cta.js" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -211,6 +241,20 @@ article.post{padding-top:40px;padding-bottom:24px}
 <h2>1. छोटे मेन्यू से शुरू करें</h2>
 <p>तीन से पांच ऐसे प्रोडक्ट चुनें जो आप हर बार अच्छे बनाते हैं, जैसे चॉकलेट केक, कपकेक, कुकीज़ और ब्राउनी। छोटे मेन्यू में सामान कम लगता है, बर्बादी कम होती है और काम तेज़ होता है। पहले दोस्तों और पड़ोसियों के लिए बनाएं और पूछें कि वे कितना देंगे। जो बिकता है उसका नोट रखें।</p>
 <p>कस्टम बर्थडे केक से ज़्यादा कीमत मिलती है, पर समय और पहले से प्लानिंग ज़्यादा लगती है। कुकीज़ और ब्राउनी बार-बार बनाना आसान है। कई होम बेकर दोनों से शुरुआत करते हैं।</p>
+<!-- HN_BLOG_CTA_START -->
+<aside class="hn-magnet" id="free-template" data-hn-block="magnet">
+    <span class="hn-badge">फ्री टेम्पलेट</span>
+    <h3>फ्री रेसिपी और फूड कॉस्टिंग शीट (Excel)</h3>
+    <p>किसी भी डिश या बेक की लागत निकालें। प्रति प्लेट लागत, टारगेट फूड कॉस्ट के हिसाब से कीमत और मुनाफ़ा मिलेगा।</p>
+    <form class="hn-form" data-kind="magnet" data-slug="how-to-start-a-bakery-business-from-home" data-cat="sweet" data-file="/tools/recipe-costing-excel.xlsx" data-lang="hi" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="आपका मोबाइल नंबर" aria-label="आपका मोबाइल नंबर" required>
+      <button type="submit">फ्री शीट भेजें</button>
+    </form>
+    <p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+    <p class="hn-ok" role="status" data-file="/tools/recipe-costing-excel.xlsx">धन्यवाद! आपका डाउनलोड शुरू हो रहा है। <a href="/tools/recipe-costing-excel.xlsx" download>शुरू नहीं हुआ? यहां से डाउनलोड करें</a></p>
+    <p class="hn-fine">हम WhatsApp पर काम की टिप्स भी भेजेंगे। कोई स्पैम नहीं। प्राइवेसी: <a href="/legal/privacy.html">प्राइवेसी</a></p>
+  </aside>
+<!-- HN_BLOG_CTA_END -->
 <h2>2. बेचने से पहले FSSAI रजिस्ट्रेशन करवाएं</h2>
 <p>भारत में खाने का सामान बेचने के लिए FSSAI रजिस्ट्रेशन या लाइसेंस चाहिए, और यह होम बेकर पर भी लागू है। किस तरह का चाहिए, यह आपके सालाना टर्नओवर पर निर्भर है:</p>
 <ul>
@@ -238,6 +282,11 @@ article.post{padding-top:40px;padding-bottom:24px}
 <h2>5. देखें कि आप पर GST लागू होता है या नहीं</h2>
 <p>सालाना टर्नओवर सीमा पार करने पर GST रजिस्ट्रेशन ज़रूरी है। अगर आप सिर्फ़ सामान (गुड्स) बेचते हैं, जैसे केक और कुकीज़ बेचने वाला बेकर, तो आम सीमा ₹40 लाख है, और स्पेशल कैटेगरी राज्यों में ₹20 लाख। अगर आप राज्य के बाहर या कुछ ऑनलाइन प्लेटफ़ॉर्म पर बेचते हैं, तो अपने CA से पूछें, क्योंकि दूसरे नियम लागू हो सकते हैं।</p>
 <p>रेट के बारे में: 22 सितंबर 2025 से केक और पेस्ट्री पर 5% GST लगता है (पहले 18%) और सादी ब्रेड पर 0%। बिल बनाने से पहले अपने प्रोडक्ट का सही रेट जांच लें। रजिस्टर्ड होने पर बिल में आपका GSTIN, HSN कोड और टैक्स का बंटवारा दिखना चाहिए; सारे फ़ील्ड <a href="/hi/blog/gst-invoice-format">GST बिल फ़ॉर्मेट गाइड</a> में हैं, और <a href="/hi/tools/gst-invoice-generator">फ्री GST इनवॉइस जनरेटर</a> बिल बना देता है।</p>
+<aside class="hn-inline-cta" data-hn-block="inline">
+    <h3>वज़न के हिसाब से बिलिंग और हर बेक पर मुनाफ़ा</h3>
+    <p>HisaabNow वज़न से बिलिंग, एक्सपायरी ट्रैकिंग और हर आइटम या प्रति किलो का मुनाफ़ा संभालता है।</p>
+    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/bakery-billing-software" data-hn-cta="inline_trial">देखें कैसे काम करता है</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">हमसे चैट करें</button></div>
+  </aside>
 <h2>6. ऑर्डर लें और पैसे पाएं</h2>
 <ul>
 <li><strong>ऑर्डर:</strong> WhatsApp अच्छा चलता है। कीमतों और हर आइटम के लीड टाइम के साथ छोटा मेन्यू भेजें, जैसे कस्टम केक के लिए 2 दिन।</li>
@@ -276,12 +325,19 @@ article.post{padding-top:40px;padding-bottom:24px}
     </ul>
   </aside>
   <aside class="cta">
-    <h2>अपनी बेकरी HisaabNow पर चलाएं</h2>
-    <p>GST बिलिंग, स्टॉक और हर बिक्री पर असली मुनाफ़ा। 7 दिन का फ्री ट्रायल।</p>
-    <a class="btn" href="/bakery-billing-software">HisaabNow फ्री में आज़माएं</a>
+    <h2>चाहते हैं यह सब अपने आप हो जाए?</h2>
+    <p>HisaabNow आपकी दुकान की बिलिंग, GST और मुनाफ़े का हिसाब रखता है। अपना नंबर छोड़ें, हम दिखाएंगे कैसे, या खुद फ्री ट्रायल शुरू करें।</p>
+    <form class="hn-form" data-kind="callback" data-slug="how-to-start-a-bakery-business-from-home" data-cat="sweet" data-lang="hi" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="आपका मोबाइल नंबर" aria-label="आपका मोबाइल नंबर" required>
+      <button type="submit">मुझे फ्री डेमो के लिए कॉल करें</button>
+    </form>
+    <p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+    <p class="hn-ok" role="status">धन्यवाद! हमारी टीम इसी नंबर पर आपसे संपर्क करेगी।</p>
+    <p class="hn-alt">या <a href="/bakery-billing-software" data-hn-cta="end_trial">फ्री ट्रायल शुरू करें</a></p>
   </aside>
 </article>
 </main>
+<div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="फ्री टेम्पलेट"><span>फ्री रेसिपी और फूड कॉस्टिंग शीट (Excel)</span><a href="#free-template">पाएं</a><button type="button" aria-label="Close">×</button></div>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>© 2026 HisaabNow · Made in India 🇮🇳</div>
