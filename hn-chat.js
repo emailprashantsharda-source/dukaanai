@@ -918,8 +918,9 @@ async function handleUserText(text) {
   if (!trimmed) return;
   addMessage('user', escapeHtml(trimmed));
 
+  // Digits only (a phone number) says nothing about language — keep the page's language.
   const detected = detectLang(trimmed);
-  if (detected !== state.lang) setLang(detected, true);
+  if (/[A-Za-z\u0900-\u097F]/.test(trimmed) && detected !== state.lang) setLang(detected, true);
 
   if (state.phase === 'awaiting_phone') return handlePhoneSubmission(trimmed);
   if (state.phase === 'awaiting_name')  return onFieldEntered('name', trimmed.slice(0, 100));
