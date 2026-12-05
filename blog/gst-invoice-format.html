@@ -181,6 +181,36 @@ article.post{padding-top:40px;padding-bottom:24px}
 .sources{margin-top:36px;border-top:1px solid var(--border);padding-top:18px;font-size:14px}.sources h2{font-size:17px;margin:0 0 6px}.sources ul{margin:8px 0 0 20px}</style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
+<style id="hn-cta-css">.hn-magnet{margin:32px 0;padding:22px;border:1.5px solid var(--y-border,#F2D98A);border-radius:16px;background:linear-gradient(180deg,#FFFBEE 0%,#fff 100%)}
+.hn-magnet .hn-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFE9A8;border-radius:999px;padding:3px 10px}
+.hn-magnet h2,.hn-magnet h3{margin:10px 0 6px;font-size:21px;line-height:1.25}
+.hn-magnet p{margin:0 0 12px}
+.hn-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.hn-form input[type=tel]{flex:1 1 190px;min-width:0;padding:12px 14px;font-size:16px;border:1.5px solid #D9D2C3;border-radius:12px;font-family:inherit;background:#fff}
+.hn-form input[type=tel]:focus{outline:2px solid #FFC043;border-color:#FFC043}
+.hn-form button{flex:0 0 auto;padding:12px 20px;font-size:15px;font-weight:700;color:#fff;background:#000;border:0;border-radius:999px;cursor:pointer;font-family:inherit}
+.hn-form button[disabled]{opacity:.6;cursor:wait}
+.hn-fine{margin:10px 0 0!important;font-size:12.5px;color:#6b6b6b}
+.hn-fine a{color:inherit}
+.hn-err{display:none;margin:8px 0 0;font-size:13.5px;color:#B3261E}
+.hn-ok{display:none;margin:0;padding:12px 14px;border-radius:12px;background:#E6F4EA;color:#14532D;font-weight:600}
+.hn-ok a{color:#14532D}
+.hn-inline-cta{margin:30px 0;padding:18px 20px;border-left:4px solid #FFC043;background:#FFFBEE;border-radius:0 14px 14px 0}
+.hn-inline-cta h3{margin:0 0 4px;font-size:18px}
+.hn-inline-cta p{margin:0 0 10px}
+.hn-inline-cta .hn-row{display:flex;gap:10px;flex-wrap:wrap}
+.hn-btn{display:inline-block;padding:10px 18px;font-size:14.5px;font-weight:700;border-radius:999px;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid #000}
+.post a.hn-btn,.post .hn-sticky a{text-decoration:none}
+.hn-btn-fill{background:#000;color:#fff}
+.hn-btn-line{background:#fff;color:#000}
+.cta .hn-form{margin-top:14px}
+.cta .hn-alt{margin:12px 0 0;font-size:14px}
+.hn-sticky{position:fixed;left:12px;right:84px;bottom:14px;z-index:9990;display:none;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:#2B1810;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}
+.hn-sticky.hn-on{display:flex}
+.hn-sticky a{flex:0 0 auto;padding:8px 14px;font-weight:700;color:#2B1810;background:#FFC043;border-radius:999px;text-decoration:none;white-space:nowrap}
+.hn-sticky button{flex:0 0 auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.7;padding:2px 4px}
+@media(min-width:760px){.hn-sticky{display:none!important}}</style>
+<script src="/hn-blog-cta.js" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -211,6 +241,20 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>Another key component is the <strong>taxable value</strong> of the goods or services provided. This is the amount on which GST is calculated. It's important to break down the GST into its components: <strong>CGST</strong> (Central Goods and Services Tax), <strong>SGST</strong> (State Goods and Services Tax), and <strong>IGST</strong> (Integrated Goods and Services Tax), depending on whether the sale is intra-state or inter-state. For instance, if you are selling within Maharashtra, you will need to include both CGST and SGST details.</p>
 
 <p>Ensuring these elements are present and accurate on your GST invoice helps in avoiding penalties and facilitates smooth business operations. Always check the current rules on the GST portal to stay updated with any changes in requirements.</p>
+<!-- HN_BLOG_CTA_START -->
+<aside class="hn-magnet" id="free-template" data-hn-block="magnet">
+    <span class="hn-badge">Free template</span>
+    <h3>Free GST invoice template (Excel)</h3>
+    <p>Ready format with HSN, tax split and totals. Opens in Excel or Google Sheets.</p>
+    <form class="hn-form" data-kind="magnet" data-slug="gst-invoice-format" data-cat="other" data-file="/tools/gst-invoice-template-excel.xlsx" data-lang="en" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Your mobile number" aria-label="Your mobile number" required>
+      <button type="submit">Send me the free template</button>
+    </form>
+    <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
+    <p class="hn-ok" role="status" data-file="/tools/gst-invoice-template-excel.xlsx">Thanks! Your download is starting. <a href="/tools/gst-invoice-template-excel.xlsx" download>Not starting? Download here</a> · <a href="/tools/gst-invoice-template-word.docx" download>Word version (.docx)</a></p>
+    <p class="hn-fine">We will also message you on WhatsApp with tips. No spam. Privacy: <a href="/legal/privacy.html">Privacy</a></p>
+  </aside>
+<!-- HN_BLOG_CTA_END -->
 <h2>Essential Elements of a GST Invoice</h2>
 <p>Creating a GST invoice that complies with Indian tax regulations is crucial for your shop. Let's break down the essential elements you need to include.</p>
 
@@ -260,6 +304,11 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>One of the standout features of HisaabNow is its ability to integrate HSN codes directly into the invoicing process. You save the HSN code with each item once, and it appears on every invoice after that. Additionally, you can set specific tax rates for different items, ensuring accurate billing every time. For instance, if an item is taxed at 18% GST, HisaabNow will automatically apply this rate to the item, making the invoicing process seamless.</p>
 
 <p>Moreover, HisaabNow offers the convenience of sharing invoices via WhatsApp. This feature allows you to send invoices directly to your customers in just a few taps, making it easy to maintain records and provide immediate proof of purchase. Whether you’re running a salon, café, or grocery store, this functionality helps you stay connected with your customers and improves the overall billing experience.</p>
+<aside class="hn-inline-cta" data-hn-block="inline">
+    <h3>Run your shop on HisaabNow</h3>
+    <p>GST billing, stock and real profit on every sale, in English or Hindi.</p>
+    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/" data-hn-cta="inline_trial">See how it works</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">Chat with us</button></div>
+  </aside>
 <h2>Checklist for Creating a GST Invoice</h2>
 <p>Creating a GST invoice can seem daunting, but a systematic approach ensures accuracy and compliance. Here's a checklist to guide you:</p>
 
@@ -274,10 +323,10 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>By following this checklist, you can maintain accurate and compliant GST invoices, ensuring smooth business operations.</p>
 
 <h2>Free GST bill format in Excel</h2>
-<p>If you prefer a spreadsheet, <a href="/tools/gst-invoice-template-excel.xlsx" download>download our free GST invoice template (.xlsx)</a>. It follows the format above: seller and customer GSTIN, invoice number and date, HSN or SAC code, quantity, rate, taxable value, GST rate, CGST and SGST (or IGST), round-off, total and amount in words. Choose the customer state and it switches between CGST+SGST and IGST on its own.</p>
+<p>If you prefer a spreadsheet, <a href="#free-template">download our free GST invoice template (.xlsx)</a>. It follows the format above: seller and customer GSTIN, invoice number and date, HSN or SAC code, quantity, rate, taxable value, GST rate, CGST and SGST (or IGST), round-off, total and amount in words. Choose the customer state and it switches between CGST+SGST and IGST on its own.</p>
 <p><strong>Make one now:</strong> our free <a href="/tools/gst-invoice-generator">GST invoice generator</a> fills in all these fields for you and saves the bill as a PDF. To check the tax on any amount, use the <a href="/tools/gst-calculator">GST calculator</a>.</p>
 <h2>GST bill format in Word</h2>
-<p>If you would rather edit in Word, <a href="/tools/gst-invoice-template-word.docx" download>download our free GST invoice template (.docx)</a>. It has the same fields as the Excel template: seller and buyer GSTIN, invoice number and date, place of supply, item rows with HSN or SAC code, quantity, rate and taxable value, GST rate, separate CGST, SGST and IGST columns, round-off, invoice total and amount in words, and a line for the signature.</p>
+<p>If you would rather edit in Word, <a href="#free-template">download our free GST invoice template (.docx)</a>. It has the same fields as the Excel template: seller and buyer GSTIN, invoice number and date, place of supply, item rows with HSN or SAC code, quantity, rate and taxable value, GST rate, separate CGST, SGST and IGST columns, round-off, invoice total and amount in words, and a line for the signature.</p>
 <p>A Word template does not calculate anything, so work out the tax first (the <a href="/tools/gst-calculator">GST calculator</a> does it) and type the figures in. For a sale inside your state, fill CGST and SGST; for a sale to another state, fill IGST. If you want the totals to add up on their own, use the Excel template or the GST invoice generator instead.</p>
 <h2>GST bill without GST: when to issue a bill of supply</h2>
 <p>A tax invoice is for taxable sales. A registered shop that sells exempt goods, or that pays tax under the composition scheme, issues a bill of supply instead, and it shows no GST. The buyer cannot claim input tax credit on a bill of supply.</p>
@@ -312,12 +361,19 @@ article.post{padding-top:40px;padding-bottom:24px}
     </ul>
   </aside>
   <aside class="cta">
-    <h2>Run your shop on HisaabNow</h2>
-    <p>GST billing, stock and real profit on every sale — in English or Hindi. Start with a 7-day free trial.</p>
-    <a class="btn" href="/">Try HisaabNow free</a>
+    <h2>Want this done for you automatically?</h2>
+    <p>HisaabNow does the billing, GST and profit tracking for your shop. Leave your number and we will show you how, or start your free trial yourself.</p>
+    <form class="hn-form" data-kind="callback" data-slug="gst-invoice-format" data-cat="other" data-lang="en" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Your mobile number" aria-label="Your mobile number" required>
+      <button type="submit">Call me for a free demo</button>
+    </form>
+    <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
+    <p class="hn-ok" role="status">Thanks! Our team will contact you on this number.</p>
+    <p class="hn-alt">or <a href="/" data-hn-cta="end_trial">Start free trial</a></p>
   </aside>
 </article>
 </main>
+<div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="Free template"><span>Free GST invoice template (Excel)</span><a href="#free-template">Get it</a><button type="button" aria-label="Close">×</button></div>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>© 2026 HisaabNow · Made in India 🇮🇳</div>

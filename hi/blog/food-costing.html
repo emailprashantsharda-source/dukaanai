@@ -176,6 +176,36 @@ article.post{padding-top:40px;padding-bottom:24px}
 </style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
+<style id="hn-cta-css">.hn-magnet{margin:32px 0;padding:22px;border:1.5px solid var(--y-border,#F2D98A);border-radius:16px;background:linear-gradient(180deg,#FFFBEE 0%,#fff 100%)}
+.hn-magnet .hn-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFE9A8;border-radius:999px;padding:3px 10px}
+.hn-magnet h2,.hn-magnet h3{margin:10px 0 6px;font-size:21px;line-height:1.25}
+.hn-magnet p{margin:0 0 12px}
+.hn-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.hn-form input[type=tel]{flex:1 1 190px;min-width:0;padding:12px 14px;font-size:16px;border:1.5px solid #D9D2C3;border-radius:12px;font-family:inherit;background:#fff}
+.hn-form input[type=tel]:focus{outline:2px solid #FFC043;border-color:#FFC043}
+.hn-form button{flex:0 0 auto;padding:12px 20px;font-size:15px;font-weight:700;color:#fff;background:#000;border:0;border-radius:999px;cursor:pointer;font-family:inherit}
+.hn-form button[disabled]{opacity:.6;cursor:wait}
+.hn-fine{margin:10px 0 0!important;font-size:12.5px;color:#6b6b6b}
+.hn-fine a{color:inherit}
+.hn-err{display:none;margin:8px 0 0;font-size:13.5px;color:#B3261E}
+.hn-ok{display:none;margin:0;padding:12px 14px;border-radius:12px;background:#E6F4EA;color:#14532D;font-weight:600}
+.hn-ok a{color:#14532D}
+.hn-inline-cta{margin:30px 0;padding:18px 20px;border-left:4px solid #FFC043;background:#FFFBEE;border-radius:0 14px 14px 0}
+.hn-inline-cta h3{margin:0 0 4px;font-size:18px}
+.hn-inline-cta p{margin:0 0 10px}
+.hn-inline-cta .hn-row{display:flex;gap:10px;flex-wrap:wrap}
+.hn-btn{display:inline-block;padding:10px 18px;font-size:14.5px;font-weight:700;border-radius:999px;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid #000}
+.post a.hn-btn,.post .hn-sticky a{text-decoration:none}
+.hn-btn-fill{background:#000;color:#fff}
+.hn-btn-line{background:#fff;color:#000}
+.cta .hn-form{margin-top:14px}
+.cta .hn-alt{margin:12px 0 0;font-size:14px}
+.hn-sticky{position:fixed;left:12px;right:84px;bottom:14px;z-index:9990;display:none;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:#2B1810;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}
+.hn-sticky.hn-on{display:flex}
+.hn-sticky a{flex:0 0 auto;padding:8px 14px;font-weight:700;color:#2B1810;background:#FFC043;border-radius:999px;text-decoration:none;white-space:nowrap}
+.hn-sticky button{flex:0 0 auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.7;padding:2px 4px}
+@media(min-width:760px){.hn-sticky{display:none!important}}</style>
+<script src="/hn-blog-cta.js" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -204,6 +234,20 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>देखिए, फूड कॉस्टिंग मेन्यू प्राइसिंग को कैसे प्रभावित करती है: मान लीजिए आपके पास एक डिश है जिसे बनाने में ₹150 लगते हैं, सभी इंग्रीडिएंट्स मिलाकर। अगर आप प्रॉफ़िट मार्जिन हासिल करना चाहते हैं, तो आप उस डिश की कीमत ₹250 रख सकते हैं। ये कीमत इंग्रीडिएंट्स की लागत को कवर करती है और बाकी खर्चों जैसे कि रेंट और सैलरी में भी मदद करती है।</p>
 <p>फूड कॉस्ट्स की नियमित समीक्षा करके, आप ज़रूरत पड़ने पर मेन्यू प्राइस को एडजस्ट कर सकते हैं। अगर इंग्रीडिएंट्स की कीमतें बढ़ती हैं, तो आपको अपने मेन्यू प्राइस बढ़ाने पड़ सकते हैं ताकि प्रॉफिटेबल रहें। दूसरी तरफ, अगर आपको कोई सस्ता सप्लायर मिल जाता है, तो आप अपनी लागत कम कर सकते हैं और या तो कीमतें वही रख सकते हैं बेहतर मार्जिन के लिए या फिर प्रमोशन्स देकर ज्यादा ग्राहकों को आकर्षित कर सकते हैं।</p>
 <p>संक्षेप में, फूड कॉस्टिंग को समझना आपको अपने रेस्टोरेंट को सही तरीके से मैनेज करने में मदद करता है, यह सुनिश्चित करते हुए कि आप ऐसी कीमतें सेट करें जो आपके बिजनेस गोल्स को सपोर्ट करें।</p>
+<!-- HN_BLOG_CTA_START -->
+<aside class="hn-magnet" id="free-template" data-hn-block="magnet">
+    <span class="hn-badge">फ्री टेम्पलेट</span>
+    <h3>फ्री रेसिपी और फूड कॉस्टिंग शीट (Excel)</h3>
+    <p>किसी भी डिश या बेक की लागत निकालें। प्रति प्लेट लागत, टारगेट फूड कॉस्ट के हिसाब से कीमत और मुनाफ़ा मिलेगा।</p>
+    <form class="hn-form" data-kind="magnet" data-slug="food-costing" data-cat="restaurant" data-file="/tools/recipe-costing-excel.xlsx" data-lang="hi" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="आपका मोबाइल नंबर" aria-label="आपका मोबाइल नंबर" required>
+      <button type="submit">फ्री शीट भेजें</button>
+    </form>
+    <p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+    <p class="hn-ok" role="status" data-file="/tools/recipe-costing-excel.xlsx">धन्यवाद! आपका डाउनलोड शुरू हो रहा है। <a href="/tools/recipe-costing-excel.xlsx" download>शुरू नहीं हुआ? यहां से डाउनलोड करें</a></p>
+    <p class="hn-fine">हम WhatsApp पर काम की टिप्स भी भेजेंगे। कोई स्पैम नहीं। प्राइवेसी: <a href="/legal/privacy.html">प्राइवेसी</a></p>
+  </aside>
+<!-- HN_BLOG_CTA_END -->
 <h2>खाद्य लागत के घटक</h2>
 <p>खाद्य लागत के घटकों को समझना एक सफल रेस्तरां चलाने के लिए बहुत ज़रूरी है। खाद्य लागत में सीधे और अप्रत्यक्ष दोनों प्रकार के खर्च शामिल होते हैं।</p>
 <p><strong>सीधे खर्च</strong> वे होते हैं जो सामग्री से जुड़े होते हैं। इसमें सब्जियों, मांस, मसालों और आपके व्यंजनों में इस्तेमाल होने वाली अन्य चीज़ों की कीमत शामिल होती है। उदाहरण के लिए, अगर आप एक डिश में ₹100 का चिकन, ₹50 की सब्जियाँ, और ₹20 के मसाले इस्तेमाल करते हैं, तो उस डिश की सीधी लागत ₹170 है।</p>
@@ -241,6 +285,11 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>HisaabNow जैसे POS सिस्टम का उपयोग करने से बिलिंग भी सही होती है। जब ग्राहक भुगतान करते हैं, तो सिस्टम आपके बिक्री डेटा और प्रॉफ़िट मार्जिन को रियल टाइम में अपडेट करता है। इससे आप अपनी वित्तीय स्थिति पर ध्यान रख सकते हैं, जिससे बेहतर निर्णय लेने में मदद मिलती है।</p>
 
 <p>सारांश में, तकनीक का उपयोग न केवल खाद्य लागत को सरल बनाता है बल्कि आपके रेस्तरां में समग्र परिचालन दक्षता को भी बढ़ाता है।</p>
+<aside class="hn-inline-cta" data-hn-block="inline">
+    <h3>हर बिकने वाली डिश का मुनाफ़ा देखें</h3>
+    <p>HisaabNow GST बिलिंग के साथ डिश-वार मार्जिन दिखाता है, ताकि पता रहे मेन्यू का हर आइटम कितना कमाता है।</p>
+    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/hi/restaurant-pos" data-hn-cta="inline_trial">देखें कैसे काम करता है</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">हमसे चैट करें</button></div>
+  </aside>
 <h2>GST और फूड कॉस्टिंग को समझना</h2>
 <p></p><p></p><p>फूड कॉस्ट्स कैलकुलेट करते समय, GST को ध्यान में रखना बहुत जरूरी है। इससे यह सुनिश्चित होता है कि आप अपने डिशेज की कीमत सही तरीके से लगाएं ताकि खर्चे पूरे हो सकें और प्रॉफ़िट भी बना रहे। अगर आप अपनी प्राइसिंग स्ट्रेटेजी में GST का ध्यान नहीं रखते, तो आपका प्रॉफ़िट मार्जिन उम्मीद से कम हो सकता है।</p><p></p><p></p>
 
@@ -281,12 +330,19 @@ article.post{padding-top:40px;padding-bottom:24px}
     </ul>
   </aside>
   <aside class="cta">
-    <h2>अपनी दुकान HisaabNow पर चलाएं</h2>
-    <p>GST बिलिंग, स्टॉक और हर बिक्री पर असली मुनाफ़ा — हिंदी या अंग्रेज़ी में। 7 दिन का फ्री ट्रायल।</p>
-    <a class="btn" href="/hi/restaurant-pos">HisaabNow फ्री में आज़माएं</a>
+    <h2>चाहते हैं यह सब अपने आप हो जाए?</h2>
+    <p>HisaabNow आपकी दुकान की बिलिंग, GST और मुनाफ़े का हिसाब रखता है। अपना नंबर छोड़ें, हम दिखाएंगे कैसे, या खुद फ्री ट्रायल शुरू करें।</p>
+    <form class="hn-form" data-kind="callback" data-slug="food-costing" data-cat="restaurant" data-lang="hi" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="आपका मोबाइल नंबर" aria-label="आपका मोबाइल नंबर" required>
+      <button type="submit">मुझे फ्री डेमो के लिए कॉल करें</button>
+    </form>
+    <p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+    <p class="hn-ok" role="status">धन्यवाद! हमारी टीम इसी नंबर पर आपसे संपर्क करेगी।</p>
+    <p class="hn-alt">या <a href="/hi/restaurant-pos" data-hn-cta="end_trial">फ्री ट्रायल शुरू करें</a></p>
   </aside>
 </article>
 </main>
+<div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="फ्री टेम्पलेट"><span>फ्री रेसिपी और फूड कॉस्टिंग शीट (Excel)</span><a href="#free-template">पाएं</a><button type="button" aria-label="Close">×</button></div>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>© 2026 HisaabNow · Made in India 🇮🇳</div>

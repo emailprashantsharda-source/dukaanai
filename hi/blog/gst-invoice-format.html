@@ -181,6 +181,36 @@ article.post{padding-top:40px;padding-bottom:24px}
 .sources{margin-top:36px;border-top:1px solid var(--border);padding-top:18px;font-size:14px}.sources h2{font-size:17px;margin:0 0 6px}.sources ul{margin:8px 0 0 20px}</style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
+<style id="hn-cta-css">.hn-magnet{margin:32px 0;padding:22px;border:1.5px solid var(--y-border,#F2D98A);border-radius:16px;background:linear-gradient(180deg,#FFFBEE 0%,#fff 100%)}
+.hn-magnet .hn-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFE9A8;border-radius:999px;padding:3px 10px}
+.hn-magnet h2,.hn-magnet h3{margin:10px 0 6px;font-size:21px;line-height:1.25}
+.hn-magnet p{margin:0 0 12px}
+.hn-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.hn-form input[type=tel]{flex:1 1 190px;min-width:0;padding:12px 14px;font-size:16px;border:1.5px solid #D9D2C3;border-radius:12px;font-family:inherit;background:#fff}
+.hn-form input[type=tel]:focus{outline:2px solid #FFC043;border-color:#FFC043}
+.hn-form button{flex:0 0 auto;padding:12px 20px;font-size:15px;font-weight:700;color:#fff;background:#000;border:0;border-radius:999px;cursor:pointer;font-family:inherit}
+.hn-form button[disabled]{opacity:.6;cursor:wait}
+.hn-fine{margin:10px 0 0!important;font-size:12.5px;color:#6b6b6b}
+.hn-fine a{color:inherit}
+.hn-err{display:none;margin:8px 0 0;font-size:13.5px;color:#B3261E}
+.hn-ok{display:none;margin:0;padding:12px 14px;border-radius:12px;background:#E6F4EA;color:#14532D;font-weight:600}
+.hn-ok a{color:#14532D}
+.hn-inline-cta{margin:30px 0;padding:18px 20px;border-left:4px solid #FFC043;background:#FFFBEE;border-radius:0 14px 14px 0}
+.hn-inline-cta h3{margin:0 0 4px;font-size:18px}
+.hn-inline-cta p{margin:0 0 10px}
+.hn-inline-cta .hn-row{display:flex;gap:10px;flex-wrap:wrap}
+.hn-btn{display:inline-block;padding:10px 18px;font-size:14.5px;font-weight:700;border-radius:999px;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid #000}
+.post a.hn-btn,.post .hn-sticky a{text-decoration:none}
+.hn-btn-fill{background:#000;color:#fff}
+.hn-btn-line{background:#fff;color:#000}
+.cta .hn-form{margin-top:14px}
+.cta .hn-alt{margin:12px 0 0;font-size:14px}
+.hn-sticky{position:fixed;left:12px;right:84px;bottom:14px;z-index:9990;display:none;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:#2B1810;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}
+.hn-sticky.hn-on{display:flex}
+.hn-sticky a{flex:0 0 auto;padding:8px 14px;font-weight:700;color:#2B1810;background:#FFC043;border-radius:999px;text-decoration:none;white-space:nowrap}
+.hn-sticky button{flex:0 0 auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.7;padding:2px 4px}
+@media(min-width:760px){.hn-sticky{display:none!important}}</style>
+<script src="/hn-blog-cta.js" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -211,6 +241,20 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>एक और महत्वपूर्ण घटक है दी गई वस्तुओं या सेवाओं का <strong>टैक्सेबल वैल्यू</strong>। यह वह राशि है जिस पर GST की गणना की जाती है। GST को उसके घटकों में विभाजित करना महत्वपूर्ण है: <strong>CGST</strong> (सेंट्रल गुड्स एंड सर्विसेज टैक्स), <strong>SGST</strong> (स्टेट गुड्स एंड सर्विसेज टैक्स), और <strong>IGST</strong> (इंटीग्रेटेड गुड्स एंड सर्विसेज टैक्स), इस पर निर्भर करता है कि बिक्री राज्य के अंदर है या राज्य के बाहर। उदाहरण के लिए, अगर आप महाराष्ट्र के भीतर बेच रहे हैं, तो आपको CGST और SGST दोनों की डिटेल्स शामिल करनी होंगी।</p>
 
 <p>यह सुनिश्चित करना कि ये तत्व आपके GST इनवॉइस पर मौजूद और सटीक हैं, पेनल्टी से बचने और व्यापार संचालन को सुचारू बनाने में मदद करता है। किसी भी आवश्यकता में बदलाव के लिए हमेशा GST पोर्टल पर वर्तमान नियमों की जांच करें।</p>
+<!-- HN_BLOG_CTA_START -->
+<aside class="hn-magnet" id="free-template" data-hn-block="magnet">
+    <span class="hn-badge">फ्री टेम्पलेट</span>
+    <h3>फ्री GST इनवॉइस टेम्पलेट (Excel)</h3>
+    <p>HSN, टैक्स स्प्लिट और टोटल के साथ तैयार फॉर्मेट। Excel या Google Sheets में खुलता है।</p>
+    <form class="hn-form" data-kind="magnet" data-slug="gst-invoice-format" data-cat="other" data-file="/tools/gst-invoice-template-excel.xlsx" data-lang="hi" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="आपका मोबाइल नंबर" aria-label="आपका मोबाइल नंबर" required>
+      <button type="submit">फ्री टेम्पलेट भेजें</button>
+    </form>
+    <p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+    <p class="hn-ok" role="status" data-file="/tools/gst-invoice-template-excel.xlsx">धन्यवाद! आपका डाउनलोड शुरू हो रहा है। <a href="/tools/gst-invoice-template-excel.xlsx" download>शुरू नहीं हुआ? यहां से डाउनलोड करें</a> · <a href="/tools/gst-invoice-template-word.docx" download>Word वर्शन (.docx)</a></p>
+    <p class="hn-fine">हम WhatsApp पर काम की टिप्स भी भेजेंगे। कोई स्पैम नहीं। प्राइवेसी: <a href="/legal/privacy.html">प्राइवेसी</a></p>
+  </aside>
+<!-- HN_BLOG_CTA_END -->
 <h2>जीएसटी इनवॉइस के आवश्यक तत्व</h2>
 <p>आपकी दुकान के लिए भारतीय टैक्स नियमों के अनुसार जीएसटी इनवॉइस बनाना बहुत जरूरी है। आइए उन आवश्यक तत्वों को समझते हैं जिन्हें आपको शामिल करना चाहिए।</p>
 
@@ -254,6 +298,11 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>इनवॉइसिंग सॉफ़्टवेयर का एक मुख्य लाभ है इसका ऑटोमैटिक कैलकुलेशन फीचर। यह सुनिश्चित करता है कि सभी टैक्स कंपोनेंट्स, जैसे CGST, SGST, और IGST, सही तरीके से कैलकुलेट और हर इनवॉइस में लागू किए जाएं। उदाहरण के लिए, अगर आप ₹1,000 का कोई प्रोडक्ट 18% GST रेट के साथ बेचते हैं, तो सॉफ़्टवेयर ऑटोमैटिकली ₹180 को GST के रूप में कैलकुलेट करेगा, जिससे कुल इनवॉइस अमाउंट ₹1,180 हो जाएगा। इससे मानव त्रुटि का जोखिम कम होता है और GST नियमों के पालन की गारंटी मिलती है।</p>
 
 <p><strong>HisaabNow</strong> एक GST-रेडी इनवॉइसिंग फीचर ऑफर करता है जो भारतीय दुकानदारों के लिए इस पूरी प्रक्रिया को आसान बनाता है। यह आपको आसानी से GST-कम्प्लायंट बिल्स जनरेट करने की सुविधा देता है, जिसमें HSN कोड्स और टैक्स स्प्लिट्स शामिल होते हैं। चाहे आप <a href="/hi/salon-billing-software">सैलून</a>, <a href="/hi/cafe-billing-software">कैफ़े</a>, <a href="/hi/kirana-billing-app">किराना स्टोर</a>, <a href="/hi/sweet-shop-billing-software">मिठाई की दुकान</a>, या <a href="/hi/restaurant-pos">रेस्टोरेंट</a> चलाते हों, HisaabNow का सॉफ़्टवेयर आपके बिज़नेस टाइप के हिसाब से बिलिंग की जटिलताओं को संभाल सकता है, यह सुनिश्चित करते हुए कि हर इनवॉइस सटीक और कम्प्लायंट हो। HisaabNow के साथ, आप अपने कस्टमर्स को सेवा देने पर अधिक ध्यान केंद्रित कर सकते हैं और स्प्रेडशीट्स मैनेज करने पर कम।</p>
+<aside class="hn-inline-cta" data-hn-block="inline">
+    <h3>अपनी दुकान HisaabNow पर चलाएं</h3>
+    <p>GST बिलिंग, स्टॉक और हर बिक्री पर असली मुनाफ़ा, हिंदी या अंग्रेज़ी में।</p>
+    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/hi/" data-hn-cta="inline_trial">देखें कैसे काम करता है</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">हमसे चैट करें</button></div>
+  </aside>
 <h2>कैसे HisaabNow GST इनवॉइसिंग को आसान बनाता है</h2>
 <p>HisaabNow GST इनवॉइसिंग को आसान बनाता है क्योंकि यह GST-कॉम्प्लायंट इनवॉइस को बिना किसी झंझट के जनरेट करता है। इस सॉफ्टवेयर के साथ, आप इनवॉइस बना सकते हैं जिसमें सभी जरूरी डिटेल्स जैसे HSN कोड्स, GSTIN, और टैक्स स्प्लिट्स जैसे CGST, SGST, और IGST शामिल होते हैं। इससे आपकी इनवॉइस GST फ्रेमवर्क द्वारा निर्धारित कानूनी आवश्यकताओं को पूरा करती है, जिससे आपको संभावित कंप्लायंस समस्याओं से बचने में मदद मिलती है।</p>
 
@@ -274,7 +323,7 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p>इस चेकलिस्ट को फॉलो करके, आप सही और नियमों के अनुसार GST इनवॉइस बना सकते हैं, जिससे आपके बिज़नेस की कार्यवाही सुचारू रूप से चलती रहेगी।</p>
 
 <h2>Excel में फ्री GST बिल फ़ॉर्मेट</h2>
-<p>स्प्रेडशीट पसंद है तो <a href="/tools/gst-invoice-template-excel.xlsx" download>हमारा फ्री GST इनवॉइस टेम्पलेट (.xlsx) डाउनलोड करें</a>। इसमें ऊपर बताए सारे फ़ील्ड हैं: विक्रेता और ग्राहक का GSTIN, इनवॉइस नंबर और तारीख, HSN या SAC कोड, मात्रा, रेट, टैक्सेबल वैल्यू, GST रेट, CGST और SGST (या IGST), राउंड ऑफ़, कुल और शब्दों में रकम। ग्राहक का राज्य चुनते ही यह अपने आप CGST+SGST और IGST के बीच बदल जाता है।</p>
+<p>स्प्रेडशीट पसंद है तो <a href="#free-template">हमारा फ्री GST इनवॉइस टेम्पलेट (.xlsx) डाउनलोड करें</a>। इसमें ऊपर बताए सारे फ़ील्ड हैं: विक्रेता और ग्राहक का GSTIN, इनवॉइस नंबर और तारीख, HSN या SAC कोड, मात्रा, रेट, टैक्सेबल वैल्यू, GST रेट, CGST और SGST (या IGST), राउंड ऑफ़, कुल और शब्दों में रकम। ग्राहक का राज्य चुनते ही यह अपने आप CGST+SGST और IGST के बीच बदल जाता है।</p>
 <p><strong>अभी बनाएं:</strong> हमारा फ्री <a href="/hi/tools/gst-invoice-generator">GST इनवॉइस जनरेटर</a> ये सारे फ़ील्ड भरकर बिल को PDF में सेव कर देता है। किसी भी रकम पर टैक्स चेक करने के लिए <a href="/hi/tools/gst-calculator">GST कैलकुलेटर</a> इस्तेमाल करें।</p>
   <section class="hn-added" style="max-width:820px;margin:0 auto;padding:28px 20px;">
 <h2>जीएसटी बिल फॉर्मेट कैसे तैयार करें</h2><p>जीएसटी बिल फॉर्मेट तैयार करने के लिए कुछ मुख्य तत्वों का समावेश करना आवश्यक है। सबसे पहले, इनवॉइस का यूनिक नंबर और तारीख होना चाहिए। विक्रेता का नाम, पता और GSTIN (गुड्स एंड सर्विसेज टैक्स आइडेंटिफिकेशन नंबर) भी शामिल करें। खरीदार का विवरण, विशेष रूप से उनका GSTIN और पता, अगर वे रजिस्टर्ड हैं, तो महत्वपूर्ण है। बेचे गए आइटम्स के HSN कोड और टैक्सेबल वैल्यू को स्पष्ट रूप से दर्शाएं। टैक्स को CGST, SGST, या IGST में विभाजित करें, यह निर्भर करता है कि लेन-देन राज्य के अंदर है या बाहर। उदाहरण के लिए, अगर आप दिल्ली में किसी ग्राहक को ₹1000 की वस्तु बेचते हैं, तो 18% GST के तहत ₹90 CGST और ₹90 SGST जोड़ें। HisaabNow का उपयोग करके, आप इन सभी तत्वों को शामिल करते हुए जीएसटी-कंप्लायंट इनवॉइस आसानी से बना सकते हैं।</p>
@@ -308,12 +357,19 @@ article.post{padding-top:40px;padding-bottom:24px}
     </ul>
   </aside>
   <aside class="cta">
-    <h2>अपनी दुकान HisaabNow पर चलाएं</h2>
-    <p>GST बिलिंग, स्टॉक और हर बिक्री पर असली मुनाफ़ा — हिंदी या अंग्रेज़ी में। 7 दिन का फ्री ट्रायल।</p>
-    <a class="btn" href="/hi/">HisaabNow फ्री में आज़माएं</a>
+    <h2>चाहते हैं यह सब अपने आप हो जाए?</h2>
+    <p>HisaabNow आपकी दुकान की बिलिंग, GST और मुनाफ़े का हिसाब रखता है। अपना नंबर छोड़ें, हम दिखाएंगे कैसे, या खुद फ्री ट्रायल शुरू करें।</p>
+    <form class="hn-form" data-kind="callback" data-slug="gst-invoice-format" data-cat="other" data-lang="hi" novalidate>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="आपका मोबाइल नंबर" aria-label="आपका मोबाइल नंबर" required>
+      <button type="submit">मुझे फ्री डेमो के लिए कॉल करें</button>
+    </form>
+    <p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+    <p class="hn-ok" role="status">धन्यवाद! हमारी टीम इसी नंबर पर आपसे संपर्क करेगी।</p>
+    <p class="hn-alt">या <a href="/hi/" data-hn-cta="end_trial">फ्री ट्रायल शुरू करें</a></p>
   </aside>
 </article>
 </main>
+<div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="फ्री टेम्पलेट"><span>फ्री GST इनवॉइस टेम्पलेट (Excel)</span><a href="#free-template">पाएं</a><button type="button" aria-label="Close">×</button></div>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>© 2026 HisaabNow · Made in India 🇮🇳</div>
