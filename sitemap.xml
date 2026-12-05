@@ -406,4 +406,20 @@
     <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/tools/salary-calculator"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/tools/salary-calculator"/>
   </url>
+  <url>
+    <loc>https://hisaabnow.com/blog/bill-format-without-gst</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/blog/bill-format-without-gst"/>
+    <xhtml:link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/blog/bill-format-without-gst"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/blog/bill-format-without-gst"/>
+  </url>
+  <url>
+    <loc>https://hisaabnow.com/hi/blog/bill-format-without-gst</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/blog/bill-format-without-gst"/>
+    <xhtml:link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/blog/bill-format-without-gst"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/blog/bill-format-without-gst"/>
+  </url>
 </urlset>
