@@ -519,6 +519,7 @@ tbody tr:last-child td { border-bottom: none; }
 <!-- Firebase v9+ compat builds for simplicity (matches your existing setup) -->
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-check-compat.js"></script>
 
 <script>
 // ════════════════════════════════════════════════════════════════════
@@ -542,6 +543,11 @@ const CF_BASE = "https://us-central1-panshopmanager.cloudfunctions.net";
 
 // ────────────────────────────────────────────────────────────────────
 firebase.initializeApp(FIREBASE_CONFIG);
+// App Check: Authentication is enforced on this project, so sign-in fails with
+// auth/internal-error unless the page sends an App Check token (same key as the in-app admin).
+try {
+  firebase.appCheck().activate('6LfZQcYsAAAAAL9TGObuIHv-SllzTi_aHkmNdlnH', true);
+} catch (e) { console.error('App Check init failed:', e); }
 const auth = firebase.auth();
 
 const signinView = document.getElementById('signin-view');
