@@ -833,7 +833,7 @@ async function saveLeadToBackend({ partial }) {
     phone: state.phone,
     category: state.category || 'unknown',
     categoryLabel: cat.en.label,
-    intent: state.pendingDemo === 'resource' ? 'blog-resource' : (state.intent || 'demo'),
+    intent: hnSafeIntent(),
     lang: state.lang,
     timing: state.pendingDemo === 'resource' ? 'today' : (state.pendingDemo || 'today'),
     name: state.name || '',
@@ -1147,6 +1147,13 @@ function hnAttribution() {
     if (st) return Object.assign(out, JSON.parse(st));
   } catch (e) {}
   return out;
+}
+
+// saveChatLead rejects (HTTP 400) any intent outside this list.
+var HN_OK_INTENTS = ['demo', 'pricing', 'features', 'gst', 'whatsapp', 'objVyapar', 'objExpensive', 'language', 'unknown'];
+function hnSafeIntent() {
+  if (state.pendingDemo === 'resource') return 'unknown';
+  return HN_OK_INTENTS.indexOf(state.intent) >= 0 ? state.intent : 'demo';
 }
 
 function articleDef() {
