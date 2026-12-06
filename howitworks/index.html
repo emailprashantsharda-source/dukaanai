@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://hisaabnow.com/howitworks">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream:#FAFAF7; --card:#FFFFFF; --ink:#0A0A0A; --ink-2:#52525B; --ink-3:#8C8C8C;
@@ -232,6 +232,42 @@
   }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important; scroll-behavior:auto} .scr-fade{opacity:1;transform:none} }
   :focus-visible{outline:3px solid var(--gold); outline-offset:2px; border-radius:6px}
+</style>
+<style id="hn-ds">
+/* ── HisaabNow design system re-skin (Dec 2026) — palette and type.
+      Layout, demo screens, shop picker and all scripts are unchanged. ── */
+:root{
+  --cream:#FFFCF7; --card:#FFFFFF; --ink:#0F1B3D; --ink-2:#4F5B78; --ink-3:#6B7690;
+  --gold:#2748D8; --gold-soft:#EAF0FF; --gold-deep:#2748D8;
+  --line:#E9E5DC; --line-2:#DCD6C8; --ink-line:#EFEBE3;
+  --green:#0B8A5F; --green-soft:#DFF6EC;
+  --logo-grad:linear-gradient(135deg,#000 0%,#FFC043 100%);
+  --disp:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(15,27,61,.05),0 8px 24px rgba(15,27,61,.07);
+  --shadow-lg:0 2px 6px rgba(15,27,61,.05),0 28px 60px -20px rgba(39,72,216,.28);
+}
+.disp,h1,h2,h3{letter-spacing:-.025em}
+header{background:rgba(255,252,247,.92)}
+.hn-wm,.hn-wm .n{color:#000}
+.phone{background:#0F1B3D}
+/* Primary buttons: blue */
+.btn-gold{background:#2748D8;box-shadow:0 10px 22px -8px rgba(39,72,216,.55)}
+.btn-gold:hover{background:#1C37B0}
+/* Text that sat on gold now sits on blue: make it white */
+.scr-cta.gold,.rstep.on .rn,.cats-change:hover{color:#fff}
+.cats-change{color:#1C37B0}
+.ftip{color:#24305A}
+.scr-pill{color:#0B8A5F}
+.rstep.tblstep .rn{color:#0B8A5F}
+/* Closing band */
+.band{background:linear-gradient(135deg,#1B2D77 0%,#2748D8 60%,#4A63E6 100%)}
+.band::before{color:rgba(255,255,255,.07)}
+.band p{color:rgba(255,255,255,.86)}
+.band .btn-gold{background:#fff;color:#1C37B0;box-shadow:0 14px 28px -10px rgba(0,0,0,.4)}
+.band .btn-gold:hover{background:#EAF0FF;box-shadow:0 14px 28px -10px rgba(0,0,0,.45)}
+.band .bnote{color:rgba(255,255,255,.75)}
+.sticky{background:rgba(255,252,247,.92)}
+:focus-visible{outline-color:#2748D8}
 </style>
 <script src="/hn-analytics.js" defer></script>
 </head>
