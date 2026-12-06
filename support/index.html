@@ -308,6 +308,52 @@ body::before{
   .king{max-width:100%}
 }
 </style>
+<style id="hn-ds">
+/* ── HisaabNow design system re-skin (Dec 2026) — palette, type, brand logo.
+      Layout and all chat behaviour are unchanged. ── */
+:root{
+  --bg:#FFFCF7; --surface:#FFFFFF; --surface-2:#EAF0FF; --surface-warm:#F3F0FF;
+  --ink:#0F1B3D; --text:#0F1B3D; --text-2:#4F5B78; --text-3:#6B7690; --text-4:#9AA3B8;
+  --border:#E9E5DC; --border-2:#DCE4F7; --border-3:#DCD6C8;
+  --gold:#2748D8; --gold-2:#1C37B0; --gold-deep:#2748D8; --gold-tint:#EAF0FF; --gold-soft:#C9D7FF;
+  --navy:#0F1B3D; --navy-deep:#0A1230; --success:#0B8A5F; --success-soft:#DFF6EC;
+  --sh-sm:0 1px 2px rgba(15,27,61,.06),0 2px 8px rgba(15,27,61,.04);
+  --sh-md:0 8px 28px -8px rgba(15,27,61,.14),0 2px 6px rgba(15,27,61,.05);
+  --sh-lg:0 28px 60px -24px rgba(15,27,61,.28),0 8px 20px -8px rgba(15,27,61,.08);
+  --sh-gold:0 10px 22px -8px rgba(39,72,216,.55);
+}
+/* Brand mark: the real HisaabNow logo */
+.brand-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#000 0%,#FFC043 100%);display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.brand-logo::before{content:'';display:block;width:16px;height:12px;background:linear-gradient(to top,#fff 30%,transparent 30%) 0 100%/3px 100% no-repeat,linear-gradient(to top,#fff 60%,transparent 60%) 6px 100%/3px 100% no-repeat,linear-gradient(to top,#fff 90%,transparent 90%) 12px 100%/3px 100% no-repeat}
+.brand-logo::after{content:'✦';position:absolute;top:-2px;right:-3px;font-size:12px;color:#FFC043;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.brand-txt .b1{color:#000}
+.hdr{background:rgba(255,252,247,.92)!important}
+.hdr-app{background:var(--blue,#2748D8);box-shadow:0 10px 22px -8px rgba(39,72,216,.55)}
+.hdr-app:hover{background:#1C37B0}
+/* Munim avatar + intro */
+.avatar{background:linear-gradient(150deg,#ECE8FF 0%,#C9D7FF 100%)}
+.avatar svg{stroke:#2748D8}
+.msg.user .avatar svg{stroke:#fff}
+.intro::before{background:linear-gradient(90deg,#2748D8,#5B4BC8)}
+.intro-eyebrow{color:#2748D8}
+.intro h1 em{color:#2748D8}
+.sla-chip.green{border-color:#BDE8D3;color:#0B8A5F}
+.typing span{background:#2748D8}
+.chip:hover{border-color:#2748D8}
+/* King priority card */
+.king{background:linear-gradient(135deg,#1B2D77 0%,#2748D8 60%,#4A63E6 100%)}
+.king::after{background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+.king-tag{color:#C9D7FF}
+.king-cta{background:#fff;color:#1C37B0}
+/* Composer + forms */
+.composer-bar:focus-within{border-color:#2748D8;box-shadow:0 0 0 4px rgba(39,72,216,.12),var(--sh-md)}
+.send svg{stroke:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#2748D8;box-shadow:0 0 0 3px rgba(39,72,216,.14)}
+.submit{background:#2748D8;box-shadow:0 10px 22px -8px rgba(39,72,216,.55)}
+.submit:hover{background:#1C37B0}
+.esc-alt a,.mini-btn.good:hover{color:#0B8A5F}
+.bubble .callout.warn{color:#B8324F}
+</style>
 <script src="/hn-analytics.js" defer></script>
 </head>
 <body>
@@ -316,9 +362,7 @@ body::before{
 <header class="hdr">
   <div class="hdr-in">
     <a class="brand" href="https://hisaabnow.com" aria-label="HisaabNow home">
-      <span class="munim-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#3a2a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity=".0"/><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><path d="M9 11h6M9 15h6M9 8h3"/></svg>
-      </span>
+      <span class="brand-logo" aria-hidden="true"></span>
       <span class="brand-txt">
         <span class="b1">HisaabNow</span>
         <span class="b2" data-i18n="hdr.sub">Support · Ask Munim</span>
