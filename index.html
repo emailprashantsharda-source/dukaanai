@@ -336,7 +336,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ──────────────────────────────────────────────────────────────
    HisaabNow marketing homepage — approved reference palette (Dec 2026)
@@ -773,6 +773,114 @@ section{position:relative}
 .reveal.in{opacity:1;transform:none}
 .reveal.delay-1{transition-delay:.08s}.reveal.delay-2{transition-delay:.16s}.reveal.delay-3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.biz-card,.feat,.btn{transition:none}}
+
+/* ══ Reference match pass (Dec 2026): compact proportions, light devices, Poppins headings ══ */
+:root{--font-display:"Poppins","Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
+.wrap{max-width:1240px}
+/* hero */
+.hero{padding:20px 0 26px;background:
+  radial-gradient(820px 460px at 78% 30%,#E6EAFD 0,rgba(230,234,253,0) 72%),
+  radial-gradient(420px 360px at 2% 8%,#EEEDFD 0,rgba(238,237,253,0) 70%),
+  radial-gradient(380px 300px at 100% 100%,#EFEEFD 0,rgba(239,238,253,0) 70%),
+  linear-gradient(180deg,#F6F7FE 0,#FAFAFE 100%)}
+.eyebrow{background:#ECEAFB;color:var(--navy);font-weight:600}
+.hero h1{font-size:clamp(30px,6.4vw,46px);line-height:1.1;margin-top:12px}
+.hero-sub{font-size:16px;margin-top:10px;color:var(--navy-2)}
+.cta-row{margin-top:18px}
+.hero-trust{margin-top:14px;font-size:13.5px}
+.btn-ghost{border-color:var(--blue);color:var(--navy)}
+.btn-ghost .ic{color:var(--blue)}
+/* light, silver phone like the reference */
+.phone{background:linear-gradient(160deg,#F4F5F9 0,#DCDEE8 100%);border:1px solid #C9CCD8;padding:7px}
+.phone-screen{background:linear-gradient(180deg,#F1F1FD 0,#fff 45%)}
+.ph-chip{background:#fff;border-color:#E3E2F6}
+.dash{border-color:#2B2D36;box-shadow:0 24px 44px -26px rgba(29,31,65,.4)}
+.laptop-base{background:linear-gradient(180deg,#E6E7EE,#C8CAD6)}
+.insight{background:#F1EFFD}
+@media(min-width:960px){.hero{padding:26px 0 30px}.hero-grid{grid-template-columns:.92fr 1.08fr}}
+@media(min-width:760px){.hero-visual{min-height:368px}.phone{top:30px}}
+/* sections: tighter rhythm */
+.sec{padding:26px 0}
+.sec-tight{padding:8px 0}
+@media(min-width:900px){.sec{padding:30px 0}.sec-tight{padding:10px 0}}
+.sec-head{margin-bottom:16px}
+.sec-head h2{font-size:clamp(22px,2.7vw,28px)}
+.biz{padding-bottom:10px}
+/* industry cards */
+.biz-grid{gap:12px}
+.biz-card .body{padding:14px 0 14px 14px}
+.biz-card h3{font-size:19px}
+.biz-card .chip .ic{font-size:24px}
+@media(min-width:1140px){.biz-card{min-height:172px}.biz-card .body{padding:14px 14px 12px}.biz-card h3{font-size:18px}.biz-card p{font-size:12px;max-width:56%}.biz-card .photo{width:60%;height:100%;top:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}}
+/* earn strip */
+.earn{background:linear-gradient(90deg,#F1F0FB 0,#EFEEFC 50%,#E9E7FB 100%);border:0;padding:10px}
+.earn-eye{background:#E3DFF8}
+.earn-copy h2{font-size:clamp(20px,2.4vw,25px)}
+.earn-copy p{font-size:14px}
+.earn-peak .bars{height:84px}
+@media(min-width:1100px){.earn-photo{min-height:150px}}
+/* features */
+.feat-grid{gap:10px}
+.feat{padding:12px 14px;gap:12px;align-items:center}
+.feat .fi{width:40px;height:40px;background:transparent}
+.feat .fi .ic{font-size:24px}
+.feat h3{font-size:14.5px;margin-bottom:2px}
+.feat p{font-size:12.5px;line-height:1.4}
+/* previews */
+.shot .view{height:132px;padding:8px}
+.shot .view .ui{zoom:.68}
+.v1 img{width:86px}
+.shot figcaption{padding-top:8px}
+.shot figcaption b{font-size:14px}
+.shot figcaption span{font-size:12px}
+.shots-note{margin-top:8px}
+/* munim + multi */
+.munim{padding:16px 22px;background:linear-gradient(90deg,#EEF0FD 0,#F0EEFD 60%,#EDEBFC 100%);border:0}
+.munim-copy h2{font-size:clamp(21px,2.6vw,26px)}
+.munim-copy p{font-size:14px}
+.try-list>span{padding:7px 12px;font-size:13px}
+.insight-card{padding:12px 14px}
+.insight-card p{font-size:13px}
+@media(min-width:1100px){.munim .mascot{width:104px;height:104px}}
+.munim-note{margin-top:6px;font-size:12px}
+.multi{padding:16px 22px;background:#FAF9FB;border:0}
+.multi-copy h2{font-size:clamp(20px,2.4vw,24px)}
+.checks{margin-top:8px;gap:4px}
+.checks li{font-size:13.5px}
+/* pricing */
+.pricing{padding-top:28px}
+.price-card{padding:18px 18px}
+.price-num{font-size:34px}
+.price-list{margin:12px 0 14px;gap:4px}
+.price-list li{font-size:12.5px}
+.price-list li.price-group{padding-top:4px;font-size:10px}
+.price-cta{min-height:40px;font-size:14px}
+.side-head h2{font-size:clamp(24px,2.8vw,30px);line-height:1.15}
+/* FAQ */
+.faq{padding-top:14px}
+.faq-list{gap:6px}
+.faq-q{min-height:38px;padding:8px 14px;font-size:13.5px}
+.faq-a{font-size:13.5px}
+/* about, blog, CTA, footer */
+.about-mini{padding:18px 0 0}
+.about-mini p{font-size:13.5px}
+.hn-blog-related{padding:14px 0!important}
+.hn-blog-related h2{font-size:18px!important}
+.final{padding:10px 0 26px}
+.final-card{background:linear-gradient(90deg,#D2E2FC 0,#DAE2FD 55%,#E3DFFB 100%);border:0;padding:16px 24px}
+.final-card h2{font-size:clamp(20px,2.4vw,24px)}
+.final-card p{font-size:14px;margin-top:2px}
+.final-ic{background:transparent;width:48px;height:48px}
+.final-ic .ic{font-size:36px}
+.footer{padding:26px 0 14px;background:#fff}
+.foot-col a{padding:3px 0;font-size:13.5px}
+@media(min-width:960px){.foot-col{border-left:1px solid var(--line);padding-left:20px}}
+.foot-bottom{margin-top:18px;padding-top:12px}
+/* pass 2: thinner preview bezels, compact plan lists */
+.shot .view{border-width:4px;border-bottom-width:6px;border-color:#3A3D4A;border-radius:12px;height:126px}
+@media(min-width:900px){.price-list li.price-group{display:none}.price-list{gap:2px}.price-list li{font-size:12px;line-height:1.35}.price-list li::before{top:1px}}
+.about-mini-inner{max-width:900px}
 </style>
 <script id="HN_LANG_REDIRECT">
 // Legacy support: ?lang=hi was never a real page. Send it to the Hindi URL.
@@ -1052,14 +1160,14 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
       <h2 id="ft-h" class="reveal"><span data-i18n="ft.h.1">Everything You Need to</span> <span class="accent" data-i18n="ft.h.2">Run and Grow</span> <span data-i18n="ft.h.3">Your Business</span></h2>
     </div>
     <div class="feat-grid">
-      <article class="feat f1 reveal" id="f-profit"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></div><div><h3 data-i18n="ft.5.h">Profit &amp; sales tracking</h3><p data-i18n="ft.5.p">The real cost of every item is subtracted on every bill, so you see gross and net profit, not just sales.</p></div></article>
-      <article class="feat f2 reveal delay-1" id="f-voice"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></div><div><h3 data-i18n="ft.a1">Hindi &amp; English voice billing</h3><p data-i18n="ft.7.p">Make a bill by speaking. Hands stay free during the rush.</p></div></article>
+      <article class="feat f1 reveal" id="f-profit"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></div><div><h3 data-i18n="ft.5.h">Profit &amp; sales tracking</h3><p data-i18n="ft.s1">Track sales, costs and actual profit in real time.</p></div></article>
+      <article class="feat f2 reveal delay-1" id="f-voice"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></div><div><h3 data-i18n="ft.a1">Hindi &amp; English voice billing</h3><p data-i18n="ft.s2">Create bills by speaking — fast and easy.</p></div></article>
       <article class="feat f3 reveal delay-2" id="f-appts"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></div><div><h3 data-i18n="ft.a2">Appointments &amp; bookings</h3><p data-i18n="ft.8.p">Take bookings, manage slots and send WhatsApp confirmations.</p></div></article>
-      <article class="feat f4 reveal delay-3" id="f-crm"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><div><h3 data-i18n="ft.4.h">Customers &amp; CRM</h3><p data-i18n="ft.4.p">Every customer's visits and dues in one place. Run udhaar khaata with WhatsApp reminders and reward repeat customers.</p></div></article>
-      <article class="feat f5 reveal" id="f-inventory"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></div><div><h3 data-i18n="ft.2.h">Inventory &amp; stock</h3><p data-i18n="ft.2.p">Track stock in real time, get low-stock and expiry alerts, and see which items sell fast and which sit idle.</p></div></article>
-      <article class="feat f6 reveal delay-1" id="f-billing"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></div><div><h3 data-i18n="ft.1.h">Billing &amp; GST invoicing</h3><p data-i18n="ft.1.p">GST-ready bills with HSN codes, GSTIN and CGST/SGST/IGST splits. Send receipts on WhatsApp in two taps.</p></div></article>
-      <article class="feat f7 reveal delay-2" id="f-staff"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div><div><h3 data-i18n="ft.3.h">Staff &amp; commissions</h3><p><span data-i18n="ft.3.p">See each person's sales, services and tips, with commissions worked out automatically.</span> <a href="/staff360/" data-i18n="ft.3.l">Attendance? See Staff360 →</a></p></div></article>
-      <article class="feat f8 reveal delay-3" id="f-reports"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></div><div><h3 data-i18n="ft.6.h">Reports &amp; insights</h3><p data-i18n="ft.6.p">Profit reports, cash flow and daily insights from Munim. Export clean reports when it is time to file.</p></div></article>
+      <article class="feat f4 reveal delay-3" id="f-crm"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><div><h3 data-i18n="ft.4.h">Customers &amp; CRM</h3><p data-i18n="ft.s4">Keep customer records, track udhaar and send payment reminders.</p></div></article>
+      <article class="feat f5 reveal" id="f-inventory"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></div><div><h3 data-i18n="ft.2.h">Inventory &amp; stock</h3><p data-i18n="ft.s5">Track stock, get low-stock and expiry alerts.</p></div></article>
+      <article class="feat f6 reveal delay-1" id="f-billing"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></div><div><h3 data-i18n="ft.1.h">Billing &amp; GST invoicing</h3><p data-i18n="ft.s6">Create GST bills with HSN codes and share them on WhatsApp.</p></div></article>
+      <article class="feat f7 reveal delay-2" id="f-staff"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div><div><h3 data-i18n="ft.3.h">Staff &amp; commissions</h3><p><span data-i18n="sh.4.p">Sales per person, with commissions worked out for you.</span> <a href="/staff360/" data-i18n="ft.3.l">Attendance? See Staff360 →</a></p></div></article>
+      <article class="feat f8 reveal delay-3" id="f-reports"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></div><div><h3 data-i18n="ft.6.h">Reports &amp; insights</h3><p data-i18n="ft.s8">Profit reports, cash flow and daily insights from Munim.</p></div></article>
     </div>
   </div>
 </section>
@@ -1483,17 +1591,17 @@ const I18N = {
     "ft.h.1": "Everything You Need to",
     "ft.h.2": "Run and Grow",
     "ft.h.3": "Your Business",
-    "ft.5.p": "The real cost of every item is subtracted on every bill, so you see gross and net profit, not just sales.",
+    "ft.s1": "Track sales, costs and actual profit in real time.",
     "ft.a1": "Hindi &amp; English voice billing",
-    "ft.7.p": "Make a bill by speaking. Hands stay free during the rush.",
+    "ft.s2": "Create bills by speaking — fast and easy.",
     "ft.a2": "Appointments &amp; bookings",
     "ft.8.p": "Take bookings, manage slots and send WhatsApp confirmations.",
-    "ft.4.p": "Every customer's visits and dues in one place. Run udhaar khaata with WhatsApp reminders and reward repeat customers.",
-    "ft.2.p": "Track stock in real time, get low-stock and expiry alerts, and see which items sell fast and which sit idle.",
-    "ft.1.p": "GST-ready bills with HSN codes, GSTIN and CGST/SGST/IGST splits. Send receipts on WhatsApp in two taps.",
-    "ft.3.p": "See each person's sales, services and tips, with commissions worked out automatically.",
+    "ft.s4": "Keep customer records, track udhaar and send payment reminders.",
+    "ft.s5": "Track stock, get low-stock and expiry alerts.",
+    "ft.s6": "Create GST bills with HSN codes and share them on WhatsApp.",
+    "sh.4.p": "Sales per person, with commissions worked out for you.",
     "ft.3.l": "Attendance? See Staff360 →",
-    "ft.6.p": "Profit reports, cash flow and daily insights from Munim. Export clean reports when it is time to file.",
+    "ft.s8": "Profit reports, cash flow and daily insights from Munim.",
     "how.h": "See HisaabNow in action",
     "sh.1.h": "Sales &amp; profit dashboard",
     "sh.1.p": "Revenue, profit, bills and udhaar at a glance.",
@@ -1513,7 +1621,6 @@ const I18N = {
     "sh.4.s": "sales",
     "sh.4.act": "Commission calculated automatically",
     "sh.4.h": "Staff &amp; commissions",
-    "sh.4.p": "Sales per person, with commissions worked out for you.",
     "sh.5.t": "Udhaar khaata",
     "sh.5.s1": "9 days overdue",
     "sh.5.s2": "3 days",
@@ -1721,17 +1828,17 @@ const I18N = {
     "ft.h.1": "अपना बिज़नेस",
     "ft.h.2": "चलाने और बढ़ाने",
     "ft.h.3": "के लिए सब कुछ",
-    "ft.5.p": "हर बिल पर हर आइटम की असली लागत घटती है, इसलिए आपको ग्रॉस और नेट मुनाफ़ा दिखता है — सिर्फ़ बिक्री नहीं।",
+    "ft.s1": "बिक्री, लागत और असली मुनाफ़ा रियल टाइम में देखें।",
     "ft.a1": "हिंदी और English वॉइस बिलिंग",
-    "ft.7.p": "बोलकर बिल बनाइए। भीड़ के समय हाथ खाली रहते हैं।",
+    "ft.s2": "बोलकर बिल बनाइए — तेज़ और आसान।",
     "ft.a2": "अपॉइंटमेंट और बुकिंग",
     "ft.8.p": "बुकिंग लीजिए, स्लॉट मैनेज कीजिए और WhatsApp पर कन्फ़र्मेशन भेजिए।",
-    "ft.4.p": "हर ग्राहक की विज़िट और बकाया एक जगह। WhatsApp रिमाइंडर के साथ उधार खाता चलाइए और रिपीट ग्राहकों को इनाम दीजिए।",
-    "ft.2.p": "रियल-टाइम स्टॉक ट्रैक कीजिए, कम-स्टॉक और एक्सपायरी अलर्ट पाइए, और देखिए कौन-सा आइटम तेज़ बिकता है और कौन-सा पड़ा रहता है।",
-    "ft.1.p": "HSN कोड, GSTIN और CGST/SGST/IGST के साथ GST-रेडी बिल। रसीद WhatsApp पर दो टैप में।",
-    "ft.3.p": "हर व्यक्ति की बिक्री, सर्विस और टिप देखिए — कमीशन अपने-आप जुड़ता है।",
+    "ft.s4": "ग्राहकों का रिकॉर्ड रखें, उधार ट्रैक करें और पेमेंट रिमाइंडर भेजें।",
+    "ft.s5": "स्टॉक ट्रैक करें, लो-स्टॉक और एक्सपायरी अलर्ट पाएं।",
+    "ft.s6": "HSN कोड के साथ GST बिल बनाइए और WhatsApp पर भेजिए।",
+    "sh.4.p": "हर व्यक्ति की बिक्री, और कमीशन अपने-आप।",
     "ft.3.l": "अटेंडेंस चाहिए? Staff360 देखिए →",
-    "ft.6.p": "मुनाफ़ा रिपोर्ट, कैश फ्लो और मुनीम के रोज़ के इनसाइट। फ़ाइलिंग के समय साफ़ रिपोर्ट निकालिए।",
+    "ft.s8": "मुनाफ़ा रिपोर्ट, कैश फ़्लो और मुनीम से रोज़ की इनसाइट।",
     "how.h": "HisaabNow को चलते देखिए",
     "sh.1.h": "सेल्स और प्रॉफ़िट डैशबोर्ड",
     "sh.1.p": "बिक्री, मुनाफ़ा, बिल और उधार एक नज़र में।",
@@ -1751,7 +1858,6 @@ const I18N = {
     "sh.4.s": "बिक्री",
     "sh.4.act": "कमीशन अपने-आप जुड़ता है",
     "sh.4.h": "स्टाफ़ और कमीशन",
-    "sh.4.p": "हर व्यक्ति की बिक्री, और कमीशन अपने-आप।",
     "sh.5.t": "उधार खाता",
     "sh.5.s1": "9 दिन पुराना",
     "sh.5.s2": "3 दिन",
