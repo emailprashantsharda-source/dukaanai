@@ -493,6 +493,36 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-.025
 .ph-chip{display:block;width:100%;text-align:left;font-size:12px;font-weight:600;padding:8px 11px;border-radius:10px;background:#fff;color:var(--navy);border:1px solid var(--line-2)}
 .ph-mic{margin:auto auto 0;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px -8px rgba(184,134,11,.7)}
 .ph-mic .ic{font-size:20px}
+/* Munim interactive demo (hero phone) */
+.phone-screen{height:430px;min-height:0;overflow:hidden;position:relative}
+.md-chat{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:7px}
+.md-chat::-webkit-scrollbar{display:none}
+.md-chips{display:flex;flex-direction:column;gap:7px}
+button.ph-chip{font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+button.ph-chip:hover,button.ph-chip:focus-visible{border-color:#FFC043;background:#FFF9E8;outline:none}
+button.ph-mic{border:0;cursor:pointer;font-family:inherit;flex-shrink:0}
+button.ph-mic.on{background:#B8860B;animation:mdp 1s infinite}
+@keyframes mdp{50%{box-shadow:0 0 0 9px rgba(255,192,67,.35)}}
+.md-m{display:flex;gap:6px;animation:mdin .25s ease}
+.md-m.u{justify-content:flex-end}
+@keyframes mdin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.md-b{max-width:92%;padding:8px 10px;border-radius:12px;font-size:11px;line-height:1.4;color:#18181B}
+.md-m.u .md-b{background:#18181B;color:#fff;border-bottom-right-radius:4px}
+.md-m.a .md-b{background:#fff;border:1px solid #F0E9DD;border-bottom-left-radius:4px;box-shadow:0 4px 12px -10px rgba(0,0,0,.4);width:100%;max-width:100%}
+.md-big{font-family:var(--font-display);font-size:20px;font-weight:800;line-height:1.15}
+.md-up{color:#16A34A;font-weight:700;font-size:10px}
+.md-r{display:flex;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed #F0E9DD;font-size:10.5px}
+.md-r:last-of-type{border:0}
+.md-bd{font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:#FFE9E4;color:#B3361C;white-space:nowrap}.md-bd.o{background:#FFF1CC;color:#8A5A00}
+.md-bars{display:flex;align-items:flex-end;gap:4px;height:34px;margin:6px 0 2px}.md-bars i{flex:1;background:#FFE082;border-radius:3px 3px 1px 1px}.md-bars i.hi{background:#18181B}
+.md-wa{margin-top:6px;display:inline-flex;gap:5px;align-items:center;border:0;border-radius:8px;background:#22C55E;color:#fff;font:700 10.5px Inter,sans-serif;padding:6px 9px}
+.md-wa.done{background:#E6F9EE;color:#0B7A4B}
+.md-typing{display:inline-flex;gap:3px;padding:3px 1px}.md-typing i{width:5px;height:5px;border-radius:50%;background:#C9B27A;animation:mdb 1s infinite}.md-typing i:nth-child(2){animation-delay:.15s}.md-typing i:nth-child(3){animation-delay:.3s}
+@keyframes mdb{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.md-f{display:flex;flex-wrap:wrap;gap:5px}.md-f button{border:1px solid #EEE5D2;background:#fff;border-radius:999px;padding:4px 9px;font:600 10px Inter,sans-serif;cursor:pointer}.md-f button:hover{border-color:#FFC043;background:#FFF9E8}
+.md-hint{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:10px;color:#8A6A0B;font-weight:600;pointer-events:none}
+@media(min-width:760px){.phone{width:204px}.phone-screen{height:356px}.md-b{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.md-m,.md-typing i,button.ph-mic.on{animation:none}}
 .stats-m{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .stats-m .kpi.k3{grid-column:1/-1}
 .sample-note{font-size:11.5px;color:var(--muted-2);text-align:center}
@@ -1177,15 +1207,19 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
           </div>
         </div>
         <div class="laptop-base" aria-hidden="true"></div>
-        <!-- Phone: Munim -->
-        <div class="phone" aria-hidden="true">
+        <!-- Phone: Munim (interactive sample demo; autoplays until touched) -->
+        <div class="phone" id="mdemo">
           <div class="phone-screen">
             <div class="ph-head"><span class="brand-logo"></span>HisaabNow</div>
-            <div class="munim-hello"><svg viewBox="0 0 160 160"><use href="#munim"/></svg><b data-i18n="ph.hi">नमस्ते! मैं मुनीम हूँ</b><span data-i18n="ph.role">आपका AI बिज़नेस सलाहकार</span></div>
-            <span class="ph-chip" data-i18n="r.ph1">Aaj ka profit batao</span>
-            <span class="ph-chip" data-i18n="r.ph2">Stock kam ho raha hai?</span>
-            <span class="ph-chip" data-i18n="r.ph3">Kal ki sales kaisi thi?</span>
-            <div class="ph-mic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></div>
+            <div class="md-chat" id="md-chat" aria-live="polite">
+              <div class="munim-hello" id="md-hello"><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#munim"/></svg><b data-i18n="ph.hi">नमस्ते! मैं मुनीम हूँ</b><span data-i18n="ph.role">आपका AI बिज़नेस सलाहकार</span></div>
+              <div class="md-chips" id="md-chips">
+                <button type="button" class="ph-chip" data-md="profit" data-i18n="r.ph1">Aaj ka profit batao</button>
+                <button type="button" class="ph-chip" data-md="stock" data-i18n="r.ph2">Stock kam ho raha hai?</button>
+                <button type="button" class="ph-chip" data-md="sales" data-i18n="r.ph3">Kal ki sales kaisi thi?</button>
+              </div>
+            </div>
+            <button type="button" class="ph-mic" id="md-mic" aria-label="Try voice (demo)"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
           </div>
         </div>
         <!-- Mobile: compact stat tiles in place of the laptop frame -->
@@ -3841,6 +3875,32 @@ function setupMobileKeyboard() {
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
   nav.querySelectorAll('.nav-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
   window.addEventListener('resize',function(){if(wide()){nav.classList.remove('open');}});
+})();
+</script>
+<script>
+/* Hero Munim demo: sample answers only, autoplays until the visitor touches it */
+(function(){var ph=document.getElementById('mdemo');if(!ph)return;
+var chat=document.getElementById('md-chat'),hello=document.getElementById('md-hello'),chips=document.getElementById('md-chips'),mic=document.getElementById('md-mic');
+var A={profit:{q:'Aaj ka profit batao',h:'Is mahine ka profit<div class="md-big">₹2,00,000</div><span class="md-up">▲ 22% · 40% margin</span><div class="md-r"><span>Atta 5 kg</span><b>₹36,000</b></div><div class="md-r"><span>Cooking oil 1 L</span><b>₹24,500</b></div>'},
+stock:{q:'Stock kam ho raha hai?',h:'3 items kam hain:<div class="md-r"><span>Atta 5 kg</span><span class="md-bd">2 bache</span></div><div class="md-r"><span>Cooking oil 1 L</span><span class="md-bd">4 bache</span></div><div class="md-r"><span>Sugar 1 kg</span><span class="md-bd o">9 din expiry</span></div><span class="md-wa" data-wa="1">Supplier ko WhatsApp bhejein</span>'},
+sales:{q:'Kal ki sales kaisi thi?',h:'Kal ki sales<div class="md-big">₹18,400</div><span class="md-up">▲ 8% · 67 bills</span><div class="md-bars"><i style="height:30%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:78%"></i><i class="hi" style="height:100%"></i><i style="height:70%"></i></div>2–4 PM mein sales dheemi thi. Combo offer try karein.'}};
+var names={profit:'Aaj ka profit',stock:'Stock check',sales:'Kal ki sales'},busy=false,auto=false,timer=null,step=0,started=false;
+function el(c,h){var d=document.createElement('div');d.className=c;d.innerHTML=h;return d}
+function scroll(){chat.scrollTop=chat.scrollHeight}
+function clearAll(){chat.querySelectorAll('.md-m,.md-f').forEach(function(e){e.remove()});hello.style.display='';chips.style.display='';busy=false;chat.scrollTop=0;requestAnimationFrame(function(){chat.scrollTop=0})}
+function ask(k){if(busy)return;busy=true;hello.style.display='none';chips.style.display='none';chat.querySelectorAll('.md-f').forEach(function(e){e.remove()});
+ var u=el('md-m u','<div class="md-b"></div>');u.firstChild.textContent=A[k].q;chat.appendChild(u);
+ var a=el('md-m a','<div class="md-b"><span class="md-typing"><i></i><i></i><i></i></span></div>');chat.appendChild(a);scroll();
+ setTimeout(function(){a.firstChild.innerHTML=A[k].h;var f=el('md-f','');Object.keys(names).filter(function(x){return x!==k}).forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=names[x];b.onclick=function(){stop();ask(x)};f.appendChild(b)});chat.appendChild(f);scroll();busy=false},800)}
+function stop(){if(!auto)return;auto=false;clearTimeout(timer);clearAll()}
+function tick(){if(!auto)return;var seq=['profit','stock','sales'];
+ if(step>=seq.length){step=0;timer=setTimeout(function(){if(!auto)return;clearAll();timer=setTimeout(tick,1800)},3600);return}
+ var k=seq[step++];ask(k);if(k==='stock')setTimeout(function(){var w=chat.querySelector('[data-wa]');if(auto&&w){w.classList.add('done');w.textContent='✓ Message bhej diya (demo)'}},2400);timer=setTimeout(tick,4600)}
+chips.addEventListener('click',function(e){var b=e.target.closest('[data-md]');if(b){stop();ask(b.dataset.md)}});
+mic.addEventListener('click',function(){stop();if(busy)return;mic.classList.add('on');setTimeout(function(){mic.classList.remove('on');var ks=Object.keys(A);ask(ks[Math.floor(Math.random()*3)])},1500)});
+ph.addEventListener('pointerdown',stop,true);
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if(en[0].isIntersecting&&!started){started=true;auto=true;timer=setTimeout(tick,1500);ob.disconnect()}},{threshold:.5}).observe(ph)}
 })();
 </script>
 </body>
