@@ -312,15 +312,15 @@ body::before{
 /* ── HisaabNow design system re-skin (Dec 2026) — palette, type, brand logo.
       Layout and all chat behaviour are unchanged. ── */
 :root{
-  --bg:#FDFDFE; --surface:#FFFFFF; --surface-2:#E8ECF9; --surface-warm:#E8ECF9;
-  --ink:#1D1F41; --text:#1D1F41; --text-2:#55566F; --text-3:#7A7B92; --text-4:#9AA3B8;
-  --border:#E3E7F1; --border-2:#D9DEEA; --border-3:#D9DEEA;
-  --gold:#0048EE; --gold-2:#003BC7; --gold-deep:#0048EE; --gold-tint:#E8ECF9; --gold-soft:#C9D4F4;
-  --navy:#1D1F41; --navy-deep:#0A1230; --success:#16A34A; --success-soft:#EAF8EE;
-  --sh-sm:0 1px 2px rgba(29,31,65,.06),0 2px 8px rgba(29,31,65,.04);
-  --sh-md:0 8px 28px -8px rgba(29,31,65,.14),0 2px 6px rgba(29,31,65,.05);
-  --sh-lg:0 28px 60px -24px rgba(29,31,65,.28),0 8px 20px -8px rgba(29,31,65,.08);
-  --sh-gold:0 10px 22px -8px rgba(0,72,238,.55);
+  --bg:#FFFBF5; --surface:#FFFFFF; --surface-2:#FEF3C7; --surface-warm:#FEF3C7;
+  --ink:#18181B; --text:#18181B; --text-2:#545454; --text-3:#6B6B6B; --text-4:#9AA3B8;
+  --border:#F0E9DD; --border-2:#EEE5D2; --border-3:#EEE5D2;
+  --gold:#111111; --gold-2:#000000; --gold-deep:#111111; --gold-tint:#FEF3C7; --gold-soft:#FFE082;
+  --navy:#18181B; --navy-deep:#0A1230; --success:#16A34A; --success-soft:#EAF8EE;
+  --sh-sm:0 1px 2px rgba(24,24,27,.06),0 2px 8px rgba(24,24,27,.04);
+  --sh-md:0 8px 28px -8px rgba(24,24,27,.14),0 2px 6px rgba(24,24,27,.05);
+  --sh-lg:0 28px 60px -24px rgba(24,24,27,.28),0 8px 20px -8px rgba(24,24,27,.08);
+  --sh-gold:0 10px 22px -8px rgba(184,134,11,.55);
 }
 /* Brand mark: the real HisaabNow logo */
 .brand-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#000 0%,#FFC043 100%);display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
@@ -328,35 +328,42 @@ body::before{
 .brand-logo::after{content:'✦';position:absolute;top:-2px;right:-3px;font-size:12px;color:#FFC043;text-shadow:0 1px 2px rgba(0,0,0,.15)}
 .brand-txt .b1{color:#000}
 .hdr{background:rgba(253,253,254,.92)!important}
-.hdr-app{background:var(--blue,#0048EE);box-shadow:0 10px 22px -8px rgba(0,72,238,.55)}
-.hdr-app:hover{background:#003BC7}
+.hdr-app{background:var(--blue,#111111);box-shadow:0 10px 22px -8px rgba(184,134,11,.55)}
+.hdr-app:hover{background:#000000}
 /* Munim avatar + intro */
-.avatar{background:linear-gradient(150deg,#E8ECF9 0%,#C9D4F4 100%)}
-.avatar svg{stroke:#0048EE}
+.avatar{background:linear-gradient(150deg,#FEF3C7 0%,#FFE082 100%)}
+.avatar svg{stroke:#111111}
 .msg.user .avatar svg{stroke:#fff}
-.intro::before{background:linear-gradient(90deg,#0048EE,#0048EE)}
-.intro-eyebrow{color:#0048EE}
-.intro h1 em{color:#0048EE}
+.intro::before{background:linear-gradient(90deg,#111111,#111111)}
+.intro-eyebrow{color:#111111}
+.intro h1 em{color:#111111}
 .sla-chip.green{border-color:#BFE6CB;color:#16A34A}
-.typing span{background:#0048EE}
-.chip:hover{border-color:#0048EE}
+.typing span{background:#111111}
+.chip:hover{border-color:#111111}
 /* King priority card */
-.king{background:#E8ECF9;color:#1D1F41;border:1px solid #D9DEEA}
-.king h3{color:#1D1F41}
-.king p{color:#55566F}
-.king a:not(.king-cta){color:#0048EE}
+.king{background:#FEF3C7;color:#18181B;border:1px solid #EEE5D2}
+.king h3{color:#18181B}
+.king p{color:#545454}
+.king a:not(.king-cta){color:#111111}
 .king::after{display:none}
-.king-tag{color:#0048EE}
-.king-cta{background:#0048EE;color:#fff}
+.king-tag{color:#111111}
+.king-cta{background:#111111;color:#fff}
 /* Composer + forms */
-.composer-bar:focus-within{border-color:#0048EE;box-shadow:0 0 0 4px rgba(0,72,238,.12),var(--sh-md)}
+.composer-bar:focus-within{border-color:#111111;box-shadow:0 0 0 4px rgba(184,134,11,.12),var(--sh-md)}
 .send svg{stroke:#fff}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:#0048EE;box-shadow:0 0 0 3px rgba(0,72,238,.14)}
-.submit{background:#0048EE;box-shadow:0 10px 22px -8px rgba(0,72,238,.55)}
-.submit:hover{background:#003BC7}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#111111;box-shadow:0 0 0 3px rgba(184,134,11,.14)}
+.submit{background:#111111;box-shadow:0 10px 22px -8px rgba(184,134,11,.55)}
+.submit:hover{background:#000000}
 .esc-alt a,.mini-btn.good:hover{color:#16A34A}
 .bubble .callout.warn{color:#C8344F}
-.king .later{color:#55566F}
+.king .later{color:#545454}
+/* gold theme (restored): ink buttons, gold accents */
+:root{--hn-gold:#FFC043;--hn-gold-deep:#B8860B}
+.hero h1 .accent,.accent{color:#B8860B!important}
+.btn-primary{background:#111;color:#fff;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.btn-ghost{border-color:#EEE5D2;background:#fff;color:#18181B}.btn-ghost .ic{color:#B8860B}
+.nav-login{border-color:#D4C8B5;color:#18181B}
+.biz-card .go{color:#18181B}
 </style>
 <script src="/hn-analytics.js" defer></script>
 </head>
