@@ -238,10 +238,42 @@
         },
         {
           "@type": "Question",
+          "name": "Can I track stylist commissions, dish profit, or customer udhaar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — these are core features for the verticals that need them. Salons get per-stylist daily totals, services, tips, commission. Restaurants get per-dish profit (Munim flags any dish priced below cost). Kirana stores get a udhaar khaata with auto-WhatsApp reminders to customers whose debts cross 7 or 14 days. Sweet shops get expiry alerts to discount before discarding. Cafés get ingredient-stock alerts when a key ingredient is running out."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Which businesses can use HisaabNow?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "It's designed for five business types: cafés &amp; coffee shops (recipe cost tracking, voice billing for the morning rush), salons &amp; barber shops (appointment booking, stylist commissions, repeat-customer CRM), restaurants (table-wise billing, kitchen ticket printing, per-dish profit), sweet shops &amp; mithai stores (weight-based pricing, festival inventory, expiry tracking), and kirana &amp; grocery stores (barcode scanning, udhaar khaata with WhatsApp reminders). One platform, five vertical-tuned experiences."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a separate barcode scanner or printer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Barcode scanning works with your phone camera — point, beep, item added. If you want a USB scanner for speed at busy counters, HisaabNow supports those too. For receipts: WhatsApp share, PDF download, or any standard Bluetooth thermal printer. Restaurants can connect a kitchen-side printer for ticket printing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does HisaabNow work in Hindi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Full Hindi UI plus Hindi voice billing — say \"do cappuccino, ek brownie\" and HisaabNow adds them to the bill. Voice recognition handles Hindi numerals (ek, do, teen, char...) so you can bill hands-free during the rush. The whole interface, every screen, every button, switches between English and Hindi with one tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost? Is there a trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7-day trial — every feature, no card needed. After that, Pro — ₹499/month or ₹4,990/year for a single shop: appointment booking, voice billing, staff commissions, customer loyalty CRM, inventory, udhaar khaata and daily profit insights. King — ₹799/month or ₹7,990/year adds up to 5 outlets, a recipe &amp; cost-of-goods calculator, predictive reorder alerts, cross-outlet benchmarking and the advanced AI Munim. The annual plan gives you 2 months free. Cancel anytime via Google Play."
           }
         },
         {
@@ -262,42 +294,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do I need a separate barcode scanner or printer?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Barcode scanning works with your phone camera — point, beep, item added. If you want a USB scanner for speed at busy counters, HisaabNow supports those too. For receipts: WhatsApp share, PDF download, or any standard Bluetooth thermal printer. Restaurants can connect a kitchen-side printer for ticket printing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does it cost? Is there a trial?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "7-day trial — every feature, no card needed. After that, Pro — ₹499/month or ₹4,990/year for a single shop: appointment booking, voice billing, staff commissions, customer loyalty CRM, inventory, udhaar khaata and daily profit insights. King — ₹799/month or ₹7,990/year adds up to 5 outlets, a recipe &amp; cost-of-goods calculator, predictive reorder alerts, cross-outlet benchmarking and the advanced AI Munim. The annual plan gives you 2 months free. Cancel anytime via Google Play."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Can I change or cancel my plan?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "You can cancel anytime through Google Play. After your 7-day trial you choose Pro or King, and the trial includes every King feature, so you can try everything first. Need help with your plan? Message us on WhatsApp at +91 78383 61200."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does HisaabNow work in Hindi?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Full Hindi UI plus Hindi voice billing — say \"do cappuccino, ek brownie\" and HisaabNow adds them to the bill. Voice recognition handles Hindi numerals (ek, do, teen, char...) so you can bill hands-free during the rush. The whole interface, every screen, every button, switches between English and Hindi with one tap."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I track stylist commissions, dish profit, or customer udhaar?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes — these are core features for the verticals that need them. Salons get per-stylist daily totals, services, tips, commission. Restaurants get per-dish profit (Munim flags any dish priced below cost). Kirana stores get a udhaar khaata with auto-WhatsApp reminders to customers whose debts cross 7 or 14 days. Sweet shops get expiry alerts to discount before discarding. Cafés get ingredient-stock alerts when a key ingredient is running out."
           }
         },
         {
@@ -882,77 +882,105 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
 @media(min-width:900px){.price-list li.price-group{display:none}.price-list{gap:2px}.price-list li{font-size:12px;line-height:1.35}.price-list li::before{top:1px}}
 .about-mini-inner{max-width:900px}
 
-/* ══ Calm Sage theme (approved Dec 2026) ══════════════════════════════
-   One calm accent (sage #2F7A68) on warm off-white; one soft tint for
-   cards/strips; softened photos; light device frames. Logo unchanged. */
+
+/* ══ HisaabNow final palette (brief, Dec 7 2026) ═══════════════════════
+   75–80% white/near-white · 15–20% soft pastel surfaces · ~5% brand accent */
 :root{
-  --bg:#FAFAF7; --wash:#EEF4EF; --tint:#EEF4F0; --card:#F6F8F5; --bar:#CFE2DA;
-  --ink:#1F2D2A; --ink2:#56645F; --ink3:#86918D; --acc:#2F7A68; --accsh:rgba(47,122,104,.55); --chk:none;
-  --navy:#1F2D2A; --navy-2:#34433F; --muted:#56645F; --muted-2:#86918D;
-  --line:#E6EAE4; --line-2:#D3DBD3;
-  --blue:#2F7A68; --blue-deep:#24604F; --blue-soft:#EEF4F0; --blue-mid:#CFE2DA;
-  --mint:#E7F1EC; --mint-deep:#2F7A68; --lav:#EEF4F0; --lav-deep:#2F7A68;
-  --peach:#F5F3EC; --peach-deep:#8A6A2E; --rose:#F5F1EF; --rose-deep:#9A4E4E;
-  --sky:#EEF4F0; --sky-deep:#2F7A68;
-  --t-salon:#F6F8F5; --t-cafe:#F6F8F5; --t-rest:#F6F8F5; --t-sweet:#F6F8F5; --t-groc:#F6F8F5;
+  --hn-primary:#0048EE; --hn-navy:#1D1F41; --hn-white:#FDFDFE;
+  --hn-bg:#FDFDFE; --hn-bg-soft:#FAFAFD; --hn-bg-blue:#E8ECF9; --hn-bg-lavender:#F1EBFC;
+  --hn-salon:#F1EBFC; --hn-cafe:#FCF6F1; --hn-restaurant:#E8F7F1; --hn-sweetshop:#F8E6F1; --hn-grocery:#EDF9EC;
+  --hn-text:#1D1F41; --hn-text-muted:#55566F; --hn-border:#E3E7F1; --hn-success:#16A34A;
+  --hn-radius:16px; --hn-shadow:0 8px 28px rgba(29,31,65,0.07);
+  /* map onto the page tokens */
+  --bg:var(--hn-bg); --navy:var(--hn-navy); --navy-2:#2E3058; --muted:var(--hn-text-muted); --muted-2:#7A7B92;
+  --line:var(--hn-border); --line-2:#D9DEEA;
+  --blue:var(--hn-primary); --blue-deep:#003BC7; --blue-soft:var(--hn-bg-blue); --blue-mid:#C9D4F4;
+  --mint:#EAF8EE; --mint-deep:var(--hn-success); --lav:var(--hn-bg-lavender); --lav-deep:#6A4FD0;
+  --t-salon:var(--hn-salon); --t-cafe:var(--hn-cafe); --t-rest:var(--hn-restaurant); --t-sweet:var(--hn-sweetshop); --t-groc:var(--hn-grocery);
+  --sh-md:var(--hn-shadow); --r-md:var(--hn-radius);
 }
-/* shared calming rules for both options */
-body{background:var(--bg)}
-.hero{background:linear-gradient(180deg,var(--wash) 0,var(--bg) 100%)!important}
-.eyebrow{background:var(--tint);color:var(--ink2)}
-h1,h2,h3,h4{color:var(--ink)}
-.accent,.hero h1 .accent{color:var(--acc)!important}
-.hero-sub,.sec-head p,.feat p,.biz-card p,.earn-copy p,.munim-copy p{color:var(--ink2)}
-.btn-primary,.nav-trial,.price-card.featured .price-cta,.ph-mic{background:var(--acc)!important;box-shadow:0 8px 18px -12px var(--accsh)!important}
-.btn-ghost,.nav-login{border-color:var(--line2)!important;color:var(--ink)!important;background:#fff!important}
-.btn-ghost .ic{color:var(--acc)}
-.hero-trust .ic,.checks .ic{color:var(--acc)}
-/* one calm surface for all cards / tiles */
-.biz-card,.feat{background:var(--card)!important;border:1px solid var(--line)!important}
-.biz-card .chip,.biz-card .go,.feat .fi{color:var(--acc)!important}
-.biz-card .photo img,.earn-photo img{filter:saturate(.72) brightness(1.04)}
-.earn,.munim,.multi{background:var(--tint)!important;border:1px solid var(--line)!important}
-.earn-eye{background:#fff;color:var(--acc)}
-.ek.main{background:var(--card)}
-.ek .ic,.ek.main .ic,.ek em,.insight-card .h,.try-list .ic{color:var(--acc)!important}
-.kpi.k1,.kpi.k2,.kpi.k3{background:var(--card)!important}
-.kpi em{color:var(--acc)}
-.insight,.insight-card{background:#fff!important;border-color:var(--line)!important}
-.insight .h{color:var(--acc)}
-.bars i{background:var(--bar)!important}.bars i.hi{background:var(--acc)!important}
-.mt-bars i{background:var(--bar)!important}.mt-row b{color:var(--acc)}
-/* light device frames */
-.dash{border-color:#D7DBE0!important;box-shadow:0 20px 40px -28px rgba(30,40,50,.35)!important}
-.shot .view{border-color:#D7DBE0!important;background:var(--card)!important;box-shadow:none!important}
-.multi-table{border-color:#D7DBE0!important;box-shadow:none!important}
-.phone{background:#EEF0F2!important;border-color:#D7DBE0!important}
-.phone-screen{background:#fff!important}
-.ph-chip{border-color:var(--line)!important}
-/* pricing calm */
-.price-card,.price-card.free,.price-card.king{background:#fff!important;border-color:var(--line)!important}
-.price-card.featured{background:var(--card)!important;border-color:var(--acc)!important;box-shadow:0 18px 40px -30px var(--accsh)!important}
-.rec{background:var(--acc)!important;color:#fff!important}
-.price-tier .ic,.price-card.free .price-tier .ic,.price-card.king .price-tier .ic{color:var(--acc)!important}
-.price-list li::before{filter:var(--chk)}
-.price-cta{border-color:var(--line2)!important;color:var(--acc)!important}
-.price-card.free .price-cta{background:#fff!important}
-.annual-chip,.save-badge,.price-saves{background:var(--tint)!important;color:var(--acc)!important}
-.annual-chip .ic{color:var(--acc)}
-.pricing-toggle{background:var(--tint)!important}
-.faq-item{border-color:var(--line)!important}
-.faq-more a,.hn-blog-related a{color:var(--acc)!important}
-.final-card{background:var(--tint)!important;border:1px solid var(--line)!important}
-.final-ic{color:var(--acc)!important}
-.footer{background:var(--bg)!important}
-.foot-contact .ic,.dd-panel a .ic{color:var(--acc)}
-.nav{background:rgba(255,255,255,.9)!important}
-.lang-toggle a.active{background:var(--tint)!important;color:var(--acc)!important}
-.sample-note,.shots-note,.munim-note{color:var(--ink3)}
-.dash-nav.on,.dash-top .pill{background:var(--tint)!important;color:var(--acc)!important}
-.hn-fab,.hn-fab-chat{filter:saturate(.6)}
-.feat p a,.ft-link,a[href="/staff360/"]{color:var(--acc)!important}
-.biz-card .photo{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.85) 55%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.85) 55%)!important}
-.price-card.featured .price-cta{color:#fff!important}
+.btn-primary{box-shadow:0 8px 18px -10px rgba(0,72,238,.55)}
+.btn-ghost{border:1.5px solid var(--hn-primary);color:var(--hn-navy);background:#fff}
+.btn-ghost .ic{color:var(--hn-primary)}
+.nav-login{border-color:var(--hn-primary);color:var(--hn-primary)}
+/* hero: soft blue/lavender wash like the reference */
+.hero{background:
+  radial-gradient(820px 460px at 80% 28%,#E9ECFA 0,rgba(233,236,250,0) 72%),
+  radial-gradient(420px 360px at 0% 0%,#EFEAFB 0,rgba(239,234,251,0) 70%),
+  linear-gradient(180deg,#F7F8FD 0,var(--hn-bg) 100%)}
+.eyebrow{background:#EEEAF9;color:var(--hn-navy);font-weight:600}
+.hero h1 .accent{color:var(--hn-primary)}
+.kpi.k1{background:#EEF2FC}.kpi.k2{background:#EAF8EE}.kpi.k3{background:#F3EFFC}
+/* industry cards: pastel + illustration bottom-right */
+.biz-card{background:var(--tint);border:0;box-shadow:none}
+.biz-card .art{position:absolute;right:-6px;bottom:-4px;width:58%;pointer-events:none}
+.biz-card .art img{width:100%;height:auto}
+.biz-card .body{width:60%}
+.t-salon{--accent:#6A4FD0}.t-cafe{--accent:#B5651D}.t-rest{--accent:#0E8A5F}.t-sweet{--accent:#C2367A}.t-groc{--accent:var(--hn-success)}
+.biz-card .go{background:#fff;color:var(--hn-primary)}
+@media(min-width:1140px){.biz-card{min-height:178px}.biz-card .body{width:100%}.biz-card p{max-width:60%}.biz-card .art{width:56%;right:-4px;bottom:-2px}}
+@media(max-width:559px){.biz-card{min-height:150px}.biz-card .art{width:46%}}
+/* real profit strip */
+.earn{background:linear-gradient(90deg,#F4F2FC 0,#EFEDFB 55%,#ECEFFB 100%);border:0}
+.earn-eye{background:#E6E0F8;color:#5B45C0}
+.ek.main{background:#EAF8EE}
+/* features: pastel tiles, coloured line icons */
+.feat{border:0}
+.feat .fi{background:transparent}
+.feat .fi-munim svg{width:40px;height:40px}
+.f1{--fb:#EEF2FC;--fc:var(--hn-primary)}.f2{--fb:#F3EFFC;--fc:#6A4FD0}.f3{--fb:#EDF8F0;--fc:var(--hn-success)}.f4{--fb:#FCEFF3;--fc:#D0436B}
+.f5{--fb:#FCF4EC;--fc:#C46A16}.f6{--fb:#EEF2FC;--fc:var(--hn-primary)}.f7{--fb:#F3EFFC;--fc:#6A4FD0}.f8{--fb:#E8ECF9;--fc:var(--hn-primary)}
+/* product previews: 5 in a row, light monitor frames */
+@media(min-width:1180px){.shots{grid-template-columns:repeat(5,1fr)}}
+.shot .view{border:5px solid #3B3E4C;border-bottom-width:7px;border-radius:12px;background:#fff;height:136px}
+.v1{--vb:#fff}
+.ui.voice{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:6px}
+.ui.voice .vq{font-size:13px;font-weight:700;color:var(--hn-navy);background:#F3EFFC;padding:6px 12px;border-radius:999px}
+.vwave{display:flex;align-items:center;gap:5px}
+.vwave i{width:4px;border-radius:3px;background:#B9A9EF;height:14px}
+.vwave i:nth-child(2),.vwave i:nth-child(7){height:22px}.vwave i:nth-child(3),.vwave i:nth-child(6){height:30px}
+.vmic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#7C5CF0;color:#fff;margin:0 6px}
+.vmic .ic{font-size:20px}
+.ui.voice .row{width:100%}
+.remind{display:flex;gap:10px;align-items:flex-start;background:#F6F8FC;border:1px solid var(--hn-border);border-radius:12px;padding:12px;margin-top:10px}
+.remind .wa{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#22C55E;color:#fff;flex-shrink:0}
+.remind .wa .ic{font-size:19px}
+.remind b{display:block;font-size:13px;margin-bottom:3px}
+.remind span{font-size:12px;color:var(--hn-text-muted);line-height:1.4}
+/* Munim strip */
+.munim{background:linear-gradient(90deg,#EEF1FC 0,#F1EEFC 60%,#EEEBFB 100%)}
+.try-list>span{border-color:#E2DDF7}
+.try-list .ic{color:#6A4FD0}
+.insight-card .h{color:#5B45C0}
+.insight-card .ex{display:block;margin-top:6px;font-size:11px;color:var(--muted-2)}
+@media(min-width:1100px){.munim .mascot{width:124px;height:124px}}
+/* multi-outlet: illustration | copy | table */
+.multi{background:var(--hn-bg-soft)}
+.multi-art img{width:100%;max-width:280px;height:auto;margin:0 auto}
+.multi-copy{display:block}
+@media(min-width:900px){.multi{grid-template-columns:.8fr 1fr 1.15fr}}
+.multi-table{border-color:#3B3E4C}
+/* pricing */
+.price-card.featured{background:linear-gradient(180deg,#EEEDFD 0,#FBFBFF 120px)}
+.price-card.free{background:linear-gradient(180deg,#EEF9F1 0,#FDFEFD 110px)}
+.price-card.king{background:linear-gradient(180deg,#FCF4EC 0,#FFFEFD 110px)}
+.rec{background:#FACD3F;color:#3D2C00}
+.annual-chip{background:#E7F8EA;color:#14703A}
+.annual-chip .ic{color:var(--hn-success)}
+/* final CTA + footer */
+.final-card{background:linear-gradient(90deg,#DCE6FC 0,#E3E6FC 60%,#E9E4FB 100%);border:0}
+.final-ic{width:64px;height:64px;background:transparent}
+.final-ic img{width:64px;height:64px}
+.footer{background:#fff;border-top:1px solid var(--hn-border)}
+.foot-contact .built{margin-top:10px;font-weight:700;font-size:14px;color:var(--hn-navy)}
+/* pass 2: larger card art, round icon badges */
+.biz-card .art{width:66%;right:-10px;bottom:-8px}
+@media(min-width:1140px){.biz-card{min-height:184px}.biz-card p{max-width:56%}.biz-card .art{width:66%;right:-10px;bottom:-8px}}
+@media(max-width:559px){.biz-card .art{width:50%}}
+.feat .fi{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75)}
+.feat .fi .ic{font-size:22px}
+.feat .fi-munim svg{width:38px;height:38px}
+@media(max-width:759px){.foot-grid{grid-template-columns:1fr 1fr!important;gap:22px 18px}.foot-brand,.foot-contact{grid-column:1/-1}}
 </style>
 <script id="HN_LANG_REDIRECT">
 // Legacy support: ?lang=hi was never a real page. Send it to the Hindi URL.
@@ -1045,7 +1073,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
           <a href="#f-staff"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="ft.3.h">Staff &amp; commissions</span></a>
           <a href="#f-crm"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="ft.4.h">Customers &amp; CRM</span></a>
           <a href="#f-profit"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><span data-i18n="ft.5.h">Profit &amp; sales tracking</span></a>
-          <a href="#f-reports"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="ft.6.h">Reports &amp; insights</span></a>
+          <a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="ft.6.h">Reports &amp; insights</span></a>
           <a href="#munim"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="nav.munim">Munim AI advisor</span></a>
           <a href="/staff360/"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="nav.s360">Staff attendance (Staff360)</span></a>
         </div>
@@ -1086,12 +1114,12 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eye">POS billing software · Made for Indian shops 🇮🇳</span></div>
-        <h1 id="hero-h1" class="reveal delay-1"><span data-i18n="hero.h1.a">Run Any Business with</span> <span class="accent" data-i18n="hero.h1.b">One Simple App</span></h1>
-        <p class="hero-sub reveal delay-2" data-i18n="hero.sub">Billing, GST, inventory, staff, customers and real profit — all in one place. Now with <b>Munim AI</b>, your smart business advisor.</p>
+        <div class="eyebrow reveal"><span data-i18n="r.eye">🇮🇳 Made for Indian businesses</span></div>
+        <h1 id="hero-h1" class="reveal delay-1"><span data-i18n="r.h1a">POS billing that tracks real</span> <span class="accent" data-i18n="r.h1b">profit,</span> <span data-i18n="r.h1c">every day.</span></h1>
+        <p class="hero-sub reveal delay-2" data-i18n="r.sub">Billing, GST, inventory, customers, staff and AI insights — all in one simple app.</p>
         <div class="cta-row reveal delay-2">
           <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=homepage&amp;utm_campaign=cta" class="btn btn-primary btn-lg"><span data-i18n="hero.cta.primary">Start Free for 7 Days</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="#how" class="btn btn-ghost btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="hero.cta.secondary">See How It Works</span></a>
+          <a href="#how" class="btn btn-ghost btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="r.cta2">See It Work</span></a>
         </div>
         <div class="hero-trust reveal delay-3">
           <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.t1">No setup fee</span></span>
@@ -1136,9 +1164,9 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
           <div class="phone-screen">
             <div class="ph-head"><span class="brand-logo"></span>HisaabNow</div>
             <div class="munim-hello"><svg viewBox="0 0 160 160"><use href="#munim"/></svg><b data-i18n="ph.hi">Hi! I'm Munim</b><span data-i18n="ph.role">Your AI business advisor</span></div>
-            <span class="ph-chip" data-i18n="try.1">Aaj kitni sales hui?</span>
-            <span class="ph-chip" data-i18n="try.2">Kaunsa item stock mein kam hai?</span>
-            <span class="ph-chip" data-i18n="try.3">Is hafte ka profit kitna hai?</span>
+            <span class="ph-chip" data-i18n="r.ph1">Aaj ka profit batao</span>
+            <span class="ph-chip" data-i18n="r.ph2">Stock kam ho raha hai?</span>
+            <span class="ph-chip" data-i18n="r.ph3">Kal ki sales kaisi thi?</span>
             <div class="ph-mic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></div>
           </div>
         </div>
@@ -1158,7 +1186,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
 <section class="sec biz" id="industries" aria-labelledby="biz-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="biz-h" class="reveal" data-i18n="biz.h">Built for 5 Everyday Businesses</h2>
+      <h2 id="biz-h" class="reveal" data-i18n="r.biz.h">One simple app. Five kinds of business.</h2>
     </div>
     <div class="biz-grid">
       <a href="/salon-billing-software" class="biz-card t-salon reveal">
@@ -1166,35 +1194,35 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
           <h3 data-i18n="biz.salon">Salon</h3>
           <p data-i18n="biz.salon.d">Appointments, stylist commissions and profit per service.</p>
           <span class="go"><span class="sr-only" data-i18n="biz.go">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="photo"><img src="/assets/home/biz-salon.webp" width="640" height="400" loading="lazy" decoding="async" alt="A salon stylist styling a customer's hair"></div>
+        <div class="art"><img src="/assets/home/ill-salon.svg" width="220" height="180" loading="lazy" decoding="async" alt="Illustration of a salon styling chair and mirror"></div>
       </a>
       <a href="/cafe-billing-software" class="biz-card t-cafe reveal delay-1">
         <div class="body"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg></span>
           <h3 data-i18n="biz.cafe">Café</h3>
           <p data-i18n="biz.cafe.d">Recipe costing, ingredient stock tracking and fast voice billing.</p>
           <span class="go"><span class="sr-only" data-i18n="biz.go">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="photo"><img src="/assets/home/biz-cafe.webp" width="640" height="400" loading="lazy" decoding="async" alt="A café interior with tables and coffee wall art"></div>
+        <div class="art"><img src="/assets/home/ill-cafe.svg" width="220" height="180" loading="lazy" decoding="async" alt="Illustration of a cup of coffee with latte art"></div>
       </a>
       <a href="/restaurant-pos" class="biz-card t-rest reveal delay-2">
         <div class="body"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-utensils"/></svg></span>
           <h3 data-i18n="biz.rest">Restaurant</h3>
           <p data-i18n="biz.rest.d">Table-wise billing, kitchen tickets and profit per dish.</p>
           <span class="go"><span class="sr-only" data-i18n="biz.go">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="photo"><img src="/assets/home/biz-restaurant.webp" width="640" height="400" loading="lazy" decoding="async" alt="Friends dining together at a restaurant"></div>
+        <div class="art"><img src="/assets/home/ill-restaurant.svg" width="220" height="180" loading="lazy" decoding="async" alt="Illustration of a plate of pasta"></div>
       </a>
       <a href="/sweet-shop-billing-software" class="biz-card t-sweet reveal delay-1">
         <div class="body"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>
           <h3 data-i18n="biz.sweet">Sweet Shop</h3>
           <p data-i18n="biz.sweet.d">Weight-based pricing, festival stock and expiry alerts.</p>
           <span class="go"><span class="sr-only" data-i18n="biz.go">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="photo"><img src="/assets/home/biz-sweet.webp" width="640" height="400" loading="lazy" decoding="async" alt="A sweet shop counter with trays of mithai"></div>
+        <div class="art"><img src="/assets/home/ill-sweet.svg" width="220" height="180" loading="lazy" decoding="async" alt="Illustration of a bowl of laddoos"></div>
       </a>
       <a href="/grocery-billing-software" class="biz-card t-groc reveal delay-2">
         <div class="body"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg></span>
           <h3 data-i18n="biz.groc">Grocery</h3>
           <p data-i18n="biz.groc.d">Barcode scanning, udhaar khaata and low-stock alerts.</p>
           <span class="go"><span class="sr-only" data-i18n="biz.go">Learn more</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="photo"><img src="/assets/home/biz-grocery.webp" width="640" height="400" loading="lazy" decoding="async" alt="A cashier at a grocery store checkout"></div>
+        <div class="art"><img src="/assets/home/ill-grocery.svg" width="220" height="180" loading="lazy" decoding="async" alt="Illustration of a basket of fresh vegetables"></div>
       </a>
     </div>
   </div>
@@ -1204,7 +1232,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
 <section class="sec-tight" id="why" aria-labelledby="why-h">
   <div class="wrap">
     <div class="earn reveal">
-      <div class="earn-photo"><img src="/assets/home/biz-salon.webp" width="640" height="400" loading="lazy" decoding="async" alt="A salon owner at work"></div>
+      <div class="earn-photo"><img src="/assets/home/biz-grocery.webp" width="640" height="400" loading="lazy" decoding="async" alt="A shop owner at the billing counter"></div>
       <div class="earn-copy">
         <span class="earn-eye" data-i18n="ea.eye">Know what you actually earned.</span>
         <h2 id="why-h" data-i18n="ea.h">See your real profit, not just your sales.</h2>
@@ -1212,7 +1240,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
       </div>
       <div class="earn-kpis" aria-hidden="true">
         <div class="ek main"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><div><small data-i18n="ea.k1">Profit today</small><b>₹6,400</b></div><em>▲ 18%</em></div>
-        <div class="ek"><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><div><small data-i18n="ea.k2">Top service</small><span>Hair colour</span></div><b>₹4,800</b></div>
+        <div class="ek"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><div><small data-i18n="r.ea.k2">Top seller</small><span>Atta 5 kg</span></div><b>₹4,800</b></div>
         <div class="ek"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><div><small data-i18n="ea.k3">Top staff</small><span>Manish</span></div><b>₹3,200</b></div>
       </div>
       <div class="earn-peak" aria-hidden="true">
@@ -1229,17 +1257,17 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
 <section class="sec" id="features" aria-labelledby="ft-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="ft-h" class="reveal"><span data-i18n="ft.h.1">Everything You Need to</span> <span class="accent" data-i18n="ft.h.2">Run and Grow</span> <span data-i18n="ft.h.3">Your Business</span></h2>
+      <h2 id="ft-h" class="reveal"><span data-i18n="r.ft.h">Everything your shop needs to bill, track and grow.</span></h2>
     </div>
     <div class="feat-grid">
-      <article class="feat f1 reveal" id="f-profit"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></div><div><h3 data-i18n="ft.5.h">Profit &amp; sales tracking</h3><p data-i18n="ft.s1">Track sales, costs and actual profit in real time.</p></div></article>
-      <article class="feat f2 reveal delay-1" id="f-voice"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></div><div><h3 data-i18n="ft.a1">Hindi &amp; English voice billing</h3><p data-i18n="ft.s2">Create bills by speaking — fast and easy.</p></div></article>
+      <article class="feat f1 reveal" id="f-profit"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></div><div><h3 data-i18n="r.ft1">Real profit on every sale</h3><p data-i18n="ft.s1">Track sales, costs and actual profit in real time.</p></div></article>
+      <article class="feat f2 reveal delay-1" id="f-voice"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></div><div><h3 data-i18n="r.ft2">Voice billing in Hindi &amp; English</h3><p data-i18n="ft.s2">Create bills by speaking — fast and easy.</p></div></article>
       <article class="feat f3 reveal delay-2" id="f-appts"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></div><div><h3 data-i18n="ft.a2">Appointments &amp; bookings</h3><p data-i18n="ft.8.p">Take bookings, manage slots and send WhatsApp confirmations.</p></div></article>
-      <article class="feat f4 reveal delay-3" id="f-crm"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><div><h3 data-i18n="ft.4.h">Customers &amp; CRM</h3><p data-i18n="ft.s4">Keep customer records, track udhaar and send payment reminders.</p></div></article>
+      <article class="feat f4 reveal delay-3" id="f-crm"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><div><h3 data-i18n="r.ft4">Customer CRM &amp; udhaar khaata</h3><p data-i18n="ft.s4">Keep customer records, track udhaar and send payment reminders.</p></div></article>
       <article class="feat f5 reveal" id="f-inventory"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></div><div><h3 data-i18n="ft.2.h">Inventory &amp; stock</h3><p data-i18n="ft.s5">Track stock, get low-stock and expiry alerts.</p></div></article>
-      <article class="feat f6 reveal delay-1" id="f-billing"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></div><div><h3 data-i18n="ft.1.h">Billing &amp; GST invoicing</h3><p data-i18n="ft.s6">Create GST bills with HSN codes and share them on WhatsApp.</p></div></article>
-      <article class="feat f7 reveal delay-2" id="f-staff"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div><div><h3 data-i18n="ft.3.h">Staff &amp; commissions</h3><p><span data-i18n="sh.4.p">Sales per person, with commissions worked out for you.</span> <a href="/staff360/" data-i18n="ft.3.l">Attendance? See Staff360 →</a></p></div></article>
-      <article class="feat f8 reveal delay-3" id="f-reports"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></div><div><h3 data-i18n="ft.6.h">Reports &amp; insights</h3><p data-i18n="ft.s8">Profit reports, cash flow and daily insights from Munim.</p></div></article>
+      <article class="feat f6 reveal delay-1" id="f-billing"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></div><div><h3 data-i18n="r.ft6">GST-ready invoicing</h3><p data-i18n="ft.s6">Create GST bills with HSN codes and share them on WhatsApp.</p></div></article>
+      <article class="feat f7 reveal delay-2" id="f-staff"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div><div><h3 data-i18n="r.ft7">Staff &amp; commission tracking</h3><p><span data-i18n="sh.4.p">Sales per person, with commissions worked out for you.</span> <a href="/staff360/" data-i18n="ft.3.l">Attendance? See Staff360 →</a></p></div></article>
+      <article class="feat f8 reveal delay-3" id="f-munim"><div class="fi fi-munim"><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#munim"/></svg></div><div><h3 data-i18n="r.ft8">Munim AI business advisor</h3><p data-i18n="r.ft8p">Get simple, actionable insights to run a more profitable business.</p></div></article>
     </div>
   </div>
 </section>
@@ -1251,41 +1279,26 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
       <h2 id="how-h" class="reveal" data-i18n="how.h">See HisaabNow in action</h2>
     </div>
     <div class="shots">
-      <figure class="shot v1 reveal"><div class="view"><img src="/dashboard.webp" width="720" height="1599" loading="lazy" decoding="async" alt="HisaabNow app home screen showing revenue today, bills, margin and udhaar"></div><figcaption><b data-i18n="sh.1.h">Sales &amp; profit dashboard</b><span data-i18n="sh.1.p">Revenue, profit, bills and udhaar at a glance.</span></figcaption></figure>
-      <figure class="shot v2 reveal delay-1"><div class="view"><div class="ui" aria-hidden="true">
-        <div class="t"><span data-i18n="sh.2.t">New bill</span><em>GST</em></div>
-        <div class="row"><span>Cold coffee × 2</span><b>₹240</b></div>
-        <div class="row"><span>Paneer sandwich × 1</span><b>₹120</b></div>
-        <div class="row"><span>Brownie × 1</span><b>₹90</b></div>
-        <div class="row"><span>GST 5%</span><b>₹22.50</b></div>
-        <div class="row sum"><span data-i18n="sh.2.tot">Total</span><b>₹472.50</b></div>
-        <div class="act"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="sh.2.act">Share on WhatsApp</span></div></div></div>
-        <figcaption><b data-i18n="sh.2.h">Billing &amp; GST invoicing</b><span data-i18n="sh.2.p">Fast GST bills by tap or voice.</span></figcaption></figure>
-      <figure class="shot v3 reveal delay-2"><div class="view"><div class="ui" aria-hidden="true">
-        <div class="t"><span data-i18n="sh.3.t">Stock alerts</span><em>3</em></div>
-        <div class="pers"><div class="n">Rice 5 kg<small>4 left</small><div class="meter red"><i style="width:12%"></i></div></div><span class="badge low" data-i18n="sh.3.low">Low</span></div>
-        <div class="pers"><div class="n">Milk 1 L<small>36 left</small><div class="meter"><i style="width:72%"></i></div></div><span class="badge ok" data-i18n="sh.3.ok">In stock</span></div>
-        <div class="pers"><div class="n">Kaju katli<small data-i18n="sh.3.exp">Expires in 2 days</small><div class="meter"><i style="width:40%"></i></div></div><span class="badge exp" data-i18n="sh.3.disc">Discount?</span></div></div></div>
-        <figcaption><b data-i18n="sh.3.h">Inventory &amp; stock</b><span data-i18n="sh.3.p">Low-stock and expiry alerts before they cost you.</span></figcaption></figure>
-      <figure class="shot v4 reveal"><div class="view"><div class="ui" aria-hidden="true">
-        <div class="t"><span data-i18n="sh.4.t">Top staff · this month</span></div>
-        <div class="pers"><span class="av">A</span><div class="n">Asha<small data-i18n="sh.4.s">sales</small></div><b>₹12,600</b></div>
-        <div class="pers"><span class="av">R</span><div class="n">Ravi<small data-i18n="sh.4.s">sales</small></div><b>₹8,400</b></div>
-        <div class="pers"><span class="av">N</span><div class="n">Neha<small data-i18n="sh.4.s">sales</small></div><b>₹6,800</b></div>
-        <div class="act" style="background:var(--blue-soft);color:var(--blue)"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="sh.4.act">Commission calculated automatically</span></div></div></div>
-        <figcaption><b data-i18n="sh.4.h">Staff &amp; commissions</b><span data-i18n="sh.4.p">Sales per person, with commissions worked out for you.</span></figcaption></figure>
-      <figure class="shot v5 reveal delay-1"><div class="view"><div class="ui" aria-hidden="true">
-        <div class="t"><span data-i18n="sh.5.t">Udhaar khaata</span><em>₹3,250</em></div>
-        <div class="pers"><span class="av">S</span><div class="n">Sunita<small data-i18n="sh.5.s1">9 days overdue</small></div><b>₹2,400</b></div>
-        <div class="pers"><span class="av">A</span><div class="n">Amit<small data-i18n="sh.5.s2">3 days</small></div><b>₹850</b></div>
-        <div class="act"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="sh.5.act">Send WhatsApp reminders</span></div></div></div>
-        <figcaption><b data-i18n="sh.5.h">Customers &amp; udhaar</b><span data-i18n="sh.5.p">Dues, visits and loyalty in one place.</span></figcaption></figure>
+      <figure class="shot v1 reveal"><div class="view"><img src="/dashboard.webp" width="720" height="1599" loading="lazy" decoding="async" alt="HisaabNow app home screen showing revenue today, bills, margin and udhaar"></div><figcaption><b data-i18n="r.sh1">Daily Profit Dashboard</b><span data-i18n="r.sh1p">Know your sales and profit in real time.</span></figcaption></figure>
+      <figure class="shot v2 reveal delay-1"><div class="view"><div class="ui voice" aria-hidden="true">
+        <div class="vq">“Haircut ka bill banao”</div>
+        <div class="vwave"><i></i><i></i><i></i><i></i><span class="vmic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><i></i><i></i><i></i><i></i></div>
+        <div class="row sum"><span>Haircut × 1</span><b>₹250</b></div></div></div>
+        <figcaption><b data-i18n="r.sh2">Voice Billing</b><span data-i18n="r.sh2p">Create bills by speaking in Hindi or English.</span></figcaption></figure>
       <figure class="shot v6 reveal delay-2"><div class="view"><div class="ui" aria-hidden="true">
         <div class="t"><span data-i18n="sh.6.t">Monthly profit</span></div>
         <div class="big">₹1,28,400<small>▲ 21%</small></div>
-        <div class="bars sm"><i style="height:38%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:74%"></i><i class="hi" style="height:96%"></i></div>
-        <div class="bar-x"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div></div>
-        <figcaption><b data-i18n="sh.6.h">Reports &amp; insights</b><span data-i18n="sh.6.p">Profit reports and trends, ready when you are.</span></figcaption></figure>
+        <div class="bars sm"><i style="height:38%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:74%"></i><i class="hi" style="height:96%"></i></div></div></div>
+        <figcaption><b data-i18n="r.sh3">Monthly Profit Reports</b><span data-i18n="r.sh3p">See sales, cost and profit with simple reports.</span></figcaption></figure>
+      <figure class="shot v4 reveal delay-3"><div class="view"><div class="ui" aria-hidden="true">
+        <div class="t"><span data-i18n="sh.4.t">Top staff · this month</span></div>
+        <div class="pers"><span class="av">A</span><div class="n">Asha</div><b>₹12,600</b></div>
+        <div class="pers"><span class="av">R</span><div class="n">Ravi</div><b>₹8,400</b></div>
+        <div class="pers"><span class="av">N</span><div class="n">Neha</div><b>₹6,800</b></div></div></div>
+        <figcaption><b data-i18n="r.sh4">Staff &amp; Commissions</b><span data-i18n="r.sh4p">Track staff performance and commissions easily.</span></figcaption></figure>
+      <figure class="shot v5 reveal delay-4"><div class="view"><div class="ui" aria-hidden="true">
+        <div class="remind"><span class="wa"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b data-i18n="r.sh5t">Payment reminder</b><span data-i18n="r.sh5m">Hi Sunita, your balance of ₹2,400 is due. Pay now?</span></div></div></div></div>
+        <figcaption><b data-i18n="r.sh5">Udhaar Khaata</b><span data-i18n="r.sh5p">Manage customer credit and send WhatsApp payment reminders.</span></figcaption></figure>
     </div>
     <p class="shots-note" data-i18n="how.note">Previews other than the first screen use sample data for illustration.</p>
   </div>
@@ -1297,15 +1310,15 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
     <div class="munim reveal">
       <svg class="mascot" viewBox="0 0 160 160" role="img" aria-label="Munim, the HisaabNow AI business advisor"><use href="#munim"/></svg>
       <div class="munim-copy">
-        <h2 id="mu-h" data-i18n="mu.h">Meet Munim, your AI business advisor.</h2>
-        <p data-i18n="mu.p">Ask about your sales, stock and profit in simple Hindi or English. Munim reads your business data and tells you what matters, so you can decide faster.</p>
+        <h2 id="mu-h"><span data-i18n="r.mu.h1">Meet Munim —</span> <span data-i18n="r.mu.h2">your AI business advisor.</span></h2>
+        <p data-i18n="r.mu.p">Ask questions in simple language and get clear, useful answers about your business.</p>
       </div>
       <div class="try-list" aria-label="Try asking">
-        <span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="try.1">Aaj kitni sales hui?</span></span>
-        <span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="try.2">Kaunsa item stock mein kam hai?</span></span>
-        <span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="try.3">Is hafte ka profit kitna hai?</span></span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="r.try1">Aaj sabse zyada profit kis service se hua?</span></span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="r.try2">Which items are running low?</span></span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="r.try3">Why were sales slow yesterday?</span></span>
       </div>
-      <div class="insight-card"><div class="h"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="mu.ih">Munim's insight</span></div><p data-i18n="mu.ip">Your top item earned the highest profit today. 5 items are running low. Reorder soon so you don't miss sales.</p></div>
+      <div class="insight-card"><div class="h"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="mu.ih">Munim's insight</span></div><p data-i18n="r.mu.ip">Your top item gave the highest profit today (₹4,800). 5 items are running low. Yesterday's sales dipped between 2–4 PM.</p><small class="ex" data-i18n="r.mu.ex">Example insight, sample data</small></div>
     </div>
     <p class="munim-note" data-i18n="mu.note">Daily profit insights come with Pro. Advanced Munim, where you can ask any business question, is part of King.</p>
   </div>
@@ -1315,13 +1328,13 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
 <section class="sec-tight" id="outlets" aria-labelledby="mo-h">
   <div class="wrap">
     <div class="multi reveal">
+      <div class="multi-art"><img src="/assets/home/ill-outlets.svg" width="280" height="170" loading="lazy" decoding="async" alt="Illustration of three connected shops"></div>
       <div class="multi-copy">
-        <div class="mi"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></div>
         <div>
           <h2 id="mo-h" data-i18n="mo.h">Growing to more than one shop?</h2>
-          <p data-i18n="mo.p">The King plan runs up to 5 outlets from one dashboard.</p>
+          <p data-i18n="r.mo.p">Manage up to 5 outlets in one dashboard on the King plan.</p>
           <ul class="checks">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="mo.l1">Sales, profit and reports for every outlet in one place</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.mo.l1">Consolidated sales, profit and reports</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="mo.l2">Compare performance across outlets</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="mo.l3">Staff and commissions across all your shops</span></li>
           </ul>
@@ -1346,7 +1359,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
     <div class="pricing-layout">
     <div class="side-head reveal">
       <h2 id="pri-h"><span data-i18n="pri.h.1">Pick a plan.</span> <span class="accent" data-i18n="pri.h.2">Start with a 7-day trial.</span></h2>
-      <p data-i18n="pri.p">All paid plans include a 7-day trial. No card needed. Cancel anytime.</p>
+      <p data-i18n="r.pri.p">Simple plans for every business. No hidden fees.</p>
     <div class="pricing-toggle-wrap">
       <div class="pricing-toggle" id="pricing-toggle" role="tablist">
         <span class="pill" id="pricing-pill"></span>
@@ -1354,7 +1367,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
         <button type="button" data-cycle="annual" onclick="setPricing('annual')"><span data-i18n="pri.tog.a">Annual</span><span class="save-badge" data-i18n="pri.tog.s">2 MONTHS FREE</span></button>
       </div>
     </div>
-      <p class="annual-chip"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="pri.foot">Annual plans include 2 months free. Prices in Indian rupees.</span></p>
+      <p class="annual-chip"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="r.pri.a">Annual plans save 2 months (16% off)</span></p>
     </div>
     <div class="pricing-grid">
       <!-- TRIAL -->
@@ -1439,8 +1452,8 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
   <div class="wrap">
     <div class="faq-layout">
     <div class="side-head reveal">
-      <h2 id="faq-h"><span data-i18n="faq.h.1">Common questions about</span> <span class="accent" data-i18n="faq.h.2">HisaabNow</span></h2>
-      <p data-i18n="faq.p">Everything you'd ask a friend who already uses it.</p>
+      <h2 id="faq-h"><span data-i18n="r.faq.h1">Questions?</span> <span data-i18n="r.faq.h2">We've got you.</span></h2>
+      <p data-i18n="r.faq.p">Quick answers to the most common questions.</p>
       <p class="faq-more"><span data-i18n="faq.more">Still have a question?</span> <a href="https://wa.me/917838361200" data-i18n="faq.wa">Message us on WhatsApp</a></p>
       <p class="faq-more"><a href="/compare/" data-i18n="why.link">See how HisaabNow compares with other billing apps →</a></p>
     </div>
@@ -1450,36 +1463,36 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
         <div class="faq-a" data-i18n="faq.a1">HisaabNow is <b>POS billing software</b> built for Indian small businesses — cafés, salons, restaurants, sweet shops, and kirana stores. It does billing, GST invoicing, inventory, and customer udhaar in one place, but the thing that sets it apart is <b>real profit tracking</b> on every sale. Most billing software tells you what you sold. HisaabNow tells you what you actually earned, after costs.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q2">Which businesses can use HisaabNow?</summary>
-        <div class="faq-a" data-i18n="faq.a2">It's designed for five business types: <b>cafés &amp; coffee shops</b> (recipe cost tracking, voice billing for the morning rush), <b>salons &amp; barber shops</b> (appointment booking, stylist commissions, repeat-customer CRM), <b>restaurants</b> (table-wise billing, kitchen ticket printing, per-dish profit), <b>sweet shops &amp; mithai stores</b> (weight-based pricing, festival inventory, expiry tracking), and <b>kirana &amp; grocery stores</b> (barcode scanning, udhaar khaata with WhatsApp reminders). One platform, five vertical-tuned experiences.</div>
+        <summary class="faq-q" data-i18n="faq.q2">Can I track stylist commissions, dish profit, or customer udhaar?</summary>
+        <div class="faq-a" data-i18n="faq.a2">Yes — these are core features for the verticals that need them. <b>Salons</b> get per-stylist daily totals, services, tips, commission. <b>Restaurants</b> get per-dish profit (Munim flags any dish priced below cost). <b>Kirana stores</b> get a <b>udhaar khaata</b> with auto-WhatsApp reminders to customers whose debts cross 7 or 14 days. <b>Sweet shops</b> get expiry alerts to discount before discarding. <b>Cafés</b> get ingredient-stock alerts when a key ingredient is running out.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q3">Does it handle GST invoicing?</summary>
-        <div class="faq-a" data-i18n="faq.a3">Yes. HisaabNow generates <b>GST-compliant bills</b> with HSN codes, GSTIN, CGST/SGST/IGST splits, and proper invoice formatting. You can set GST rates per item, mark items as exempt, and export reports for filing. WhatsApp-ready receipts go to customers in two taps.</div>
+        <summary class="faq-q" data-i18n="faq.q3">Which businesses can use HisaabNow?</summary>
+        <div class="faq-a" data-i18n="faq.a3">It's designed for five business types: <b>cafés &amp; coffee shops</b> (recipe cost tracking, voice billing for the morning rush), <b>salons &amp; barber shops</b> (appointment booking, stylist commissions, repeat-customer CRM), <b>restaurants</b> (table-wise billing, kitchen ticket printing, per-dish profit), <b>sweet shops &amp; mithai stores</b> (weight-based pricing, festival inventory, expiry tracking), and <b>kirana &amp; grocery stores</b> (barcode scanning, udhaar khaata with WhatsApp reminders). One platform, five vertical-tuned experiences.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q4">Can I use HisaabNow on both mobile and desktop?</summary>
-        <div class="faq-a" data-i18n="faq.a4">Yes. HisaabNow is an installable web app (PWA) that runs on phones and in a desktop browser, in English and Hindi. You can start with just a phone. No special hardware is needed.</div>
+        <summary class="faq-q" data-i18n="faq.q4">Do I need a separate barcode scanner or printer?</summary>
+        <div class="faq-a" data-i18n="faq.a4">No. <b>Barcode scanning</b> works with your phone camera — point, beep, item added. If you want a USB scanner for speed at busy counters, HisaabNow supports those too. For receipts: WhatsApp share, PDF download, or any standard Bluetooth thermal printer. Restaurants can connect a kitchen-side printer for ticket printing.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q5">Do I need a separate barcode scanner or printer?</summary>
-        <div class="faq-a" data-i18n="faq.a5">No. <b>Barcode scanning</b> works with your phone camera — point, beep, item added. If you want a USB scanner for speed at busy counters, HisaabNow supports those too. For receipts: WhatsApp share, PDF download, or any standard Bluetooth thermal printer. Restaurants can connect a kitchen-side printer for ticket printing.</div>
+        <summary class="faq-q" data-i18n="faq.q5">Does HisaabNow work in Hindi?</summary>
+        <div class="faq-a" data-i18n="faq.a5">Yes. Full Hindi UI plus <b>Hindi voice billing</b> — say <i>"do cappuccino, ek brownie"</i> and HisaabNow adds them to the bill. Voice recognition handles Hindi numerals (ek, do, teen, char...) so you can bill hands-free during the rush. The whole interface, every screen, every button, switches between English and Hindi with one tap.</div>
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q" data-i18n="faq.q6">What does it cost? Is there a trial?</summary>
         <div class="faq-a" data-i18n="faq.a6">7-day trial — every feature, no card needed. After that, <b>Pro — ₹499/month</b> or <b>₹4,990/year</b> for a single shop: appointment booking, voice billing, staff commissions, customer loyalty CRM, inventory, udhaar khaata and daily profit insights. <b>King — ₹799/month</b> or <b>₹7,990/year</b> adds up to 5 outlets, a recipe &amp; cost-of-goods calculator, predictive reorder alerts, cross-outlet benchmarking and the advanced AI Munim. The annual plan gives you 2 months free. Cancel anytime via Google Play.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q7">Can I change or cancel my plan?</summary>
-        <div class="faq-a" data-i18n="faq.a7">You can cancel anytime through Google Play. After your 7-day trial you choose <b>Pro</b> or <b>King</b>, and the trial includes every King feature, so you can try everything first. Need help with your plan? Message us on WhatsApp at +91 78383 61200.</div>
+        <summary class="faq-q" data-i18n="faq.q7">Does it handle GST invoicing?</summary>
+        <div class="faq-a" data-i18n="faq.a7">Yes. HisaabNow generates <b>GST-compliant bills</b> with HSN codes, GSTIN, CGST/SGST/IGST splits, and proper invoice formatting. You can set GST rates per item, mark items as exempt, and export reports for filing. WhatsApp-ready receipts go to customers in two taps.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q8">Does HisaabNow work in Hindi?</summary>
-        <div class="faq-a" data-i18n="faq.a8">Yes. Full Hindi UI plus <b>Hindi voice billing</b> — say <i>"do cappuccino, ek brownie"</i> and HisaabNow adds them to the bill. Voice recognition handles Hindi numerals (ek, do, teen, char...) so you can bill hands-free during the rush. The whole interface, every screen, every button, switches between English and Hindi with one tap.</div>
+        <summary class="faq-q" data-i18n="faq.q8">Can I use HisaabNow on both mobile and desktop?</summary>
+        <div class="faq-a" data-i18n="faq.a8">Yes. HisaabNow is an installable web app (PWA) that runs on phones and in a desktop browser, in English and Hindi. You can start with just a phone. No special hardware is needed.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q9">Can I track stylist commissions, dish profit, or customer udhaar?</summary>
-        <div class="faq-a" data-i18n="faq.a9">Yes — these are core features for the verticals that need them. <b>Salons</b> get per-stylist daily totals, services, tips, commission. <b>Restaurants</b> get per-dish profit (Munim flags any dish priced below cost). <b>Kirana stores</b> get a <b>udhaar khaata</b> with auto-WhatsApp reminders to customers whose debts cross 7 or 14 days. <b>Sweet shops</b> get expiry alerts to discount before discarding. <b>Cafés</b> get ingredient-stock alerts when a key ingredient is running out.</div>
+        <summary class="faq-q" data-i18n="faq.q9">Can I change or cancel my plan?</summary>
+        <div class="faq-a" data-i18n="faq.a9">You can cancel anytime through Google Play. After your 7-day trial you choose <b>Pro</b> or <b>King</b>, and the trial includes every King feature, so you can try everything first. Need help with your plan? Message us on WhatsApp at +91 78383 61200.</div>
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q" data-i18n="faq.q10">How is this different from Khatabook, Vyapar, or myBillBook?</summary>
@@ -1519,12 +1532,12 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <div class="final-card reveal">
-      <div class="final-ic"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></div>
+      <div class="final-ic"><img src="/assets/home/ill-rocket.svg" width="120" height="120" loading="lazy" decoding="async" alt=""></div>
       <div class="final-copy">
-        <h2 id="final-h" data-i18n="fin.h">Start Managing, Tracking and Growing Your Business Today.</h2>
-        <p><span data-i18n="fin.p">Billing, stock, staff and profit in one simple app. Free for 7 days.</span> <small data-i18n="fin.s">No card. No setup fee. Cancel anytime.</small></p>
+        <h2 id="final-h" data-i18n="r.fin.h">Your business deserves better than guesswork.</h2>
+        <p data-i18n="r.fin.p">Start your 7-day free trial. No card. No setup fee.</p>
       </div>
-      <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=homepage&amp;utm_campaign=cta" class="btn btn-primary btn-lg"><span data-i18n="hero.cta.primary">Start Free for 7 Days</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=homepage&amp;utm_campaign=cta" class="btn btn-primary btn-lg"><span data-i18n="r.fin.cta">Get Started Free</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -1540,31 +1553,32 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
         <p data-i18n="foot.desc">AI-powered billing and POS software for Indian small businesses.</p>
       </div>
       <div class="foot-col">
+        <p class="foot-h" data-i18n="foot.product">Product</p>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#munim" data-i18n="foot.munim">Munim AI</a>
+        <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=mobile_app" data-i18n="r.app">Mobile App</a>
+        <a href="/tools/" data-i18n="nav.tools">Free GST tools</a>
+        <a href="/compare/" data-i18n="foot.compare">Compare billing apps</a>
+        <a href="/blog/" data-i18n="nav.blog">Blog</a>
+      </div>
+      <div class="foot-col">
         <p class="foot-h" data-i18n="nav.biz">For Businesses</p>
         <a href="/salon-billing-software" data-i18n="vs.salon">Salon billing software</a>
         <a href="/cafe-billing-software" data-i18n="vs.cafe">Cafe billing software</a>
         <a href="/restaurant-pos" data-i18n="vs.rest">Restaurant POS system</a>
         <a href="/sweet-shop-billing-software" data-i18n="vs.sweet">Sweet shop billing software</a>
         <a href="/grocery-billing-software" data-i18n="vs.kirana">Grocery billing software</a>
-      </div>
-      <div class="foot-col">
-        <p class="foot-h" data-i18n="foot.product">Product</p>
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-        <a href="#munim" data-i18n="foot.munim">Munim AI</a>
-        <a href="/tools/" data-i18n="nav.tools">Free GST tools</a>
-        <a href="/compare/" data-i18n="foot.compare">Compare billing apps</a>
-        <a href="/blog/" data-i18n="nav.blog">Blog</a>
         <a href="https://app.hisaabnow.com/Rent/vehicle-rental-software" data-i18n="foot.rent">Bike &amp; car rental software (RentalNow)</a>
       </div>
       <div class="foot-col">
         <p class="foot-h" data-i18n="foot.support">Support</p>
         <a href="/support/" data-i18n="foot.help">Help &amp; FAQs</a>
-        <a href="/howitworks/" data-i18n="foot.guide">Product guide</a>
         <a href="https://wa.me/917838361200" data-i18n="foot.contact">Contact Us</a>
-        <a href="/about" data-i18n="foot.about">About</a>
         <a href="/legal/privacy.html" data-i18n="foot.priv">Privacy Policy</a>
         <a href="/legal/terms.html" data-i18n="foot.terms">Terms of Service</a>
+        <a href="/howitworks/" data-i18n="foot.guide">Product guide</a>
+        <a href="/about" data-i18n="foot.about">About</a>
         <a href="/legal/delete-account.html" data-i18n="foot.delete">Delete Account</a>
       </div>
       <div class="foot-col foot-contact">
@@ -1573,6 +1587,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
         <a href="tel:+917838361200"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span>+91 78383 61200</span></a>
         <a href="https://wa.me/917838361200"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
         <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=login"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="foot.login">Log in to HisaabNow</span></a>
+        <p class="built" data-i18n="r.built">🇮🇳 Built in India</p>
       </div>
     </div>
     <div class="foot-bottom">
@@ -1612,12 +1627,13 @@ const I18N = {
     "nav.about": "About",
     "nav.login": "Login",
     "nav.trial": "Start Free Trial",
-    "hero.eye": "POS billing software · Made for Indian shops 🇮🇳",
-    "hero.h1.a": "Run Any Business with",
-    "hero.h1.b": "One Simple App",
-    "hero.sub": "Billing, GST, inventory, staff, customers and real profit — all in one place. Now with <b>Munim AI</b>, your smart business advisor.",
+    "r.eye": "🇮🇳 Made for Indian businesses",
+    "r.h1a": "POS billing that tracks real",
+    "r.h1b": "profit,",
+    "r.h1c": "every day.",
+    "r.sub": "Billing, GST, inventory, customers, staff and AI insights — all in one simple app.",
     "hero.cta.primary": "Start Free for 7 Days",
-    "hero.cta.secondary": "See How It Works",
+    "r.cta2": "See It Work",
     "hero.t1": "No setup fee",
     "hero.t2": "Cancel anytime",
     "hero.t3": "Hindi + English",
@@ -1636,11 +1652,11 @@ const I18N = {
     "pv.insight": "Your top item earned the most profit today. 5 items are running low — time to reorder.",
     "ph.hi": "Hi! I'm Munim",
     "ph.role": "Your AI business advisor",
-    "try.1": "Aaj kitni sales hui?",
-    "try.2": "Kaunsa item stock mein kam hai?",
-    "try.3": "Is hafte ka profit kitna hai?",
+    "r.ph1": "Aaj ka profit batao",
+    "r.ph2": "Stock kam ho raha hai?",
+    "r.ph3": "Kal ki sales kaisi thi?",
     "pv.note": "Sample data, for illustration",
-    "biz.h": "Built for 5 Everyday Businesses",
+    "r.biz.h": "One simple app. Five kinds of business.",
     "biz.salon": "Salon",
     "biz.salon.d": "Appointments, stylist commissions and profit per service.",
     "biz.go": "Learn more",
@@ -1656,61 +1672,56 @@ const I18N = {
     "ea.h": "See your real profit, not just your sales.",
     "ea.p": "Profit, top services, top staff and quiet hours — all at a glance, every day.",
     "ea.k1": "Profit today",
-    "ea.k2": "Top service",
+    "r.ea.k2": "Top seller",
     "ea.k3": "Top staff",
     "ea.peak": "Peak hours (bills)",
     "ea.note": "Sample data, for illustration",
-    "ft.h.1": "Everything You Need to",
-    "ft.h.2": "Run and Grow",
-    "ft.h.3": "Your Business",
+    "r.ft.h": "Everything your shop needs to bill, track and grow.",
+    "r.ft1": "Real profit on every sale",
     "ft.s1": "Track sales, costs and actual profit in real time.",
-    "ft.a1": "Hindi &amp; English voice billing",
+    "r.ft2": "Voice billing in Hindi &amp; English",
     "ft.s2": "Create bills by speaking — fast and easy.",
     "ft.a2": "Appointments &amp; bookings",
     "ft.8.p": "Take bookings, manage slots and send WhatsApp confirmations.",
+    "r.ft4": "Customer CRM &amp; udhaar khaata",
     "ft.s4": "Keep customer records, track udhaar and send payment reminders.",
     "ft.s5": "Track stock, get low-stock and expiry alerts.",
+    "r.ft6": "GST-ready invoicing",
     "ft.s6": "Create GST bills with HSN codes and share them on WhatsApp.",
+    "r.ft7": "Staff &amp; commission tracking",
     "sh.4.p": "Sales per person, with commissions worked out for you.",
     "ft.3.l": "Attendance? See Staff360 →",
-    "ft.s8": "Profit reports, cash flow and daily insights from Munim.",
+    "r.ft8": "Munim AI business advisor",
+    "r.ft8p": "Get simple, actionable insights to run a more profitable business.",
     "how.h": "See HisaabNow in action",
-    "sh.1.h": "Sales &amp; profit dashboard",
-    "sh.1.p": "Revenue, profit, bills and udhaar at a glance.",
-    "sh.2.t": "New bill",
-    "sh.2.tot": "Total",
-    "sh.2.act": "Share on WhatsApp",
-    "sh.2.h": "Billing &amp; GST invoicing",
-    "sh.2.p": "Fast GST bills by tap or voice.",
-    "sh.3.t": "Stock alerts",
-    "sh.3.low": "Low",
-    "sh.3.ok": "In stock",
-    "sh.3.exp": "Expires in 2 days",
-    "sh.3.disc": "Discount?",
-    "sh.3.h": "Inventory &amp; stock",
-    "sh.3.p": "Low-stock and expiry alerts before they cost you.",
-    "sh.4.t": "Top staff · this month",
-    "sh.4.s": "sales",
-    "sh.4.act": "Commission calculated automatically",
-    "sh.4.h": "Staff &amp; commissions",
-    "sh.5.t": "Udhaar khaata",
-    "sh.5.s1": "9 days overdue",
-    "sh.5.s2": "3 days",
-    "sh.5.act": "Send WhatsApp reminders",
-    "sh.5.h": "Customers &amp; udhaar",
-    "sh.5.p": "Dues, visits and loyalty in one place.",
+    "r.sh1": "Daily Profit Dashboard",
+    "r.sh1p": "Know your sales and profit in real time.",
+    "r.sh2": "Voice Billing",
+    "r.sh2p": "Create bills by speaking in Hindi or English.",
     "sh.6.t": "Monthly profit",
-    "sh.6.h": "Reports &amp; insights",
-    "sh.6.p": "Profit reports and trends, ready when you are.",
+    "r.sh3": "Monthly Profit Reports",
+    "r.sh3p": "See sales, cost and profit with simple reports.",
+    "sh.4.t": "Top staff · this month",
+    "r.sh4": "Staff &amp; Commissions",
+    "r.sh4p": "Track staff performance and commissions easily.",
+    "r.sh5t": "Payment reminder",
+    "r.sh5m": "Hi Sunita, your balance of ₹2,400 is due. Pay now?",
+    "r.sh5": "Udhaar Khaata",
+    "r.sh5p": "Manage customer credit and send WhatsApp payment reminders.",
     "how.note": "Previews other than the first screen use sample data for illustration.",
-    "mu.h": "Meet Munim, your AI business advisor.",
-    "mu.p": "Ask about your sales, stock and profit in simple Hindi or English. Munim reads your business data and tells you what matters, so you can decide faster.",
+    "r.mu.h1": "Meet Munim —",
+    "r.mu.h2": "your AI business advisor.",
+    "r.mu.p": "Ask questions in simple language and get clear, useful answers about your business.",
+    "r.try1": "Aaj sabse zyada profit kis service se hua?",
+    "r.try2": "Which items are running low?",
+    "r.try3": "Why were sales slow yesterday?",
     "mu.ih": "Munim's insight",
-    "mu.ip": "Your top item earned the highest profit today. 5 items are running low. Reorder soon so you don't miss sales.",
+    "r.mu.ip": "Your top item gave the highest profit today (₹4,800). 5 items are running low. Yesterday's sales dipped between 2–4 PM.",
+    "r.mu.ex": "Example insight, sample data",
     "mu.note": "Daily profit insights come with Pro. Advanced Munim, where you can ask any business question, is part of King.",
     "mo.h": "Growing to more than one shop?",
-    "mo.p": "The King plan runs up to 5 outlets from one dashboard.",
-    "mo.l1": "Sales, profit and reports for every outlet in one place",
+    "r.mo.p": "Manage up to 5 outlets in one dashboard on the King plan.",
+    "r.mo.l1": "Consolidated sales, profit and reports",
     "mo.l2": "Compare performance across outlets",
     "mo.l3": "Staff and commissions across all your shops",
     "mo.t": "All outlets (3)",
@@ -1721,11 +1732,11 @@ const I18N = {
     "mo.c4": "Bills",
     "pri.h.1": "Pick a plan.",
     "pri.h.2": "Start with a 7-day trial.",
-    "pri.p": "All paid plans include a 7-day trial. No card needed. Cancel anytime.",
+    "r.pri.p": "Simple plans for every business. No hidden fees.",
     "pri.tog.m": "Monthly",
     "pri.tog.a": "Annual",
     "pri.tog.s": "2 MONTHS FREE",
-    "pri.foot": "Annual plans include 2 months free. Prices in Indian rupees.",
+    "r.pri.a": "Annual plans save 2 months (16% off)",
     "pri.c1.t": "Trial",
     "pri.c1.tag": "Try everything first",
     "pri.c1.p": "7 days · all King features",
@@ -1773,30 +1784,30 @@ const I18N = {
     "pri.g.psupport": "Priority support",
     "pri.c3.l7": "Priority phone + WhatsApp · within 2 hrs",
     "pri.c3.cta": "Choose King",
-    "faq.h.1": "Common questions about",
-    "faq.h.2": "HisaabNow",
-    "faq.p": "Everything you'd ask a friend who already uses it.",
+    "r.faq.h1": "Questions?",
+    "r.faq.h2": "We've got you.",
+    "r.faq.p": "Quick answers to the most common questions.",
     "faq.more": "Still have a question?",
     "faq.wa": "Message us on WhatsApp",
     "why.link": "See how HisaabNow compares with other billing apps →",
     "faq.q1": "What exactly is HisaabNow?",
     "faq.a1": "HisaabNow is <b>POS billing software</b> built for Indian small businesses — cafés, salons, restaurants, sweet shops, and kirana stores. It does billing, GST invoicing, inventory, and customer udhaar in one place, but the thing that sets it apart is <b>real profit tracking</b> on every sale. Most billing software tells you what you sold. HisaabNow tells you what you actually earned, after costs.",
-    "faq.q2": "Which businesses can use HisaabNow?",
-    "faq.a2": "It's designed for five business types: <b>cafés &amp; coffee shops</b> (recipe cost tracking, voice billing for the morning rush), <b>salons &amp; barber shops</b> (appointment booking, stylist commissions, repeat-customer CRM), <b>restaurants</b> (table-wise billing, kitchen ticket printing, per-dish profit), <b>sweet shops &amp; mithai stores</b> (weight-based pricing, festival inventory, expiry tracking), and <b>kirana &amp; grocery stores</b> (barcode scanning, udhaar khaata with WhatsApp reminders). One platform, five vertical-tuned experiences.",
-    "faq.q3": "Does it handle GST invoicing?",
-    "faq.a3": "Yes. HisaabNow generates <b>GST-compliant bills</b> with HSN codes, GSTIN, CGST/SGST/IGST splits, and proper invoice formatting. You can set GST rates per item, mark items as exempt, and export reports for filing. WhatsApp-ready receipts go to customers in two taps.",
-    "faq.q4": "Can I use HisaabNow on both mobile and desktop?",
-    "faq.a4": "Yes. HisaabNow is an installable web app (PWA) that runs on phones and in a desktop browser, in English and Hindi. You can start with just a phone. No special hardware is needed.",
-    "faq.q5": "Do I need a separate barcode scanner or printer?",
-    "faq.a5": "No. <b>Barcode scanning</b> works with your phone camera — point, beep, item added. If you want a USB scanner for speed at busy counters, HisaabNow supports those too. For receipts: WhatsApp share, PDF download, or any standard Bluetooth thermal printer. Restaurants can connect a kitchen-side printer for ticket printing.",
+    "faq.q2": "Can I track stylist commissions, dish profit, or customer udhaar?",
+    "faq.a2": "Yes — these are core features for the verticals that need them. <b>Salons</b> get per-stylist daily totals, services, tips, commission. <b>Restaurants</b> get per-dish profit (Munim flags any dish priced below cost). <b>Kirana stores</b> get a <b>udhaar khaata</b> with auto-WhatsApp reminders to customers whose debts cross 7 or 14 days. <b>Sweet shops</b> get expiry alerts to discount before discarding. <b>Cafés</b> get ingredient-stock alerts when a key ingredient is running out.",
+    "faq.q3": "Which businesses can use HisaabNow?",
+    "faq.a3": "It's designed for five business types: <b>cafés &amp; coffee shops</b> (recipe cost tracking, voice billing for the morning rush), <b>salons &amp; barber shops</b> (appointment booking, stylist commissions, repeat-customer CRM), <b>restaurants</b> (table-wise billing, kitchen ticket printing, per-dish profit), <b>sweet shops &amp; mithai stores</b> (weight-based pricing, festival inventory, expiry tracking), and <b>kirana &amp; grocery stores</b> (barcode scanning, udhaar khaata with WhatsApp reminders). One platform, five vertical-tuned experiences.",
+    "faq.q4": "Do I need a separate barcode scanner or printer?",
+    "faq.a4": "No. <b>Barcode scanning</b> works with your phone camera — point, beep, item added. If you want a USB scanner for speed at busy counters, HisaabNow supports those too. For receipts: WhatsApp share, PDF download, or any standard Bluetooth thermal printer. Restaurants can connect a kitchen-side printer for ticket printing.",
+    "faq.q5": "Does HisaabNow work in Hindi?",
+    "faq.a5": "Yes. Full Hindi UI plus <b>Hindi voice billing</b> — say <i>\"do cappuccino, ek brownie\"</i> and HisaabNow adds them to the bill. Voice recognition handles Hindi numerals (ek, do, teen, char...) so you can bill hands-free during the rush. The whole interface, every screen, every button, switches between English and Hindi with one tap.",
     "faq.q6": "What does it cost? Is there a trial?",
     "faq.a6": "7-day trial — every feature, no card needed. After that, <b>Pro — ₹499/month</b> or <b>₹4,990/year</b> for a single shop: appointment booking, voice billing, staff commissions, customer loyalty CRM, inventory, udhaar khaata and daily profit insights. <b>King — ₹799/month</b> or <b>₹7,990/year</b> adds up to 5 outlets, a recipe &amp; cost-of-goods calculator, predictive reorder alerts, cross-outlet benchmarking and the advanced AI Munim. The annual plan gives you 2 months free. Cancel anytime via Google Play.",
-    "faq.q7": "Can I change or cancel my plan?",
-    "faq.a7": "You can cancel anytime through Google Play. After your 7-day trial you choose <b>Pro</b> or <b>King</b>, and the trial includes every King feature, so you can try everything first. Need help with your plan? Message us on WhatsApp at +91 78383 61200.",
-    "faq.q8": "Does HisaabNow work in Hindi?",
-    "faq.a8": "Yes. Full Hindi UI plus <b>Hindi voice billing</b> — say <i>\"do cappuccino, ek brownie\"</i> and HisaabNow adds them to the bill. Voice recognition handles Hindi numerals (ek, do, teen, char...) so you can bill hands-free during the rush. The whole interface, every screen, every button, switches between English and Hindi with one tap.",
-    "faq.q9": "Can I track stylist commissions, dish profit, or customer udhaar?",
-    "faq.a9": "Yes — these are core features for the verticals that need them. <b>Salons</b> get per-stylist daily totals, services, tips, commission. <b>Restaurants</b> get per-dish profit (Munim flags any dish priced below cost). <b>Kirana stores</b> get a <b>udhaar khaata</b> with auto-WhatsApp reminders to customers whose debts cross 7 or 14 days. <b>Sweet shops</b> get expiry alerts to discount before discarding. <b>Cafés</b> get ingredient-stock alerts when a key ingredient is running out.",
+    "faq.q7": "Does it handle GST invoicing?",
+    "faq.a7": "Yes. HisaabNow generates <b>GST-compliant bills</b> with HSN codes, GSTIN, CGST/SGST/IGST splits, and proper invoice formatting. You can set GST rates per item, mark items as exempt, and export reports for filing. WhatsApp-ready receipts go to customers in two taps.",
+    "faq.q8": "Can I use HisaabNow on both mobile and desktop?",
+    "faq.a8": "Yes. HisaabNow is an installable web app (PWA) that runs on phones and in a desktop browser, in English and Hindi. You can start with just a phone. No special hardware is needed.",
+    "faq.q9": "Can I change or cancel my plan?",
+    "faq.a9": "You can cancel anytime through Google Play. After your 7-day trial you choose <b>Pro</b> or <b>King</b>, and the trial includes every King feature, so you can try everything first. Need help with your plan? Message us on WhatsApp at +91 78383 61200.",
     "faq.q10": "How is this different from Khatabook, Vyapar, or myBillBook?",
     "faq.a10": "Most Indian <b>billing software</b> tracks revenue. We track <b>real profit</b>. When you sell a cappuccino, HisaabNow auto-deducts the actual cost (beans, milk, cup) and shows you what you earned — not just what the customer paid. Same for stylist services, restaurant dishes, sweet shop kg-pricing. Plus voice billing in Hindi, an AI Munim that flags problems before they kill your month, and a 7-day trial with every Pro feature. We're built for shopkeepers who care about margins, not just bills printed.",
     "faq.q11": "Is HisaabNow good billing software for a small shop?",
@@ -1804,22 +1815,24 @@ const I18N = {
     "abt.eye": "ABOUT HISAABNOW",
     "abt.p": "HisaabNow is built in <strong>Noida, India</strong> by a team of POS and Indian SMB specialists. Launched April 2026 to help India's 60+ million micro and small business owners — kirana shops, salons, cafés, restaurants, and sweet shops — track real profit on every sale, not just revenue. Available in English and Hindi with voice billing for the morning rush.",
     "abt.more": "Read full About HisaabNow →",
-    "fin.h": "Start Managing, Tracking and Growing Your Business Today.",
-    "fin.p": "Billing, stock, staff and profit in one simple app. Free for 7 days.",
-    "fin.s": "No card. No setup fee. Cancel anytime.",
+    "r.fin.h": "Your business deserves better than guesswork.",
+    "r.fin.p": "Start your 7-day free trial. No card. No setup fee.",
+    "r.fin.cta": "Get Started Free",
     "foot.desc": "AI-powered billing and POS software for Indian small businesses.",
     "foot.product": "Product",
     "foot.munim": "Munim AI",
+    "r.app": "Mobile App",
     "foot.rent": "Bike &amp; car rental software (RentalNow)",
     "foot.support": "Support",
     "foot.help": "Help &amp; FAQs",
     "foot.contact": "Contact Us",
-    "foot.about": "About",
     "foot.priv": "Privacy Policy",
     "foot.terms": "Terms of Service",
+    "foot.about": "About",
     "foot.delete": "Delete Account",
     "foot.reach": "Talk to us",
     "foot.login": "Log in to HisaabNow",
+    "r.built": "🇮🇳 Built in India",
     "foot.made": "Made in India 🇮🇳 for Indian businesses"
   },
   hi: {
@@ -1849,12 +1862,13 @@ const I18N = {
     "nav.about": "हमारे बारे में",
     "nav.login": "लॉगिन",
     "nav.trial": "फ्री ट्रायल शुरू करें",
-    "hero.eye": "POS बिलिंग सॉफ़्टवेयर · भारत के लिए 🇮🇳",
-    "hero.h1.a": "किसी भी बिज़नेस को चलाइए",
-    "hero.h1.b": "एक आसान ऐप से",
-    "hero.sub": "बिलिंग, GST, इन्वेंटरी, स्टाफ़, ग्राहक और असली मुनाफ़ा — सब एक जगह। अब <b>मुनीम AI</b> के साथ, आपका स्मार्ट बिज़नेस सलाहकार।",
+    "r.eye": "🇮🇳 भारतीय बिज़नेस के लिए बना",
+    "r.h1a": "POS बिलिंग जो हर दिन असली",
+    "r.h1b": "मुनाफ़ा",
+    "r.h1c": "ट्रैक करे।",
+    "r.sub": "बिलिंग, GST, इन्वेंटरी, ग्राहक, स्टाफ़ और AI इनसाइट — सब एक आसान ऐप में।",
     "hero.cta.primary": "7 दिन फ्री शुरू करें",
-    "hero.cta.secondary": "देखिए कैसे चलता है",
+    "r.cta2": "देखिए कैसे काम करता है",
     "hero.t1": "सेटअप फ़ी नहीं",
     "hero.t2": "कभी भी कैंसल",
     "hero.t3": "हिंदी + अंग्रेज़ी",
@@ -1873,11 +1887,11 @@ const I18N = {
     "pv.insight": "आपके टॉप आइटम ने आज सबसे ज़्यादा मुनाफ़ा दिया। 5 आइटम कम हैं — रीऑर्डर का समय है।",
     "ph.hi": "नमस्ते! मैं मुनीम हूँ",
     "ph.role": "आपका AI बिज़नेस सलाहकार",
-    "try.1": "आज कितनी सेल हुई?",
-    "try.2": "कौन सा आइटम स्टॉक में कम है?",
-    "try.3": "इस हफ़्ते का प्रॉफ़िट कितना है?",
+    "r.ph1": "Aaj ka profit batao",
+    "r.ph2": "Stock kam ho raha hai?",
+    "r.ph3": "Kal ki sales kaisi thi?",
     "pv.note": "सैंपल डेटा, सिर्फ़ समझाने के लिए",
-    "biz.h": "5 रोज़मर्रा के बिज़नेस के लिए बना",
+    "r.biz.h": "एक आसान ऐप। पाँच तरह के बिज़नेस।",
     "biz.salon": "सैलून",
     "biz.salon.d": "अपॉइंटमेंट, स्टाइलिस्ट कमीशन और हर सर्विस पर मुनाफ़ा।",
     "biz.go": "और जानें",
@@ -1893,61 +1907,56 @@ const I18N = {
     "ea.h": "सिर्फ़ बिक्री नहीं, अपना असली मुनाफ़ा देखिए।",
     "ea.p": "मुनाफ़ा, टॉप सर्विस, टॉप स्टाफ़ और खाली घंटे — हर दिन, एक नज़र में।",
     "ea.k1": "आज का मुनाफ़ा",
-    "ea.k2": "टॉप सर्विस",
+    "r.ea.k2": "टॉप सेलर",
     "ea.k3": "टॉप स्टाफ़",
     "ea.peak": "पीक घंटे (बिल)",
     "ea.note": "सैंपल डेटा, उदाहरण के लिए",
-    "ft.h.1": "अपना बिज़नेस",
-    "ft.h.2": "चलाने और बढ़ाने",
-    "ft.h.3": "के लिए सब कुछ",
+    "r.ft.h": "बिल बनाने, हिसाब रखने और आगे बढ़ने के लिए जो चाहिए, सब यहाँ।",
+    "r.ft1": "हर बिक्री पर असली मुनाफ़ा",
     "ft.s1": "बिक्री, लागत और असली मुनाफ़ा रियल टाइम में देखें।",
-    "ft.a1": "हिंदी और English वॉइस बिलिंग",
+    "r.ft2": "हिंदी और English में वॉइस बिलिंग",
     "ft.s2": "बोलकर बिल बनाइए — तेज़ और आसान।",
     "ft.a2": "अपॉइंटमेंट और बुकिंग",
     "ft.8.p": "बुकिंग लीजिए, स्लॉट मैनेज कीजिए और WhatsApp पर कन्फ़र्मेशन भेजिए।",
+    "r.ft4": "कस्टमर CRM और उधार खाता",
     "ft.s4": "ग्राहकों का रिकॉर्ड रखें, उधार ट्रैक करें और पेमेंट रिमाइंडर भेजें।",
     "ft.s5": "स्टॉक ट्रैक करें, लो-स्टॉक और एक्सपायरी अलर्ट पाएं।",
+    "r.ft6": "GST-रेडी इनवॉइसिंग",
     "ft.s6": "HSN कोड के साथ GST बिल बनाइए और WhatsApp पर भेजिए।",
+    "r.ft7": "स्टाफ़ और कमीशन ट्रैकिंग",
     "sh.4.p": "हर व्यक्ति की बिक्री, और कमीशन अपने-आप।",
     "ft.3.l": "अटेंडेंस चाहिए? Staff360 देखिए →",
-    "ft.s8": "मुनाफ़ा रिपोर्ट, कैश फ़्लो और मुनीम से रोज़ की इनसाइट।",
+    "r.ft8": "मुनीम AI बिज़नेस सलाहकार",
+    "r.ft8p": "आसान, काम की इनसाइट पाइए और बिज़नेस को ज़्यादा मुनाफ़े वाला बनाइए।",
     "how.h": "HisaabNow को चलते देखिए",
-    "sh.1.h": "सेल्स और प्रॉफ़िट डैशबोर्ड",
-    "sh.1.p": "बिक्री, मुनाफ़ा, बिल और उधार एक नज़र में।",
-    "sh.2.t": "नया बिल",
-    "sh.2.tot": "कुल",
-    "sh.2.act": "WhatsApp पर भेजें",
-    "sh.2.h": "बिलिंग और GST इनवॉइसिंग",
-    "sh.2.p": "टैप या आवाज़ से तेज़ GST बिल।",
-    "sh.3.t": "स्टॉक अलर्ट",
-    "sh.3.low": "कम",
-    "sh.3.ok": "स्टॉक में",
-    "sh.3.exp": "2 दिन में एक्सपायर",
-    "sh.3.disc": "डिस्काउंट?",
-    "sh.3.h": "इन्वेंटरी और स्टॉक",
-    "sh.3.p": "नुकसान से पहले कम-स्टॉक और एक्सपायरी अलर्ट।",
-    "sh.4.t": "टॉप स्टाफ़ · इस महीने",
-    "sh.4.s": "बिक्री",
-    "sh.4.act": "कमीशन अपने-आप जुड़ता है",
-    "sh.4.h": "स्टाफ़ और कमीशन",
-    "sh.5.t": "उधार खाता",
-    "sh.5.s1": "9 दिन पुराना",
-    "sh.5.s2": "3 दिन",
-    "sh.5.act": "WhatsApp रिमाइंडर भेजें",
-    "sh.5.h": "ग्राहक और उधार",
-    "sh.5.p": "बकाया, विज़िट और लॉयल्टी एक जगह।",
+    "r.sh1": "रोज़ का मुनाफ़ा डैशबोर्ड",
+    "r.sh1p": "अपनी बिक्री और मुनाफ़ा रियल टाइम में जानिए।",
+    "r.sh2": "वॉइस बिलिंग",
+    "r.sh2p": "हिंदी या English में बोलकर बिल बनाइए।",
     "sh.6.t": "महीने का मुनाफ़ा",
-    "sh.6.h": "रिपोर्ट और इनसाइट",
-    "sh.6.p": "मुनाफ़ा रिपोर्ट और ट्रेंड, जब चाहें तब।",
+    "r.sh3": "मासिक मुनाफ़ा रिपोर्ट",
+    "r.sh3p": "आसान रिपोर्ट में बिक्री, लागत और मुनाफ़ा देखिए।",
+    "sh.4.t": "टॉप स्टाफ़ · इस महीने",
+    "r.sh4": "स्टाफ़ और कमीशन",
+    "r.sh4p": "स्टाफ़ की परफ़ॉर्मेंस और कमीशन आसानी से ट्रैक कीजिए।",
+    "r.sh5t": "पेमेंट रिमाइंडर",
+    "r.sh5m": "नमस्ते सुनीता जी, आपका ₹2,400 बकाया है। अभी पे करें?",
+    "r.sh5": "उधार खाता",
+    "r.sh5p": "ग्राहकों का उधार संभालिए और WhatsApp पर पेमेंट रिमाइंडर भेजिए।",
     "how.note": "पहली स्क्रीन के अलावा बाकी झलकें समझाने के लिए सैंपल डेटा पर हैं।",
-    "mu.h": "मिलिए मुनीम से, आपके AI बिज़नेस सलाहकार से।",
-    "mu.p": "अपनी बिक्री, स्टॉक और मुनाफ़े के बारे में आसान हिंदी या English में पूछिए। मुनीम आपके बिज़नेस का डेटा पढ़कर बताता है कि क्या ज़रूरी है, ताकि आप जल्दी फ़ैसला ले सकें।",
+    "r.mu.h1": "मिलिए मुनीम से —",
+    "r.mu.h2": "आपका AI बिज़नेस सलाहकार।",
+    "r.mu.p": "आसान भाषा में सवाल पूछिए और अपने बिज़नेस के बारे में साफ़, काम के जवाब पाइए।",
+    "r.try1": "Aaj sabse zyada profit kis service se hua?",
+    "r.try2": "कौन से आइटम कम हो रहे हैं?",
+    "r.try3": "कल बिक्री धीमी क्यों थी?",
     "mu.ih": "मुनीम का इनसाइट",
-    "mu.ip": "आपके टॉप आइटम ने आज सबसे ज़्यादा मुनाफ़ा दिया। 5 आइटम कम हैं। जल्दी रीऑर्डर कीजिए ताकि बिक्री न रुके।",
+    "r.mu.ip": "आज आपके टॉप आइटम से सबसे ज़्यादा मुनाफ़ा हुआ (₹4,800)। 5 आइटम कम हो रहे हैं। कल 2–4 बजे के बीच बिक्री कम रही।",
+    "r.mu.ex": "उदाहरण इनसाइट, सैंपल डेटा",
     "mu.note": "रोज़ के प्रॉफ़िट इनसाइट Pro के साथ मिलते हैं। एडवांस्ड मुनीम, जिससे आप कोई भी बिज़नेस सवाल पूछ सकते हैं, King में है।",
     "mo.h": "एक से ज़्यादा दुकान चला रहे हैं?",
-    "mo.p": "King प्लान में एक डैशबोर्ड से 5 आउटलेट तक चलाइए।",
-    "mo.l1": "हर आउटलेट की बिक्री, मुनाफ़ा और रिपोर्ट एक जगह",
+    "r.mo.p": "King प्लान में एक डैशबोर्ड से 5 आउटलेट तक संभालिए।",
+    "r.mo.l1": "सभी आउटलेट की बिक्री, मुनाफ़ा और रिपोर्ट एक साथ",
     "mo.l2": "आउटलेट्स की परफ़ॉर्मेंस की तुलना",
     "mo.l3": "सभी दुकानों का स्टाफ़ और कमीशन",
     "mo.t": "सभी आउटलेट (3)",
@@ -1958,11 +1967,11 @@ const I18N = {
     "mo.c4": "बिल",
     "pri.h.1": "प्लान चुनें।",
     "pri.h.2": "7 दिन ट्रायल से शुरू करें।",
-    "pri.p": "हर पेड प्लान के साथ 7 दिन का ट्रायल। कार्ड नहीं चाहिए। कभी भी कैंसल।",
+    "r.pri.p": "हर बिज़नेस के लिए आसान प्लान। कोई छिपी फ़ीस नहीं।",
     "pri.tog.m": "मासिक",
     "pri.tog.a": "सालाना",
     "pri.tog.s": "2 महीने free",
-    "pri.foot": "सालाना प्लान में 2 महीने free। कीमतें भारतीय रुपये में।",
+    "r.pri.a": "सालाना प्लान में 2 महीने की बचत (16% छूट)",
     "pri.c1.t": "ट्रायल",
     "pri.c1.tag": "पहले सब आज़माइए",
     "pri.c1.p": "7 दिन · सभी King फ़ीचर",
@@ -2010,30 +2019,30 @@ const I18N = {
     "pri.g.psupport": "प्रायोरिटी सपोर्ट",
     "pri.c3.l7": "प्रायोरिटी फ़ोन + WhatsApp · 2 घंटे में",
     "pri.c3.cta": "King चुनें",
-    "faq.h.1": "अक्सर पूछे जाने वाले",
-    "faq.h.2": "सवाल",
-    "faq.p": "जो आप किसी इस्तेमाल करने वाले दोस्त से पूछते।",
+    "r.faq.h1": "सवाल?",
+    "r.faq.h2": "हम हैं ना।",
+    "r.faq.p": "सबसे आम सवालों के झटपट जवाब।",
     "faq.more": "अभी भी सवाल है?",
     "faq.wa": "WhatsApp पर मैसेज कीजिए",
     "why.link": "देखिए HisaabNow बाकी बिलिंग ऐप्स से कैसे अलग है →",
     "faq.q1": "HisaabNow क्या है?",
     "faq.a1": "HisaabNow भारत के छोटे व्यापारियों के लिए बना <b>POS बिलिंग सॉफ़्टवेयर</b> है — कैफ़े, सैलून, रेस्तरां, मिठाई की दुकान, किराना। बिलिंग, GST, स्टॉक, ग्राहक उधार सब एक ही जगह। पर सबसे ख़ास बात — हर बिक्री पर <b>असली मुनाफ़ा</b> दिखाता है। बाक़ी सॉफ़्टवेयर बताते हैं क्या बेचा। HisaabNow बताता है कि कितना कमाया।",
-    "faq.q2": "कौन से व्यापार के लिए है?",
-    "faq.a2": "पाँच तरह के व्यापार के लिए: <b>कैफ़े</b> (रेसिपी लागत, हिंदी आवाज़ बिलिंग), <b>सैलून &amp; बार्बर</b> (अपॉइंटमेंट बुकिंग, स्टाइलिस्ट कमीशन, ग्राहक CRM), <b>रेस्तरां</b> (टेबल-वार बिलिंग, किचन पर्ची, हर डिश का मुनाफ़ा), <b>मिठाई की दुकान</b> (वज़न से दाम, त्यौहार स्टॉक, एक्सपायरी), और <b>किराना</b> (बारकोड स्कैन, उधार खाता ऑटो-WhatsApp के साथ)। एक प्लेटफ़ॉर्म, पाँच अलग अनुभव।",
-    "faq.q3": "क्या GST बिलिंग करता है?",
-    "faq.a3": "हाँ। <b>GST-कंप्लायंट बिल</b> — HSN कोड, GSTIN, CGST/SGST/IGST के साथ। हर आइटम पर GST दर सेट कीजिए, छूट वाले आइटम मार्क कीजिए, फ़ाइलिंग के लिए रिपोर्ट निकालिए। WhatsApp पर रसीद दो टैप में।",
-    "faq.q4": "क्या मोबाइल और डेस्कटॉप दोनों पर चलता है?",
-    "faq.a4": "हाँ। HisaabNow एक इंस्टॉल होने वाला वेब ऐप (PWA) है। यह फ़ोन पर और डेस्कटॉप ब्राउज़र में चलता है, हिंदी और English दोनों में। सिर्फ़ फ़ोन से शुरू कर सकते हैं — किसी ख़ास हार्डवेयर की ज़रूरत नहीं।",
-    "faq.q5": "क्या अलग बारकोड स्कैनर या प्रिंटर चाहिए?",
-    "faq.a5": "नहीं। <b>बारकोड स्कैन</b> फ़ोन कैमरे से होता है। चाहिए तो USB स्कैनर भी जुड़ता है। रसीद के लिए WhatsApp शेयर, PDF, या कोई भी ब्लूटूथ थर्मल प्रिंटर। रेस्तरां किचन में पर्ची प्रिंट के लिए अलग प्रिंटर जोड़ सकते हैं।",
+    "faq.q2": "स्टाइलिस्ट कमीशन, डिश मुनाफ़ा, उधार खाता ट्रैक होता है?",
+    "faq.a2": "हाँ — हर वर्टिकल के लिए ख़ास फ़ीचर। <b>सैलून</b> में हर स्टाइलिस्ट का रोज़ाना टोटल, सर्विस, टिप, कमीशन। <b>रेस्तरां</b> में हर डिश का मुनाफ़ा (मुनीम लागत से कम पर बिकने वाली डिश पकड़ता है)। <b>किराना</b> में <b>उधार खाता</b> — 7 या 14 दिन से पुराने उधार पर ऑटो-WhatsApp। <b>मिठाई</b> में एक्सपायरी अलर्ट ताकि फेंकने से पहले डिस्काउंट दे सकें।",
+    "faq.q3": "कौन से व्यापार के लिए है?",
+    "faq.a3": "पाँच तरह के व्यापार के लिए: <b>कैफ़े</b> (रेसिपी लागत, हिंदी आवाज़ बिलिंग), <b>सैलून &amp; बार्बर</b> (अपॉइंटमेंट बुकिंग, स्टाइलिस्ट कमीशन, ग्राहक CRM), <b>रेस्तरां</b> (टेबल-वार बिलिंग, किचन पर्ची, हर डिश का मुनाफ़ा), <b>मिठाई की दुकान</b> (वज़न से दाम, त्यौहार स्टॉक, एक्सपायरी), और <b>किराना</b> (बारकोड स्कैन, उधार खाता ऑटो-WhatsApp के साथ)। एक प्लेटफ़ॉर्म, पाँच अलग अनुभव।",
+    "faq.q4": "क्या अलग बारकोड स्कैनर या प्रिंटर चाहिए?",
+    "faq.a4": "नहीं। <b>बारकोड स्कैन</b> फ़ोन कैमरे से होता है। चाहिए तो USB स्कैनर भी जुड़ता है। रसीद के लिए WhatsApp शेयर, PDF, या कोई भी ब्लूटूथ थर्मल प्रिंटर। रेस्तरां किचन में पर्ची प्रिंट के लिए अलग प्रिंटर जोड़ सकते हैं।",
+    "faq.q5": "क्या HisaabNow हिंदी में चलता है?",
+    "faq.a5": "हाँ। पूरा हिंदी इंटरफ़ेस और <b>हिंदी आवाज़ बिलिंग</b> — कहिए <i>\"दो कैपुचीनो, एक ब्राउनी\"</i> और बिल बन गया। हिंदी अंक (एक, दो, तीन, चार...) समझता है तो आप भीड़ में हाथ ख़ाली रख सकते हैं। हर स्क्रीन, हर बटन एक टैप में हिंदी-अंग्रेज़ी।",
     "faq.q6": "क्या ख़र्च है? ट्रायल है?",
     "faq.a6": "7 दिन का ट्रायल — हर फीचर, कोई कार्ड नहीं चाहिए। उसके बाद <b>Pro — ₹499/महीना</b> या <b>₹4,990/साल</b> एक दुकान के लिए: अपॉइंटमेंट बुकिंग, वॉइस बिलिंग, स्टाफ कमीशन, कस्टमर लॉयल्टी CRM, इन्वेंटरी, उधार खाता और रोज़ का मुनाफ़ा इनसाइट। <b>King — ₹799/महीना</b> या <b>₹7,990/साल</b> में 5 आउटलेट तक, रेसिपी &amp; कॉस्ट कैलकुलेटर, प्रिडिक्टिव रीऑर्डर अलर्ट, क्रॉस-आउटलेट तुलना और एडवांस्ड AI मुनीम। सालाना प्लान में 2 महीने free। Google Play से कभी भी कैंसल करें।",
-    "faq.q7": "क्या प्लान बदल या कैंसल कर सकता हूँ?",
-    "faq.a7": "आप Google Play से कभी भी कैंसल कर सकते हैं। 7 दिन के ट्रायल के बाद आप <b>Pro</b> या <b>King</b> चुनते हैं, और ट्रायल में King के सारे फ़ीचर मिलते हैं, इसलिए पहले सब कुछ आज़मा सकते हैं। प्लान में मदद चाहिए तो WhatsApp पर +91 78383 61200 पर मैसेज कीजिए।",
-    "faq.q8": "क्या HisaabNow हिंदी में चलता है?",
-    "faq.a8": "हाँ। पूरा हिंदी इंटरफ़ेस और <b>हिंदी आवाज़ बिलिंग</b> — कहिए <i>\"दो कैपुचीनो, एक ब्राउनी\"</i> और बिल बन गया। हिंदी अंक (एक, दो, तीन, चार...) समझता है तो आप भीड़ में हाथ ख़ाली रख सकते हैं। हर स्क्रीन, हर बटन एक टैप में हिंदी-अंग्रेज़ी।",
-    "faq.q9": "स्टाइलिस्ट कमीशन, डिश मुनाफ़ा, उधार खाता ट्रैक होता है?",
-    "faq.a9": "हाँ — हर वर्टिकल के लिए ख़ास फ़ीचर। <b>सैलून</b> में हर स्टाइलिस्ट का रोज़ाना टोटल, सर्विस, टिप, कमीशन। <b>रेस्तरां</b> में हर डिश का मुनाफ़ा (मुनीम लागत से कम पर बिकने वाली डिश पकड़ता है)। <b>किराना</b> में <b>उधार खाता</b> — 7 या 14 दिन से पुराने उधार पर ऑटो-WhatsApp। <b>मिठाई</b> में एक्सपायरी अलर्ट ताकि फेंकने से पहले डिस्काउंट दे सकें।",
+    "faq.q7": "क्या GST बिलिंग करता है?",
+    "faq.a7": "हाँ। <b>GST-कंप्लायंट बिल</b> — HSN कोड, GSTIN, CGST/SGST/IGST के साथ। हर आइटम पर GST दर सेट कीजिए, छूट वाले आइटम मार्क कीजिए, फ़ाइलिंग के लिए रिपोर्ट निकालिए। WhatsApp पर रसीद दो टैप में।",
+    "faq.q8": "क्या मोबाइल और डेस्कटॉप दोनों पर चलता है?",
+    "faq.a8": "हाँ। HisaabNow एक इंस्टॉल होने वाला वेब ऐप (PWA) है। यह फ़ोन पर और डेस्कटॉप ब्राउज़र में चलता है, हिंदी और English दोनों में। सिर्फ़ फ़ोन से शुरू कर सकते हैं — किसी ख़ास हार्डवेयर की ज़रूरत नहीं।",
+    "faq.q9": "क्या प्लान बदल या कैंसल कर सकता हूँ?",
+    "faq.a9": "आप Google Play से कभी भी कैंसल कर सकते हैं। 7 दिन के ट्रायल के बाद आप <b>Pro</b> या <b>King</b> चुनते हैं, और ट्रायल में King के सारे फ़ीचर मिलते हैं, इसलिए पहले सब कुछ आज़मा सकते हैं। प्लान में मदद चाहिए तो WhatsApp पर +91 78383 61200 पर मैसेज कीजिए।",
     "faq.q10": "Khatabook, Vyapar से अलग क्या है?",
     "faq.a10": "बाक़ी <b>बिलिंग सॉफ़्टवेयर</b> सिर्फ़ बिक्री दिखाते हैं। हम <b>असली मुनाफ़ा</b> दिखाते हैं। कैपुचीनो बेचा तो लागत (बीन्स, दूध, कप) ख़ुद घट जाती है — आपको असली कमाई दिखती है। यही सैलून सर्विस, रेस्तरां डिश, मिठाई-किलो पर भी। साथ में हिंदी आवाज़ बिलिंग, AI मुनीम जो समस्याएँ पहले बताए, और हर Pro फीचर के साथ 7 दिन का ट्रायल। हम मार्जिन चाहने वाले दुकानदारों के लिए बने हैं।",
     "faq.q11": "छोटी दुकान के लिए HisaabNow अच्छा बिलिंग सॉफ़्टवेयर है?",
@@ -2041,22 +2050,24 @@ const I18N = {
     "abt.eye": "HisaabNow के बारे में",
     "abt.p": "HisaabNow को <strong>नोएडा, भारत</strong> में POS और भारतीय SMB विशेषज्ञों की टीम ने बनाया है। अप्रैल 2026 में लॉन्च — भारत के 6 करोड़+ छोटे दुकानदारों के लिए (किराना, सैलून, कैफ़े, रेस्तरां, मिठाई की दुकानें) — हर बिक्री पर असली मुनाफ़ा ट्रैक करने के लिए, सिर्फ़ रेवेन्यू नहीं। हिंदी और अंग्रेज़ी दोनों में वॉइस बिलिंग के साथ।",
     "abt.more": "HisaabNow के बारे में पढ़ें →",
-    "fin.h": "आज ही अपना बिज़नेस मैनेज करना, ट्रैक करना और बढ़ाना शुरू कीजिए।",
-    "fin.p": "बिलिंग, स्टॉक, स्टाफ़ और मुनाफ़ा — एक आसान ऐप में। 7 दिन फ्री।",
-    "fin.s": "कार्ड नहीं। सेटअप फ़ीस नहीं। कभी भी कैंसल।",
+    "r.fin.h": "आपका बिज़नेस अंदाज़ों से बेहतर का हक़दार है।",
+    "r.fin.p": "7 दिन का फ़्री ट्रायल शुरू कीजिए। कोई कार्ड नहीं। कोई सेटअप फ़ीस नहीं।",
+    "r.fin.cta": "फ़्री में शुरू करें",
     "foot.desc": "भारतीय छोटे व्यापारियों के लिए AI-संचालित बिलिंग और POS सॉफ़्टवेयर।",
     "foot.product": "प्रोडक्ट",
     "foot.munim": "मुनीम AI",
+    "r.app": "मोबाइल ऐप",
     "foot.rent": "बाइक और कार रेंटल सॉफ़्टवेयर (RentalNow)",
     "foot.support": "सपोर्ट",
     "foot.help": "हेल्प और FAQ",
     "foot.contact": "संपर्क करें",
-    "foot.about": "हमारे बारे में",
     "foot.priv": "प्राइवेसी पॉलिसी",
     "foot.terms": "सेवा की शर्तें",
+    "foot.about": "हमारे बारे में",
     "foot.delete": "अकाउंट हटाएँ",
     "foot.reach": "हमसे बात कीजिए",
     "foot.login": "HisaabNow में लॉगिन करें",
+    "r.built": "🇮🇳 भारत में बना",
     "foot.made": "भारत में बना 🇮🇳 भारतीय बिज़नेस के लिए"
   }
 };
