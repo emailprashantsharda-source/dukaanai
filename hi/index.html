@@ -945,6 +945,24 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
 .remind .wa .ic{font-size:19px}
 .remind b{display:block;font-size:13px;margin-bottom:3px}
 .remind span{font-size:12px;color:var(--hn-text-muted);line-height:1.4}
+/* more previews (9 tiles) */
+.shots{grid-template-columns:1fr 1fr}
+@media(min-width:900px){.shots{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1180px){.shots{grid-template-columns:repeat(3,1fr)}}
+.shot .view{height:210px;padding:10px}
+.shot .view .ui{zoom:.95}
+.v1 img{width:130px}
+.v7{--vb:#FFF8EA}.v8{--vb:#F2FAF4}.v9{--vb:#FFF7E0}.v10{--vb:#F1FAF3}
+.wa-ui{display:flex;flex-direction:column;gap:7px;background:transparent;border:0;box-shadow:none;padding:2px 0}
+.wa-ui .bub{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--hn-border);border-radius:12px;padding:9px 10px}
+.wa-ui .bub .wa{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#22C55E;color:#fff;flex-shrink:0}
+.wa-ui .bub .wa .ic{font-size:14px}
+.wa-ui .bub b{display:block;font-size:11.5px;margin-bottom:1px}
+.wa-ui .bub span:not(.wa){font-size:11px;color:var(--hn-text-muted);line-height:1.35}
+.v7 .meter i{background:#B8860B}
+.v8 .pers .n,.v7 .pers .n,.v9 .pers .n{min-width:0}
+.v9 .av .ic{font-size:14px}
+@media(max-width:560px){.shots{grid-template-columns:1fr}.shot .view{height:190px}.shot .view .ui{zoom:.95}.v1 img{width:150px}.v7 .view,.v8 .view,.v9 .view,.v10 .view{height:auto}}
 /* Munim strip */
 .munim{background:linear-gradient(90deg,#FCF8EE 0,#FCF8EE 60%,#FBF6EB 100%)}
 .try-list>span{border-color:#EEE5D2}
@@ -1299,6 +1317,29 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
       <figure class="shot v5 reveal delay-4"><div class="view"><div class="ui" aria-hidden="true">
         <div class="remind"><span class="wa"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b data-i18n="r.sh5t">पेमेंट रिमाइंडर</b><span data-i18n="r.sh5m">नमस्ते सुनीता जी, आपका ₹2,400 बकाया है। अभी पे करें?</span></div></div></div></div>
         <figcaption><b data-i18n="r.sh5">उधार खाता</b><span data-i18n="r.sh5p">ग्राहकों का उधार संभालिए और WhatsApp पर पेमेंट रिमाइंडर भेजिए।</span></figcaption></figure>
+      <figure class="shot v7 reveal"><div class="view"><div class="ui" aria-hidden="true">
+        <div class="t"><span data-i18n="sh.7.t">स्टॉक · कम हो रहा है</span><em data-i18n="sh.7.e">3 आइटम</em></div>
+        <div class="pers"><div class="n">Atta 5 kg<div class="meter red"><i style="width:18%"></i></div></div><span class="badge low" data-i18n="sh.7.l1">2 बचे</span></div>
+        <div class="pers"><div class="n">Cooking oil 1 L<div class="meter red"><i style="width:26%"></i></div></div><span class="badge low" data-i18n="sh.7.l2">4 बचे</span></div>
+        <div class="pers"><div class="n">Sugar 1 kg<div class="meter"><i style="width:64%"></i></div></div><span class="badge exp" data-i18n="sh.7.l3">9 दिन में एक्सपायर</span></div></div></div>
+        <figcaption><b data-i18n="r.sh6">इन्वेंटरी मैनेजमेंट</b><span data-i18n="r.sh6p">स्टॉक ट्रैक करें, कम स्टॉक और एक्सपायरी अलर्ट पाएँ, और समय पर री-ऑर्डर करें।</span></figcaption></figure>
+      <figure class="shot v8 reveal delay-1"><div class="view"><div class="ui" aria-hidden="true">
+        <div class="t"><span data-i18n="sh.8.t">हाज़िरी · आज</span><em>Staff360</em></div>
+        <div class="pers"><span class="av">A</span><div class="n">Asha<small data-i18n="sh.8.a1">सुबह 9:02 पर चेक-इन</small></div><span class="badge ok" data-i18n="sh.8.p">हाज़िर</span></div>
+        <div class="pers"><span class="av">R</span><div class="n">Ravi<small data-i18n="sh.8.a2">सुबह 9:10 पर चेक-इन</small></div><span class="badge ok" data-i18n="sh.8.p2">हाज़िर</span></div>
+        <div class="pers"><span class="av">N</span><div class="n">Neha<small data-i18n="sh.8.a3">सुबह 9:48 पर चेक-इन</small></div><span class="badge exp" data-i18n="sh.8.l">लेट</span></div></div></div>
+        <figcaption><b data-i18n="r.sh7">AI स्टाफ़ अटेंडेंस · Staff360</b><span data-i18n="r.sh7p">Staff360 से स्टाफ़ की हाज़िरी, लेट मार्क और घंटे ट्रैक करें।</span></figcaption></figure>
+      <figure class="shot v9 reveal delay-2"><div class="view"><div class="ui" aria-hidden="true">
+        <div class="t"><span data-i18n="sh.9.t">अपॉइंटमेंट · आज</span><em data-i18n="sh.9.e">3 बुक</em></div>
+        <div class="pers"><span class="av"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><div class="n">11:00 AM · Priya<small data-i18n="sh.9.s1">हेयरकट + स्टाइलिंग</small></div><span class="badge ok" data-i18n="sh.9.c">कन्फ़र्म</span></div>
+        <div class="pers"><span class="av"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><div class="n">12:30 PM · Rahul<small data-i18n="sh.9.s2">बियर्ड ट्रिम</small></div><span class="badge ok" data-i18n="sh.9.c2">कन्फ़र्म</span></div>
+        <div class="pers"><span class="av"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><div class="n">4:00 PM · <span data-i18n="sh.9.free">खाली स्लॉट</span><small data-i18n="sh.9.s3">WhatsApp पर शेयर करें</small></div><span class="badge exp" data-i18n="sh.9.o">खुला</span></div></div></div>
+        <figcaption><b data-i18n="r.sh8">अपॉइंटमेंट AI</b><span data-i18n="r.sh8p">बुकिंग लें, स्लॉट संभालें और WhatsApp पर कन्फ़र्मेशन भेजें।</span></figcaption></figure>
+      <figure class="shot v10 reveal delay-3"><div class="view"><div class="ui wa-ui" aria-hidden="true">
+        <div class="bub"><span class="wa"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b data-i18n="sh.10.b1t">बिल तैयार</b><span data-i18n="sh.10.b1">नमस्ते प्रिया जी, आपका ₹250 का बिल तैयार है। धन्यवाद!</span></div></div>
+        <div class="bub"><span class="wa"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b data-i18n="sh.10.b2t">कम स्टॉक अलर्ट</b><span data-i18n="sh.10.b2">आटा 5 kg सिर्फ़ 2 बचे हैं। अभी री-ऑर्डर करें?</span></div></div>
+        <div class="bub"><span class="wa"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b data-i18n="sh.10.b3t">अपॉइंटमेंट रिमाइंडर</b><span data-i18n="sh.10.b3">कल सुबह 11:00 बजे। मिलते हैं!</span></div></div></div></div>
+        <figcaption><b data-i18n="r.sh9">WhatsApp अलर्ट और मैसेजिंग</b><span data-i18n="r.sh9p">ग्राहकों और अपनी टीम को बिल, रिमाइंडर और अलर्ट WhatsApp पर भेजें।</span></figcaption></figure>
     </div>
     <p class="shots-note" data-i18n="how.note">पहली स्क्रीन के अलावा बाकी झलकें समझाने के लिए सैंपल डेटा पर हैं।</p>
   </div>
@@ -1709,6 +1750,41 @@ const I18N = {
     "r.sh5": "Udhaar Khaata",
     "r.sh5p": "Manage customer credit and send WhatsApp payment reminders.",
     "how.note": "Previews other than the first screen use sample data for illustration.",
+    "sh.7.t": "Stock · running low",
+    "sh.7.e": "3 items",
+    "sh.7.l1": "2 left",
+    "sh.7.l2": "4 left",
+    "sh.7.l3": "Expires in 9 days",
+    "r.sh6": "Inventory Management",
+    "r.sh6p": "Track stock, get low-stock and expiry alerts, and reorder on time.",
+    "sh.8.t": "Attendance · today",
+    "sh.8.a1": "Checked in 9:02 AM",
+    "sh.8.a2": "Checked in 9:10 AM",
+    "sh.8.a3": "Checked in 9:48 AM",
+    "sh.8.p": "Present",
+    "sh.8.p2": "Present",
+    "sh.8.l": "Late",
+    "r.sh7": "AI Staff Attendance · Staff360",
+    "r.sh7p": "Track staff attendance, late marks and hours with Staff360.",
+    "sh.9.t": "Appointments · today",
+    "sh.9.e": "3 booked",
+    "sh.9.s1": "Haircut + styling",
+    "sh.9.s2": "Beard trim",
+    "sh.9.s3": "Share it on WhatsApp",
+    "sh.9.c": "Confirmed",
+    "sh.9.c2": "Confirmed",
+    "sh.9.free": "Free slot",
+    "sh.9.o": "Open",
+    "r.sh8": "Appointments AI",
+    "r.sh8p": "Take bookings, manage slots and send WhatsApp confirmations.",
+    "sh.10.b1t": "Bill ready",
+    "sh.10.b1": "Hi Priya, your bill of ₹250 is ready. Thank you!",
+    "sh.10.b2t": "Low stock alert",
+    "sh.10.b2": "Atta 5 kg has only 2 left. Reorder now?",
+    "sh.10.b3t": "Appointment reminder",
+    "sh.10.b3": "Tomorrow, 11:00 AM. See you soon!",
+    "r.sh9": "WhatsApp Alerts & Messaging",
+    "r.sh9p": "Send bills, reminders and alerts to customers and your team on WhatsApp.",
     "r.mu.h1": "Meet Munim —",
     "r.mu.h2": "your AI business advisor.",
     "r.mu.p": "Ask questions in simple language and get clear, useful answers about your business.",
@@ -1944,6 +2020,41 @@ const I18N = {
     "r.sh5": "उधार खाता",
     "r.sh5p": "ग्राहकों का उधार संभालिए और WhatsApp पर पेमेंट रिमाइंडर भेजिए।",
     "how.note": "पहली स्क्रीन के अलावा बाकी झलकें समझाने के लिए सैंपल डेटा पर हैं।",
+    "sh.7.t": "स्टॉक · कम हो रहा है",
+    "sh.7.e": "3 आइटम",
+    "sh.7.l1": "2 बचे",
+    "sh.7.l2": "4 बचे",
+    "sh.7.l3": "9 दिन में एक्सपायर",
+    "r.sh6": "इन्वेंटरी मैनेजमेंट",
+    "r.sh6p": "स्टॉक ट्रैक करें, कम स्टॉक और एक्सपायरी अलर्ट पाएँ, और समय पर री-ऑर्डर करें।",
+    "sh.8.t": "हाज़िरी · आज",
+    "sh.8.a1": "सुबह 9:02 पर चेक-इन",
+    "sh.8.a2": "सुबह 9:10 पर चेक-इन",
+    "sh.8.a3": "सुबह 9:48 पर चेक-इन",
+    "sh.8.p": "हाज़िर",
+    "sh.8.p2": "हाज़िर",
+    "sh.8.l": "लेट",
+    "r.sh7": "AI स्टाफ़ अटेंडेंस · Staff360",
+    "r.sh7p": "Staff360 से स्टाफ़ की हाज़िरी, लेट मार्क और घंटे ट्रैक करें।",
+    "sh.9.t": "अपॉइंटमेंट · आज",
+    "sh.9.e": "3 बुक",
+    "sh.9.s1": "हेयरकट + स्टाइलिंग",
+    "sh.9.s2": "बियर्ड ट्रिम",
+    "sh.9.s3": "WhatsApp पर शेयर करें",
+    "sh.9.c": "कन्फ़र्म",
+    "sh.9.c2": "कन्फ़र्म",
+    "sh.9.free": "खाली स्लॉट",
+    "sh.9.o": "खुला",
+    "r.sh8": "अपॉइंटमेंट AI",
+    "r.sh8p": "बुकिंग लें, स्लॉट संभालें और WhatsApp पर कन्फ़र्मेशन भेजें।",
+    "sh.10.b1t": "बिल तैयार",
+    "sh.10.b1": "नमस्ते प्रिया जी, आपका ₹250 का बिल तैयार है। धन्यवाद!",
+    "sh.10.b2t": "कम स्टॉक अलर्ट",
+    "sh.10.b2": "आटा 5 kg सिर्फ़ 2 बचे हैं। अभी री-ऑर्डर करें?",
+    "sh.10.b3t": "अपॉइंटमेंट रिमाइंडर",
+    "sh.10.b3": "कल सुबह 11:00 बजे। मिलते हैं!",
+    "r.sh9": "WhatsApp अलर्ट और मैसेजिंग",
+    "r.sh9p": "ग्राहकों और अपनी टीम को बिल, रिमाइंडर और अलर्ट WhatsApp पर भेजें।",
     "r.mu.h1": "मिलिए मुनीम से —",
     "r.mu.h2": "आपका AI बिज़नेस सलाहकार।",
     "r.mu.p": "आसान भाषा में सवाल पूछिए और अपने बिज़नेस के बारे में साफ़, काम के जवाब पाइए।",
