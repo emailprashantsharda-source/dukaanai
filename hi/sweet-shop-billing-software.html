@@ -534,77 +534,105 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
 @media(min-width:900px){.price-list li.price-group{display:none}.price-list{gap:2px}.price-list li{font-size:12px;line-height:1.35}.price-list li::before{top:1px}}
 .about-mini-inner{max-width:900px}
 
-/* ══ Calm Sage theme (approved Dec 2026) ══════════════════════════════
-   One calm accent (sage #2F7A68) on warm off-white; one soft tint for
-   cards/strips; softened photos; light device frames. Logo unchanged. */
+
+/* ══ HisaabNow final palette (brief, Dec 7 2026) ═══════════════════════
+   75–80% white/near-white · 15–20% soft pastel surfaces · ~5% brand accent */
 :root{
-  --bg:#FAFAF7; --wash:#EEF4EF; --tint:#EEF4F0; --card:#F6F8F5; --bar:#CFE2DA;
-  --ink:#1F2D2A; --ink2:#56645F; --ink3:#86918D; --acc:#2F7A68; --accsh:rgba(47,122,104,.55); --chk:none;
-  --navy:#1F2D2A; --navy-2:#34433F; --muted:#56645F; --muted-2:#86918D;
-  --line:#E6EAE4; --line-2:#D3DBD3;
-  --blue:#2F7A68; --blue-deep:#24604F; --blue-soft:#EEF4F0; --blue-mid:#CFE2DA;
-  --mint:#E7F1EC; --mint-deep:#2F7A68; --lav:#EEF4F0; --lav-deep:#2F7A68;
-  --peach:#F5F3EC; --peach-deep:#8A6A2E; --rose:#F5F1EF; --rose-deep:#9A4E4E;
-  --sky:#EEF4F0; --sky-deep:#2F7A68;
-  --t-salon:#F6F8F5; --t-cafe:#F6F8F5; --t-rest:#F6F8F5; --t-sweet:#F6F8F5; --t-groc:#F6F8F5;
+  --hn-primary:#0048EE; --hn-navy:#1D1F41; --hn-white:#FDFDFE;
+  --hn-bg:#FDFDFE; --hn-bg-soft:#FAFAFD; --hn-bg-blue:#E8ECF9; --hn-bg-lavender:#F1EBFC;
+  --hn-salon:#F1EBFC; --hn-cafe:#FCF6F1; --hn-restaurant:#E8F7F1; --hn-sweetshop:#F8E6F1; --hn-grocery:#EDF9EC;
+  --hn-text:#1D1F41; --hn-text-muted:#55566F; --hn-border:#E3E7F1; --hn-success:#16A34A;
+  --hn-radius:16px; --hn-shadow:0 8px 28px rgba(29,31,65,0.07);
+  /* map onto the page tokens */
+  --bg:var(--hn-bg); --navy:var(--hn-navy); --navy-2:#2E3058; --muted:var(--hn-text-muted); --muted-2:#7A7B92;
+  --line:var(--hn-border); --line-2:#D9DEEA;
+  --blue:var(--hn-primary); --blue-deep:#003BC7; --blue-soft:var(--hn-bg-blue); --blue-mid:#C9D4F4;
+  --mint:#EAF8EE; --mint-deep:var(--hn-success); --lav:var(--hn-bg-lavender); --lav-deep:#6A4FD0;
+  --t-salon:var(--hn-salon); --t-cafe:var(--hn-cafe); --t-rest:var(--hn-restaurant); --t-sweet:var(--hn-sweetshop); --t-groc:var(--hn-grocery);
+  --sh-md:var(--hn-shadow); --r-md:var(--hn-radius);
 }
-/* shared calming rules for both options */
-body{background:var(--bg)}
-.hero{background:linear-gradient(180deg,var(--wash) 0,var(--bg) 100%)!important}
-.eyebrow{background:var(--tint);color:var(--ink2)}
-h1,h2,h3,h4{color:var(--ink)}
-.accent,.hero h1 .accent{color:var(--acc)!important}
-.hero-sub,.sec-head p,.feat p,.biz-card p,.earn-copy p,.munim-copy p{color:var(--ink2)}
-.btn-primary,.nav-trial,.price-card.featured .price-cta,.ph-mic{background:var(--acc)!important;box-shadow:0 8px 18px -12px var(--accsh)!important}
-.btn-ghost,.nav-login{border-color:var(--line2)!important;color:var(--ink)!important;background:#fff!important}
-.btn-ghost .ic{color:var(--acc)}
-.hero-trust .ic,.checks .ic{color:var(--acc)}
-/* one calm surface for all cards / tiles */
-.biz-card,.feat{background:var(--card)!important;border:1px solid var(--line)!important}
-.biz-card .chip,.biz-card .go,.feat .fi{color:var(--acc)!important}
-.biz-card .photo img,.earn-photo img{filter:saturate(.72) brightness(1.04)}
-.earn,.munim,.multi{background:var(--tint)!important;border:1px solid var(--line)!important}
-.earn-eye{background:#fff;color:var(--acc)}
-.ek.main{background:var(--card)}
-.ek .ic,.ek.main .ic,.ek em,.insight-card .h,.try-list .ic{color:var(--acc)!important}
-.kpi.k1,.kpi.k2,.kpi.k3{background:var(--card)!important}
-.kpi em{color:var(--acc)}
-.insight,.insight-card{background:#fff!important;border-color:var(--line)!important}
-.insight .h{color:var(--acc)}
-.bars i{background:var(--bar)!important}.bars i.hi{background:var(--acc)!important}
-.mt-bars i{background:var(--bar)!important}.mt-row b{color:var(--acc)}
-/* light device frames */
-.dash{border-color:#D7DBE0!important;box-shadow:0 20px 40px -28px rgba(30,40,50,.35)!important}
-.shot .view{border-color:#D7DBE0!important;background:var(--card)!important;box-shadow:none!important}
-.multi-table{border-color:#D7DBE0!important;box-shadow:none!important}
-.phone{background:#EEF0F2!important;border-color:#D7DBE0!important}
-.phone-screen{background:#fff!important}
-.ph-chip{border-color:var(--line)!important}
-/* pricing calm */
-.price-card,.price-card.free,.price-card.king{background:#fff!important;border-color:var(--line)!important}
-.price-card.featured{background:var(--card)!important;border-color:var(--acc)!important;box-shadow:0 18px 40px -30px var(--accsh)!important}
-.rec{background:var(--acc)!important;color:#fff!important}
-.price-tier .ic,.price-card.free .price-tier .ic,.price-card.king .price-tier .ic{color:var(--acc)!important}
-.price-list li::before{filter:var(--chk)}
-.price-cta{border-color:var(--line2)!important;color:var(--acc)!important}
-.price-card.free .price-cta{background:#fff!important}
-.annual-chip,.save-badge,.price-saves{background:var(--tint)!important;color:var(--acc)!important}
-.annual-chip .ic{color:var(--acc)}
-.pricing-toggle{background:var(--tint)!important}
-.faq-item{border-color:var(--line)!important}
-.faq-more a,.hn-blog-related a{color:var(--acc)!important}
-.final-card{background:var(--tint)!important;border:1px solid var(--line)!important}
-.final-ic{color:var(--acc)!important}
-.footer{background:var(--bg)!important}
-.foot-contact .ic,.dd-panel a .ic{color:var(--acc)}
-.nav{background:rgba(255,255,255,.9)!important}
-.lang-toggle a.active{background:var(--tint)!important;color:var(--acc)!important}
-.sample-note,.shots-note,.munim-note{color:var(--ink3)}
-.dash-nav.on,.dash-top .pill{background:var(--tint)!important;color:var(--acc)!important}
-.hn-fab,.hn-fab-chat{filter:saturate(.6)}
-.feat p a,.ft-link,a[href="/staff360/"]{color:var(--acc)!important}
-.biz-card .photo{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.85) 55%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.85) 55%)!important}
-.price-card.featured .price-cta{color:#fff!important}
+.btn-primary{box-shadow:0 8px 18px -10px rgba(0,72,238,.55)}
+.btn-ghost{border:1.5px solid var(--hn-primary);color:var(--hn-navy);background:#fff}
+.btn-ghost .ic{color:var(--hn-primary)}
+.nav-login{border-color:var(--hn-primary);color:var(--hn-primary)}
+/* hero: soft blue/lavender wash like the reference */
+.hero{background:
+  radial-gradient(820px 460px at 80% 28%,#E9ECFA 0,rgba(233,236,250,0) 72%),
+  radial-gradient(420px 360px at 0% 0%,#EFEAFB 0,rgba(239,234,251,0) 70%),
+  linear-gradient(180deg,#F7F8FD 0,var(--hn-bg) 100%)}
+.eyebrow{background:#EEEAF9;color:var(--hn-navy);font-weight:600}
+.hero h1 .accent{color:var(--hn-primary)}
+.kpi.k1{background:#EEF2FC}.kpi.k2{background:#EAF8EE}.kpi.k3{background:#F3EFFC}
+/* industry cards: pastel + illustration bottom-right */
+.biz-card{background:var(--tint);border:0;box-shadow:none}
+.biz-card .art{position:absolute;right:-6px;bottom:-4px;width:58%;pointer-events:none}
+.biz-card .art img{width:100%;height:auto}
+.biz-card .body{width:60%}
+.t-salon{--accent:#6A4FD0}.t-cafe{--accent:#B5651D}.t-rest{--accent:#0E8A5F}.t-sweet{--accent:#C2367A}.t-groc{--accent:var(--hn-success)}
+.biz-card .go{background:#fff;color:var(--hn-primary)}
+@media(min-width:1140px){.biz-card{min-height:178px}.biz-card .body{width:100%}.biz-card p{max-width:60%}.biz-card .art{width:56%;right:-4px;bottom:-2px}}
+@media(max-width:559px){.biz-card{min-height:150px}.biz-card .art{width:46%}}
+/* real profit strip */
+.earn{background:linear-gradient(90deg,#F4F2FC 0,#EFEDFB 55%,#ECEFFB 100%);border:0}
+.earn-eye{background:#E6E0F8;color:#5B45C0}
+.ek.main{background:#EAF8EE}
+/* features: pastel tiles, coloured line icons */
+.feat{border:0}
+.feat .fi{background:transparent}
+.feat .fi-munim svg{width:40px;height:40px}
+.f1{--fb:#EEF2FC;--fc:var(--hn-primary)}.f2{--fb:#F3EFFC;--fc:#6A4FD0}.f3{--fb:#EDF8F0;--fc:var(--hn-success)}.f4{--fb:#FCEFF3;--fc:#D0436B}
+.f5{--fb:#FCF4EC;--fc:#C46A16}.f6{--fb:#EEF2FC;--fc:var(--hn-primary)}.f7{--fb:#F3EFFC;--fc:#6A4FD0}.f8{--fb:#E8ECF9;--fc:var(--hn-primary)}
+/* product previews: 5 in a row, light monitor frames */
+@media(min-width:1180px){.shots{grid-template-columns:repeat(5,1fr)}}
+.shot .view{border:5px solid #3B3E4C;border-bottom-width:7px;border-radius:12px;background:#fff;height:136px}
+.v1{--vb:#fff}
+.ui.voice{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:6px}
+.ui.voice .vq{font-size:13px;font-weight:700;color:var(--hn-navy);background:#F3EFFC;padding:6px 12px;border-radius:999px}
+.vwave{display:flex;align-items:center;gap:5px}
+.vwave i{width:4px;border-radius:3px;background:#B9A9EF;height:14px}
+.vwave i:nth-child(2),.vwave i:nth-child(7){height:22px}.vwave i:nth-child(3),.vwave i:nth-child(6){height:30px}
+.vmic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#7C5CF0;color:#fff;margin:0 6px}
+.vmic .ic{font-size:20px}
+.ui.voice .row{width:100%}
+.remind{display:flex;gap:10px;align-items:flex-start;background:#F6F8FC;border:1px solid var(--hn-border);border-radius:12px;padding:12px;margin-top:10px}
+.remind .wa{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#22C55E;color:#fff;flex-shrink:0}
+.remind .wa .ic{font-size:19px}
+.remind b{display:block;font-size:13px;margin-bottom:3px}
+.remind span{font-size:12px;color:var(--hn-text-muted);line-height:1.4}
+/* Munim strip */
+.munim{background:linear-gradient(90deg,#EEF1FC 0,#F1EEFC 60%,#EEEBFB 100%)}
+.try-list>span{border-color:#E2DDF7}
+.try-list .ic{color:#6A4FD0}
+.insight-card .h{color:#5B45C0}
+.insight-card .ex{display:block;margin-top:6px;font-size:11px;color:var(--muted-2)}
+@media(min-width:1100px){.munim .mascot{width:124px;height:124px}}
+/* multi-outlet: illustration | copy | table */
+.multi{background:var(--hn-bg-soft)}
+.multi-art img{width:100%;max-width:280px;height:auto;margin:0 auto}
+.multi-copy{display:block}
+@media(min-width:900px){.multi{grid-template-columns:.8fr 1fr 1.15fr}}
+.multi-table{border-color:#3B3E4C}
+/* pricing */
+.price-card.featured{background:linear-gradient(180deg,#EEEDFD 0,#FBFBFF 120px)}
+.price-card.free{background:linear-gradient(180deg,#EEF9F1 0,#FDFEFD 110px)}
+.price-card.king{background:linear-gradient(180deg,#FCF4EC 0,#FFFEFD 110px)}
+.rec{background:#FACD3F;color:#3D2C00}
+.annual-chip{background:#E7F8EA;color:#14703A}
+.annual-chip .ic{color:var(--hn-success)}
+/* final CTA + footer */
+.final-card{background:linear-gradient(90deg,#DCE6FC 0,#E3E6FC 60%,#E9E4FB 100%);border:0}
+.final-ic{width:64px;height:64px;background:transparent}
+.final-ic img{width:64px;height:64px}
+.footer{background:#fff;border-top:1px solid var(--hn-border)}
+.foot-contact .built{margin-top:10px;font-weight:700;font-size:14px;color:var(--hn-navy)}
+/* pass 2: larger card art, round icon badges */
+.biz-card .art{width:66%;right:-10px;bottom:-8px}
+@media(min-width:1140px){.biz-card{min-height:184px}.biz-card p{max-width:56%}.biz-card .art{width:66%;right:-10px;bottom:-8px}}
+@media(max-width:559px){.biz-card .art{width:50%}}
+.feat .fi{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75)}
+.feat .fi .ic{font-size:22px}
+.feat .fi-munim svg{width:38px;height:38px}
+@media(max-width:759px){.foot-grid{grid-template-columns:1fr 1fr!important;gap:22px 18px}.foot-brand,.foot-contact{grid-column:1/-1}}
 
 /* ══════════════════════════════════════════════════════════════
    Industry pages — section layouts (same design system as the homepage)
@@ -906,43 +934,6 @@ section.hn-added{max-width:860px!important;margin:0 auto!important;padding:40px 
 .feat-card:nth-child(4n+1){background:#EAF3FD}.feat-card:nth-child(4n+2){background:#F2EEFC}.feat-card:nth-child(4n+3){background:#EFF8F1}.feat-card:nth-child(4n+4){background:#FBF2E8}
 .feat-card .feat-icon,.feat-card:nth-child(n) .feat-icon{background:#fff}
 
-/* ══ Calm Sage theme for inner pages (approved Dec 2026) ══ */
-.hero{background:linear-gradient(180deg,#EEF4EF 0,#FAFAF7 100%)!important}
-.eyebrow{background:#EEF4F0;color:var(--navy-2)}
-.btn-wa{box-shadow:0 8px 18px -12px rgba(47,122,104,.55)}
-.phone-frame::before{background:linear-gradient(160deg,#EEF4F0,#F4F6F2)}
-.phone,.phone-notch{background:#E9ECEA}
-.phone{border:1px solid #D3DBD3;box-shadow:0 24px 44px -28px rgba(31,45,42,.35)}
-.phone-notch{background:#D3DBD3}
-.phone-screen{background:#fff}
-.ph-profit-card{background:#EEF4F0;border-color:#D3DBD3}
-.ph-progress{background:rgba(47,122,104,.14)}
-.ph-progress-fill{background:var(--blue)}
-.ph-stat .underline{background:var(--blue)}
-.ph-ai{background:#F4F6F2}
-.ph-ai-title,.ph-ai-arrow{color:var(--blue)}
-.scene .dot,.scene-caption .dot{background:#BFE0D2}
-.scene::after{background:linear-gradient(180deg,rgba(31,45,42,.05) 20%,rgba(31,45,42,.72) 100%)}
-.scene-bg,.scene{filter:saturate(.85)}
-.mini-profit{background:#EEF4F0;border-color:#D3DBD3}
-.mini-profit .lbl{color:var(--blue)}
-.mini-item .am{color:var(--blue)}
-.mini-peak-chart .bar{background:#CFE2DA}.mini-peak-chart .bar.peak{background:var(--blue)}
-.feat-card,.feat-card:nth-child(4n+1),.feat-card:nth-child(4n+2),.feat-card:nth-child(4n+3),.feat-card:nth-child(4n+4){background:#F6F8F5!important;border-color:var(--line)}
-.feat-card.fc-featured{background:#F6F8F5}
-.sp-top{background:#EEF4F0;color:var(--blue)}
-.sp-voice{background:#F4F6F2;color:var(--blue)}
-.sp-pill.mint,.sp-pill.sky,.sp-pill.peach{background:#EEF4F0;color:var(--blue)}
-.closer-card{background:#EEF4F0!important;border-color:var(--line)!important}
-.mid-cta-inner{background:#EEF4F0!important;border-color:var(--line)!important}
-.lead > .wrap{background:#EEF4F0!important;border-color:var(--line)!important}
-.lead h2 .accent{color:var(--blue)}
-.lead-form input:focus,.lead-form select:focus{box-shadow:0 0 0 3px rgba(47,122,104,.16)}
-.keyfacts-wrap .keyfacts li::before{filter:none}
-.story-eye,.ai-eye{background:#EEF4F0;color:var(--blue)}
-.ans-q{color:var(--blue)}
-.ti-ic{background:#EEF4F0}
-.mini-chip:hover,.vert-chip:hover{background:#EEF4F0}
 
 .scene{background-image:url('/scene-for-sweet-shops.jpg')}
 
@@ -980,7 +971,7 @@ section.hn-added{max-width:860px!important;margin:0 auto!important;padding:40px 
           <a href="/#f-staff"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="g.ft.3.h">स्टाफ़ और कमीशन</span></a>
           <a href="/#f-crm"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="g.ft.4.h">ग्राहक और CRM</span></a>
           <a href="/#f-profit"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><span data-i18n="g.ft.5.h">मुनाफ़ा और बिक्री ट्रैकिंग</span></a>
-          <a href="/#f-reports"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="g.ft.6.h">रिपोर्ट और इनसाइट</span></a>
+          <a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="g.ft.6.h">रिपोर्ट और इनसाइट</span></a>
           <a href="/#munim"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="g.nav.munim">मुनीम AI सलाहकार</span></a>
           <a href="/staff360/"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="g.nav.s360">स्टाफ़ अटेंडेंस (Staff360)</span></a>
         </div>
@@ -1474,31 +1465,32 @@ section.hn-added{max-width:860px!important;margin:0 auto!important;padding:40px 
         <p data-i18n="g.foot.desc">भारतीय छोटे व्यापारियों के लिए AI-संचालित बिलिंग और POS सॉफ़्टवेयर।</p>
       </div>
       <div class="foot-col">
+        <p class="foot-h" data-i18n="g.foot.product">प्रोडक्ट</p>
+        <a href="/#features" data-i18n="g.nav.features">फ़ीचर</a>
+        <a href="#pricing" data-i18n="g.nav.pricing">प्राइसिंग</a>
+        <a href="/#munim" data-i18n="g.foot.munim">मुनीम AI</a>
+        <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=mobile_app" data-i18n="g.r.app">मोबाइल ऐप</a>
+        <a href="/hi/tools/" data-i18n="g.nav.tools">फ्री GST टूल्स</a>
+        <a href="/compare/" data-i18n="g.foot.compare">बिलिंग ऐप्स की तुलना</a>
+        <a href="/hi/blog/" data-i18n="g.nav.blog">ब्लॉग</a>
+      </div>
+      <div class="foot-col">
         <p class="foot-h" data-i18n="g.nav.biz">बिज़नेस के लिए</p>
         <a href="/salon-billing-software" data-i18n="g.vs.salon">सैलून के लिए POS</a>
         <a href="/cafe-billing-software" data-i18n="g.vs.cafe">कैफ़े के लिए POS</a>
         <a href="/restaurant-pos" data-i18n="g.vs.rest">रेस्तरां POS सॉफ़्टवेयर</a>
         <a href="/sweet-shop-billing-software" data-i18n="g.vs.sweet">मिठाई बिलिंग सॉफ़्टवेयर</a>
         <a href="/grocery-billing-software" data-i18n="g.vs.kirana">किराना बिलिंग सॉफ़्टवेयर</a>
-      </div>
-      <div class="foot-col">
-        <p class="foot-h" data-i18n="g.foot.product">प्रोडक्ट</p>
-        <a href="/#features" data-i18n="g.nav.features">फ़ीचर</a>
-        <a href="#pricing" data-i18n="g.nav.pricing">प्राइसिंग</a>
-        <a href="/#munim" data-i18n="g.foot.munim">मुनीम AI</a>
-        <a href="/hi/tools/" data-i18n="g.nav.tools">फ्री GST टूल्स</a>
-        <a href="/compare/" data-i18n="g.foot.compare">बिलिंग ऐप्स की तुलना</a>
-        <a href="/hi/blog/" data-i18n="g.nav.blog">ब्लॉग</a>
         <a href="https://app.hisaabnow.com/Rent/vehicle-rental-software" data-i18n="g.foot.rent">बाइक और कार रेंटल सॉफ़्टवेयर (RentalNow)</a>
       </div>
       <div class="foot-col">
         <p class="foot-h" data-i18n="g.foot.support">सपोर्ट</p>
         <a href="/support/" data-i18n="g.foot.help">हेल्प और FAQ</a>
-        <a href="/howitworks/" data-i18n="g.foot.guide">प्रोडक्ट गाइड</a>
         <a href="https://wa.me/917838361200" data-i18n="g.foot.contact">संपर्क करें</a>
-        <a href="/about" data-i18n="g.foot.about">हमारे बारे में</a>
         <a href="/legal/privacy.html" data-i18n="g.foot.priv">प्राइवेसी पॉलिसी</a>
         <a href="/legal/terms.html" data-i18n="g.foot.terms">सेवा की शर्तें</a>
+        <a href="/howitworks/" data-i18n="g.foot.guide">प्रोडक्ट गाइड</a>
+        <a href="/about" data-i18n="g.foot.about">हमारे बारे में</a>
         <a href="/legal/delete-account.html" data-i18n="g.foot.delete">अकाउंट हटाएँ</a>
       </div>
       <div class="foot-col foot-contact">
@@ -1507,6 +1499,7 @@ section.hn-added{max-width:860px!important;margin:0 auto!important;padding:40px 
         <a href="tel:+917838361200"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span>+91 78383 61200</span></a>
         <a href="https://wa.me/917838361200"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
         <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=login&amp;utm_content=sweet"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="g.foot.login">HisaabNow में लॉगिन करें</span></a>
+        <p class="built" data-i18n="g.r.built">🇮🇳 भारत में बना</p>
       </div>
     </div>
     <div class="foot-bottom">
@@ -1519,45 +1512,47 @@ section.hn-added{max-width:860px!important;margin:0 auto!important;padding:40px 
 <script>
 const I18N = {
   en: {
-    "g.ft.1.h": "Billing &amp; GST invoicing",
-    "g.ft.2.h": "Inventory &amp; stock",
-    "g.nav.pricing": "Pricing",
-    "g.foot.contact": "Contact Us",
-    "g.foot.guide": "Product guide",
-    "g.foot.compare": "Compare billing apps",
-    "g.nav.s360": "Staff attendance (Staff360)",
-    "g.foot.terms": "Terms of Service",
-    "g.ft.4.h": "Customers &amp; CRM",
-    "g.foot.delete": "Delete Account",
-    "g.nav.munim": "Munim AI advisor",
-    "g.vs.rest": "Restaurant POS system",
-    "g.nav.resources": "Resources",
-    "g.foot.help": "Help &amp; FAQs",
-    "g.vs.salon": "Salon billing software",
-    "g.foot.priv": "Privacy Policy",
-    "g.vs.kirana": "Grocery billing software",
-    "g.nav.help": "Help &amp; support",
-    "g.nav.about": "About",
     "g.nav.tools": "Free GST tools",
-    "g.foot.reach": "Talk to us",
-    "g.foot.made": "Made in India 🇮🇳 for Indian businesses",
-    "g.ft.5.h": "Profit &amp; sales tracking",
-    "g.foot.product": "Product",
-    "g.nav.features": "Features",
-    "g.foot.desc": "AI-powered billing and POS software for Indian small businesses.",
-    "g.vs.cafe": "Cafe billing software",
-    "g.nav.login": "Login",
-    "g.nav.why": "Why HisaabNow",
-    "g.ft.3.h": "Staff &amp; commissions",
-    "g.ft.6.h": "Reports &amp; insights",
-    "g.foot.munim": "Munim AI",
-    "g.foot.support": "Support",
-    "g.nav.blog": "Blog",
-    "g.foot.rent": "Bike &amp; car rental software (RentalNow)",
-    "g.nav.biz": "For Businesses",
-    "g.foot.about": "About",
+    "g.r.built": "🇮🇳 Built in India",
     "g.foot.login": "Log in to HisaabNow",
+    "g.foot.reach": "Talk to us",
+    "g.foot.support": "Support",
+    "g.ft.3.h": "Staff &amp; commissions",
+    "g.nav.pricing": "Pricing",
+    "g.ft.1.h": "Billing &amp; GST invoicing",
+    "g.vs.kirana": "Grocery billing software",
+    "g.vs.rest": "Restaurant POS system",
+    "g.nav.s360": "Staff attendance (Staff360)",
+    "g.r.app": "Mobile App",
+    "g.vs.cafe": "Cafe billing software",
     "g.vs.sweet": "Sweet shop billing software",
+    "g.foot.product": "Product",
+    "g.foot.munim": "Munim AI",
+    "g.foot.priv": "Privacy Policy",
+    "g.foot.terms": "Terms of Service",
+    "g.foot.compare": "Compare billing apps",
+    "g.foot.made": "Made in India 🇮🇳 for Indian businesses",
+    "g.nav.help": "Help &amp; support",
+    "g.nav.features": "Features",
+    "g.foot.rent": "Bike &amp; car rental software (RentalNow)",
+    "g.foot.help": "Help &amp; FAQs",
+    "g.ft.5.h": "Profit &amp; sales tracking",
+    "g.nav.resources": "Resources",
+    "g.foot.about": "About",
+    "g.ft.6.h": "Reports &amp; insights",
+    "g.foot.desc": "AI-powered billing and POS software for Indian small businesses.",
+    "g.nav.munim": "Munim AI advisor",
+    "g.nav.why": "Why HisaabNow",
+    "g.foot.guide": "Product guide",
+    "g.nav.about": "About",
+    "g.foot.contact": "Contact Us",
+    "g.foot.delete": "Delete Account",
+    "g.nav.login": "Login",
+    "g.ft.2.h": "Inventory &amp; stock",
+    "g.nav.biz": "For Businesses",
+    "g.vs.salon": "Salon billing software",
+    "g.ft.4.h": "Customers &amp; CRM",
+    "g.nav.blog": "Blog",
     "sp.title": "New bill · Weighed",
     "sp.tag": "Sample data",
     "sp.sub": "Subtotal",
@@ -1680,45 +1675,47 @@ const I18N = {
     'abt.p': "HisaabNow is built in <strong>Noida, India</strong> by a team of POS and Indian SMB specialists. Launched April 2026 to help India's 60+ million micro and small business owners — kirana shops, salons, cafés, restaurants, and sweet shops — track real profit on every sale, not just revenue. Available in English and Hindi with voice billing for the morning rush.",
   },
   hi: {
-    "g.ft.1.h": "बिलिंग और GST इनवॉइसिंग",
-    "g.ft.2.h": "इन्वेंटरी और स्टॉक",
-    "g.nav.pricing": "प्राइसिंग",
-    "g.foot.contact": "संपर्क करें",
-    "g.foot.guide": "प्रोडक्ट गाइड",
-    "g.foot.compare": "बिलिंग ऐप्स की तुलना",
-    "g.nav.s360": "स्टाफ़ अटेंडेंस (Staff360)",
-    "g.foot.terms": "सेवा की शर्तें",
-    "g.ft.4.h": "ग्राहक और CRM",
-    "g.foot.delete": "अकाउंट हटाएँ",
-    "g.nav.munim": "मुनीम AI सलाहकार",
-    "g.vs.rest": "रेस्तरां POS सॉफ़्टवेयर",
-    "g.nav.resources": "रिसोर्स",
-    "g.foot.help": "हेल्प और FAQ",
-    "g.vs.salon": "सैलून के लिए POS",
-    "g.foot.priv": "प्राइवेसी पॉलिसी",
-    "g.vs.kirana": "किराना बिलिंग सॉफ़्टवेयर",
-    "g.nav.help": "हेल्प और सपोर्ट",
-    "g.nav.about": "हमारे बारे में",
     "g.nav.tools": "फ्री GST टूल्स",
-    "g.foot.reach": "हमसे बात कीजिए",
-    "g.foot.made": "भारत में बना 🇮🇳 भारतीय बिज़नेस के लिए",
-    "g.ft.5.h": "मुनाफ़ा और बिक्री ट्रैकिंग",
-    "g.foot.product": "प्रोडक्ट",
-    "g.nav.features": "फ़ीचर",
-    "g.foot.desc": "भारतीय छोटे व्यापारियों के लिए AI-संचालित बिलिंग और POS सॉफ़्टवेयर।",
-    "g.vs.cafe": "कैफ़े के लिए POS",
-    "g.nav.login": "लॉगिन",
-    "g.nav.why": "HisaabNow क्यों",
-    "g.ft.3.h": "स्टाफ़ और कमीशन",
-    "g.ft.6.h": "रिपोर्ट और इनसाइट",
-    "g.foot.munim": "मुनीम AI",
-    "g.foot.support": "सपोर्ट",
-    "g.nav.blog": "ब्लॉग",
-    "g.foot.rent": "बाइक और कार रेंटल सॉफ़्टवेयर (RentalNow)",
-    "g.nav.biz": "बिज़नेस के लिए",
-    "g.foot.about": "हमारे बारे में",
+    "g.r.built": "🇮🇳 भारत में बना",
     "g.foot.login": "HisaabNow में लॉगिन करें",
+    "g.foot.reach": "हमसे बात कीजिए",
+    "g.foot.support": "सपोर्ट",
+    "g.ft.3.h": "स्टाफ़ और कमीशन",
+    "g.nav.pricing": "प्राइसिंग",
+    "g.ft.1.h": "बिलिंग और GST इनवॉइसिंग",
+    "g.vs.kirana": "किराना बिलिंग सॉफ़्टवेयर",
+    "g.vs.rest": "रेस्तरां POS सॉफ़्टवेयर",
+    "g.nav.s360": "स्टाफ़ अटेंडेंस (Staff360)",
+    "g.r.app": "मोबाइल ऐप",
+    "g.vs.cafe": "कैफ़े के लिए POS",
     "g.vs.sweet": "मिठाई बिलिंग सॉफ़्टवेयर",
+    "g.foot.product": "प्रोडक्ट",
+    "g.foot.munim": "मुनीम AI",
+    "g.foot.priv": "प्राइवेसी पॉलिसी",
+    "g.foot.terms": "सेवा की शर्तें",
+    "g.foot.compare": "बिलिंग ऐप्स की तुलना",
+    "g.foot.made": "भारत में बना 🇮🇳 भारतीय बिज़नेस के लिए",
+    "g.nav.help": "हेल्प और सपोर्ट",
+    "g.nav.features": "फ़ीचर",
+    "g.foot.rent": "बाइक और कार रेंटल सॉफ़्टवेयर (RentalNow)",
+    "g.foot.help": "हेल्प और FAQ",
+    "g.ft.5.h": "मुनाफ़ा और बिक्री ट्रैकिंग",
+    "g.nav.resources": "रिसोर्स",
+    "g.foot.about": "हमारे बारे में",
+    "g.ft.6.h": "रिपोर्ट और इनसाइट",
+    "g.foot.desc": "भारतीय छोटे व्यापारियों के लिए AI-संचालित बिलिंग और POS सॉफ़्टवेयर।",
+    "g.nav.munim": "मुनीम AI सलाहकार",
+    "g.nav.why": "HisaabNow क्यों",
+    "g.foot.guide": "प्रोडक्ट गाइड",
+    "g.nav.about": "हमारे बारे में",
+    "g.foot.contact": "संपर्क करें",
+    "g.foot.delete": "अकाउंट हटाएँ",
+    "g.nav.login": "लॉगिन",
+    "g.ft.2.h": "इन्वेंटरी और स्टॉक",
+    "g.nav.biz": "बिज़नेस के लिए",
+    "g.vs.salon": "सैलून के लिए POS",
+    "g.ft.4.h": "ग्राहक और CRM",
+    "g.nav.blog": "ब्लॉग",
     "sp.title": "नया बिल · तौल से",
     "sp.tag": "सैंपल डेटा",
     "sp.sub": "सबटोटल",
