@@ -312,51 +312,51 @@ body::before{
 /* ── HisaabNow design system re-skin (Dec 2026) — palette, type, brand logo.
       Layout and all chat behaviour are unchanged. ── */
 :root{
-  --bg:#FDFDFE; --surface:#FFFFFF; --surface-2:#EEF3FF; --surface-warm:#F3F0FF;
-  --ink:#1D1F41; --text:#1D1F41; --text-2:#5A5D7A; --text-3:#7D809B; --text-4:#9AA3B8;
-  --border:#EEEEF4; --border-2:#DCE4F7; --border-3:#E2E3EE;
-  --gold:#0048EE; --gold-2:#003AC4; --gold-deep:#0048EE; --gold-tint:#EEF3FF; --gold-soft:#D5E0FD;
-  --navy:#1D1F41; --navy-deep:#0A1230; --success:#13874F; --success-soft:#EDF8F0;
-  --sh-sm:0 1px 2px rgba(29,31,65,.06),0 2px 8px rgba(29,31,65,.04);
-  --sh-md:0 8px 28px -8px rgba(29,31,65,.14),0 2px 6px rgba(29,31,65,.05);
-  --sh-lg:0 28px 60px -24px rgba(29,31,65,.28),0 8px 20px -8px rgba(29,31,65,.08);
-  --sh-gold:0 10px 22px -8px rgba(0,72,238,.55);
+  --bg:#FAFAF7; --surface:#FFFFFF; --surface-2:#EEF4F0; --surface-warm:#EEF4F0;
+  --ink:#1F2D2A; --text:#1F2D2A; --text-2:#56645F; --text-3:#86918D; --text-4:#9AA3B8;
+  --border:#E6EAE4; --border-2:#D3DBD3; --border-3:#D3DBD3;
+  --gold:#2F7A68; --gold-2:#24604F; --gold-deep:#2F7A68; --gold-tint:#EEF4F0; --gold-soft:#CFE2DA;
+  --navy:#1F2D2A; --navy-deep:#0A1230; --success:#2F7A68; --success-soft:#E7F1EC;
+  --sh-sm:0 1px 2px rgba(31,45,42,.06),0 2px 8px rgba(31,45,42,.04);
+  --sh-md:0 8px 28px -8px rgba(31,45,42,.14),0 2px 6px rgba(31,45,42,.05);
+  --sh-lg:0 28px 60px -24px rgba(31,45,42,.28),0 8px 20px -8px rgba(31,45,42,.08);
+  --sh-gold:0 10px 22px -8px rgba(47,122,104,.55);
 }
 /* Brand mark: the real HisaabNow logo */
 .brand-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#000 0%,#FFC043 100%);display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
 .brand-logo::before{content:'';display:block;width:16px;height:12px;background:linear-gradient(to top,#fff 30%,transparent 30%) 0 100%/3px 100% no-repeat,linear-gradient(to top,#fff 60%,transparent 60%) 6px 100%/3px 100% no-repeat,linear-gradient(to top,#fff 90%,transparent 90%) 12px 100%/3px 100% no-repeat}
 .brand-logo::after{content:'✦';position:absolute;top:-2px;right:-3px;font-size:12px;color:#FFC043;text-shadow:0 1px 2px rgba(0,0,0,.15)}
 .brand-txt .b1{color:#000}
-.hdr{background:rgba(253,253,254,.92)!important}
-.hdr-app{background:var(--blue,#0048EE);box-shadow:0 10px 22px -8px rgba(0,72,238,.55)}
-.hdr-app:hover{background:#003AC4}
+.hdr{background:rgba(250,250,247,.92)!important}
+.hdr-app{background:var(--blue,#2F7A68);box-shadow:0 10px 22px -8px rgba(47,122,104,.55)}
+.hdr-app:hover{background:#24604F}
 /* Munim avatar + intro */
-.avatar{background:linear-gradient(150deg,#ECE8FF 0%,#D5E0FD 100%)}
-.avatar svg{stroke:#0048EE}
+.avatar{background:linear-gradient(150deg,#EEF4F0 0%,#CFE2DA 100%)}
+.avatar svg{stroke:#2F7A68}
 .msg.user .avatar svg{stroke:#fff}
-.intro::before{background:linear-gradient(90deg,#0048EE,#5B4BC8)}
-.intro-eyebrow{color:#0048EE}
-.intro h1 em{color:#0048EE}
-.sla-chip.green{border-color:#BDE8D3;color:#13874F}
-.typing span{background:#0048EE}
-.chip:hover{border-color:#0048EE}
+.intro::before{background:linear-gradient(90deg,#2F7A68,#2F7A68)}
+.intro-eyebrow{color:#2F7A68}
+.intro h1 em{color:#2F7A68}
+.sla-chip.green{border-color:#CFE2DA;color:#2F7A68}
+.typing span{background:#2F7A68}
+.chip:hover{border-color:#2F7A68}
 /* King priority card */
-.king{background:linear-gradient(90deg,#D6E6FC 0,#E3E6FC 60%,#E9E4FB 100%);color:#1D1F41;border:1px solid #CFDDFA}
-.king h3{color:#1D1F41}
-.king p{color:#5A5D7A}
-.king a:not(.king-cta){color:#0048EE}
+.king{background:#EEF4F0;color:#1F2D2A;border:1px solid #D3DBD3}
+.king h3{color:#1F2D2A}
+.king p{color:#56645F}
+.king a:not(.king-cta){color:#2F7A68}
 .king::after{display:none}
-.king-tag{color:#0048EE}
-.king-cta{background:#0048EE;color:#fff}
+.king-tag{color:#2F7A68}
+.king-cta{background:#2F7A68;color:#fff}
 /* Composer + forms */
-.composer-bar:focus-within{border-color:#0048EE;box-shadow:0 0 0 4px rgba(0,72,238,.12),var(--sh-md)}
+.composer-bar:focus-within{border-color:#2F7A68;box-shadow:0 0 0 4px rgba(47,122,104,.12),var(--sh-md)}
 .send svg{stroke:#fff}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:#0048EE;box-shadow:0 0 0 3px rgba(0,72,238,.14)}
-.submit{background:#0048EE;box-shadow:0 10px 22px -8px rgba(0,72,238,.55)}
-.submit:hover{background:#003AC4}
-.esc-alt a,.mini-btn.good:hover{color:#13874F}
-.bubble .callout.warn{color:#B8324F}
-.king .later{color:#5A5D7A}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#2F7A68;box-shadow:0 0 0 3px rgba(47,122,104,.14)}
+.submit{background:#2F7A68;box-shadow:0 10px 22px -8px rgba(47,122,104,.55)}
+.submit:hover{background:#24604F}
+.esc-alt a,.mini-btn.good:hover{color:#2F7A68}
+.bubble .callout.warn{color:#9A4E4E}
+.king .later{color:#56645F}
 </style>
 <script src="/hn-analytics.js" defer></script>
 </head>

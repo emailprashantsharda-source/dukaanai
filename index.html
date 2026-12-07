@@ -881,6 +881,78 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
 .shot .view{border-width:4px;border-bottom-width:6px;border-color:#3A3D4A;border-radius:12px;height:126px}
 @media(min-width:900px){.price-list li.price-group{display:none}.price-list{gap:2px}.price-list li{font-size:12px;line-height:1.35}.price-list li::before{top:1px}}
 .about-mini-inner{max-width:900px}
+
+/* ══ Calm Sage theme (approved Dec 2026) ══════════════════════════════
+   One calm accent (sage #2F7A68) on warm off-white; one soft tint for
+   cards/strips; softened photos; light device frames. Logo unchanged. */
+:root{
+  --bg:#FAFAF7; --wash:#EEF4EF; --tint:#EEF4F0; --card:#F6F8F5; --bar:#CFE2DA;
+  --ink:#1F2D2A; --ink2:#56645F; --ink3:#86918D; --acc:#2F7A68; --accsh:rgba(47,122,104,.55); --chk:none;
+  --navy:#1F2D2A; --navy-2:#34433F; --muted:#56645F; --muted-2:#86918D;
+  --line:#E6EAE4; --line-2:#D3DBD3;
+  --blue:#2F7A68; --blue-deep:#24604F; --blue-soft:#EEF4F0; --blue-mid:#CFE2DA;
+  --mint:#E7F1EC; --mint-deep:#2F7A68; --lav:#EEF4F0; --lav-deep:#2F7A68;
+  --peach:#F5F3EC; --peach-deep:#8A6A2E; --rose:#F5F1EF; --rose-deep:#9A4E4E;
+  --sky:#EEF4F0; --sky-deep:#2F7A68;
+  --t-salon:#F6F8F5; --t-cafe:#F6F8F5; --t-rest:#F6F8F5; --t-sweet:#F6F8F5; --t-groc:#F6F8F5;
+}
+/* shared calming rules for both options */
+body{background:var(--bg)}
+.hero{background:linear-gradient(180deg,var(--wash) 0,var(--bg) 100%)!important}
+.eyebrow{background:var(--tint);color:var(--ink2)}
+h1,h2,h3,h4{color:var(--ink)}
+.accent,.hero h1 .accent{color:var(--acc)!important}
+.hero-sub,.sec-head p,.feat p,.biz-card p,.earn-copy p,.munim-copy p{color:var(--ink2)}
+.btn-primary,.nav-trial,.price-card.featured .price-cta,.ph-mic{background:var(--acc)!important;box-shadow:0 8px 18px -12px var(--accsh)!important}
+.btn-ghost,.nav-login{border-color:var(--line2)!important;color:var(--ink)!important;background:#fff!important}
+.btn-ghost .ic{color:var(--acc)}
+.hero-trust .ic,.checks .ic{color:var(--acc)}
+/* one calm surface for all cards / tiles */
+.biz-card,.feat{background:var(--card)!important;border:1px solid var(--line)!important}
+.biz-card .chip,.biz-card .go,.feat .fi{color:var(--acc)!important}
+.biz-card .photo img,.earn-photo img{filter:saturate(.72) brightness(1.04)}
+.earn,.munim,.multi{background:var(--tint)!important;border:1px solid var(--line)!important}
+.earn-eye{background:#fff;color:var(--acc)}
+.ek.main{background:var(--card)}
+.ek .ic,.ek.main .ic,.ek em,.insight-card .h,.try-list .ic{color:var(--acc)!important}
+.kpi.k1,.kpi.k2,.kpi.k3{background:var(--card)!important}
+.kpi em{color:var(--acc)}
+.insight,.insight-card{background:#fff!important;border-color:var(--line)!important}
+.insight .h{color:var(--acc)}
+.bars i{background:var(--bar)!important}.bars i.hi{background:var(--acc)!important}
+.mt-bars i{background:var(--bar)!important}.mt-row b{color:var(--acc)}
+/* light device frames */
+.dash{border-color:#D7DBE0!important;box-shadow:0 20px 40px -28px rgba(30,40,50,.35)!important}
+.shot .view{border-color:#D7DBE0!important;background:var(--card)!important;box-shadow:none!important}
+.multi-table{border-color:#D7DBE0!important;box-shadow:none!important}
+.phone{background:#EEF0F2!important;border-color:#D7DBE0!important}
+.phone-screen{background:#fff!important}
+.ph-chip{border-color:var(--line)!important}
+/* pricing calm */
+.price-card,.price-card.free,.price-card.king{background:#fff!important;border-color:var(--line)!important}
+.price-card.featured{background:var(--card)!important;border-color:var(--acc)!important;box-shadow:0 18px 40px -30px var(--accsh)!important}
+.rec{background:var(--acc)!important;color:#fff!important}
+.price-tier .ic,.price-card.free .price-tier .ic,.price-card.king .price-tier .ic{color:var(--acc)!important}
+.price-list li::before{filter:var(--chk)}
+.price-cta{border-color:var(--line2)!important;color:var(--acc)!important}
+.price-card.free .price-cta{background:#fff!important}
+.annual-chip,.save-badge,.price-saves{background:var(--tint)!important;color:var(--acc)!important}
+.annual-chip .ic{color:var(--acc)}
+.pricing-toggle{background:var(--tint)!important}
+.faq-item{border-color:var(--line)!important}
+.faq-more a,.hn-blog-related a{color:var(--acc)!important}
+.final-card{background:var(--tint)!important;border:1px solid var(--line)!important}
+.final-ic{color:var(--acc)!important}
+.footer{background:var(--bg)!important}
+.foot-contact .ic,.dd-panel a .ic{color:var(--acc)}
+.nav{background:rgba(255,255,255,.9)!important}
+.lang-toggle a.active{background:var(--tint)!important;color:var(--acc)!important}
+.sample-note,.shots-note,.munim-note{color:var(--ink3)}
+.dash-nav.on,.dash-top .pill{background:var(--tint)!important;color:var(--acc)!important}
+.hn-fab,.hn-fab-chat{filter:saturate(.6)}
+.feat p a,.ft-link,a[href="/staff360/"]{color:var(--acc)!important}
+.biz-card .photo{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.85) 55%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.85) 55%)!important}
+.price-card.featured .price-cta{color:#fff!important}
 </style>
 <script id="HN_LANG_REDIRECT">
 // Legacy support: ?lang=hi was never a real page. Send it to the Hindi URL.
