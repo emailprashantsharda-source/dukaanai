@@ -853,6 +853,7 @@ async function saveLeadToBackend({ partial }) {
     status: 'new',
   };
   if (CTX) Object.assign(lead, blogLeadFields(lead));
+  else Object.assign(lead, pageLeadFields(lead));
 
   let saved = false;
   let leadId = null;
@@ -1153,6 +1154,25 @@ function hnAttribution() {
     if (st) return Object.assign(out, JSON.parse(st));
   } catch (e) {}
   return out;
+}
+
+// Leads from the chat widget on any non-blog page (homepage, product pages, comparison
+// pages, free tools) used to carry no page at all, so the admin could not say where they
+// came from. Same attribution fields the blog layer sends.
+function pageLeadFields(lead) {
+  var a = hnAttribution();
+  var path = (location.pathname || '/').replace(/\.html$/, '').replace(/\/+$/, '');
+  var slug = path.replace(/^\//, '') || 'home';
+  var paid = !!a.gclid;
+  return {
+    source: 'hisaabnow.com chatbot \u00b7 ' + slug,
+    cta: slug.slice(0, 100),
+    paidClick: paid,
+    gclid: a.gclid, utmSource: a.utmSource, utmMedium: a.utmMedium,
+    utmCampaign: a.utmCampaign, utmTerm: a.utmTerm, utmContent: a.utmContent,
+    landingPath: location.pathname,
+    pageUrl: location.href,
+  };
 }
 
 function articleDef() {

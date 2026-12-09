@@ -1,8 +1,9 @@
 /* HisaabNow site analytics — one script for every page that doesn't already
    carry GA4 (product pages, Hindi pages, blog, tools, comparison pages).
    Loads GA4 (same property as the homepage), tracks the actions that lead to
-   trials, and tags every link to the app with the page it came from, so app
-   sign-ins and first bills can be traced back to the page that sent them. */
+   trials, and tags every link to the app with the page it came from (hn_page, hn_pos) and
+   the visitor's original campaign, so app sign-ins and first bills can be traced back to
+   the page and the campaign that sent them. */
 (function () {
   'use strict';
   var GA_ID = 'G-QZ3LYFSXX1';
@@ -32,6 +33,29 @@
       linker: { domains: ['hisaabnow.com', 'app.hisaabnow.com'] },
     });
   }
+  // Where the visitor originally came from (an ad, an email, a social post): read from the
+  // landing URL and kept for 30 days. Our own "website" tags are not an origin. When this
+  // exists, links into the app carry it, so the app can store the real source at signup
+  // instead of just "website".
+  var origin = (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var cur = { utm_source: q.get('utm_source'), utm_medium: q.get('utm_medium'), utm_campaign: q.get('utm_campaign'),
+        utm_term: q.get('utm_term'), gclid: q.get('gclid'), fbclid: q.get('fbclid') };
+      var has = cur.gclid || cur.fbclid || (cur.utm_source && cur.utm_source !== 'website');
+      var st = null;
+      try { st = JSON.parse(localStorage.getItem('hn_site_attr') || 'null'); } catch (e) {}
+      if (has) {
+        cur.t = Date.now();
+        try { localStorage.setItem('hn_site_attr', JSON.stringify(cur)); } catch (e) {}
+        return cur;
+      }
+      if (st && st.t && Date.now() - st.t < 30 * 86400000) return st;
+    } catch (e) {}
+    return null;
+  })();
+  var pageId = type === 'home' ? 'home' : type + '/' + slug;
+
   function track(name, params) {
     try {
       var p = params || {};
@@ -48,12 +72,19 @@
     document.querySelectorAll('a[href*="app.hisaabnow.com"]').forEach(function (a) {
       try {
         var u = new URL(a.href);
-        if (!u.searchParams.get('utm_source')) {
+        if (origin) {
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
+            if (origin[k]) u.searchParams.set(k, origin[k]);
+          });
+        } else if (!u.searchParams.get('utm_source')) {
           u.searchParams.set('utm_source', 'website');
           u.searchParams.set('utm_medium', type);
           u.searchParams.set('utm_campaign', campaign);
         }
         if (!u.searchParams.get('utm_content')) u.searchParams.set('utm_content', where(a));
+        // Which page and which part of it sent the visitor; the app saves these with the new user.
+        u.searchParams.set('hn_page', ((lang === 'hi' ? 'hi/' : '') + pageId).slice(0, 120));
+        u.searchParams.set('hn_pos', where(a));
         a.href = u.toString();
       } catch (e) { /* leave link as is */ }
       a.addEventListener('click', function () { track('app_cta_clicked', { label: (a.textContent || '').trim().slice(0, 40), location: where(a) }); });

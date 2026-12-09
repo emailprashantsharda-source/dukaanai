@@ -1912,7 +1912,7 @@ document.getElementById('lead-form').addEventListener('submit', function(ev){
     source: 'hisaabnow.com/restaurant-pos',
     lang: currentLang
   };
-  console.log('[lead]', payload);
+  try { if (window.hnSaveLead) window.hnSaveLead({ phone: payload.whatsapp, shopName: payload.name, business: payload.business, kind: 'trial' }); } catch (e) {}
   this.style.display = 'none';
   document.getElementById('lead-success').classList.add('on');
   setTimeout(() => {
@@ -1954,5 +1954,6 @@ document.getElementById('lead-form').addEventListener('submit', function(ev){
   window.addEventListener('resize',function(){if(wide()){nav.classList.remove('open');}});
 })();
 </script>
+<script src="/hn-lead.js" defer></script>
 </body>
 </html>

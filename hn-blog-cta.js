@@ -56,7 +56,7 @@
       var label = kind === 'magnet' ? 'template' : 'callback';
       var lead = {
         phone: phone, category: LABELS[cat] ? cat : 'other', categoryLabel: LABELS[cat] || LABELS.other,
-        intent: 'demo', lang: lang, timing: 'today', name: '', shopName: '', city: '',
+        intent: kind === 'magnet' ? 'template' : 'demo', lang: lang, timing: 'today', name: '', shopName: '', city: '',
         chatSummary: '[blog · ' + slug + ' · ' + label + (paid ? ' · PAID' : '') + '] ' +
           (kind === 'magnet' ? 'Typed number to download ' + (form.getAttribute('data-file') || 'the free template') : 'Typed number in the demo box'),
         source: 'hisaabnow.com blog · ' + slug, ts: new Date().toISOString(), userAgent: navigator.userAgent,
@@ -67,8 +67,12 @@
         landingPath: location.pathname, pageUrl: location.href,
         articleSlug: slug, articleTitle: (h1 && h1.textContent || '').trim().slice(0, 140), articleLang: lang
       };
-      var req = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true })
-        .then(function () {}, function () {});
+      function post() { return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }); }
+      // 'template' is newer than the server's first release. If an older server rejects it
+      // (HTTP 400), save the lead as 'demo' rather than lose the number.
+      var req = post().then(function (r) {
+        if (r && r.status === 400 && lead.intent === 'template') { lead.intent = 'demo'; return post(); }
+      }).then(function () {}, function () {});
       return Promise.race([req, done]);
     } catch (e) { return done; }
   }
