@@ -181,6 +181,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/tools/salon-bill-format"/>
   </url>
   <url>
+    <loc>https://hisaabnow.com/tools/restaurant-bill-format</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/tools/restaurant-bill-format"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/tools/restaurant-bill-format"/>
+  </url>
+  <url>
     <loc>https://hisaabnow.com/tools/discount-calculator</loc>
     <lastmod>2026-11-12</lastmod>
     <priority>0.6</priority>
