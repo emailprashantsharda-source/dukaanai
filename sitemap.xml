@@ -413,4 +413,20 @@
     <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/tools/salary-calculator"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/tools/salary-calculator"/>
   </url>
+  <url>
+    <loc>https://hisaabnow.com/blog/e-way-bill-format</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/blog/e-way-bill-format"/>
+    <xhtml:link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/blog/e-way-bill-format"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/blog/e-way-bill-format"/>
+  </url>
+  <url>
+    <loc>https://hisaabnow.com/hi/blog/e-way-bill-format</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/blog/e-way-bill-format"/>
+    <xhtml:link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/blog/e-way-bill-format"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/blog/e-way-bill-format"/>
+  </url>
 </urlset>
