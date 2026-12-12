@@ -102,3 +102,11 @@ table.items input,table.items select{padding:8px;font-size:14px}
   .inv-doc{border:none;padding:0}
   @page{margin:12mm}
 }
+
+/* Free template download with a WhatsApp number (tools/tpl-gate.js) */
+.tpl-form{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.tpl-form input{flex:1 1 220px;font:inherit;font-size:16px;padding:11px 16px;border:1px solid var(--border-strong);border-radius:999px;background:#fff;color:var(--t1)}
+.tpl-form input:focus{outline:2px solid var(--y);border-color:var(--y)}
+.tpl-err{color:var(--bad);font-size:13px;min-height:18px;margin:0}
+.tpl-note{font-size:13px;color:var(--t2);margin:6px 0 0}
+.tpl-ok{font-size:14px;font-weight:600;color:var(--ok);margin:8px 0 0}
