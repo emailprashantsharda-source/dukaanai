@@ -296,6 +296,28 @@ const PAGES = [
       "Sweet Shops":
         "मिठाई की दुकानें"
     }
+  },
+  {
+    src: 'bakery-billing-software.html',
+    out: 'hi/bakery-billing-software.html',
+    enPath: '/bakery-billing-software',
+    hiPath: '/hi/bakery-billing-software',
+    rewriteSchemaUrls: true,
+    head: {
+      title: "बेकरी बिलिंग सॉफ्टवेयर और केक शॉप POS | HisaabNow",
+      desc: "भारत में बेकरी और केक शॉप के लिए बिलिंग सॉफ्टवेयर: GST बिल, उधार खाता, सामग्री के कम स्टॉक अलर्ट और हर आइटम पर असली मुनाफ़ा। 7 दिन फ्री ट्रायल, कार्ड नहीं।",
+      ogAlt: "HisaabNow बेकरी बिलिंग सॉफ्टवेयर"
+    },
+    schemaText: {
+      "HisaabNow — Bakery Billing Software": "HisaabNow — बेकरी बिलिंग सॉफ्टवेयर",
+      "Bakery billing software for Indian bakeries. GST bills, udhaar khaata with WhatsApp reminders, low-stock alerts, real profit per item. 7-day free trial.":
+        "भारतीय बेकरी के लिए बिलिंग सॉफ्टवेयर। GST बिल, WhatsApp रिमाइंडर के साथ उधार खाता, कम स्टॉक अलर्ट, हर आइटम पर असली मुनाफ़ा। 7 दिन फ्री ट्रायल।",
+      "Bakery and cake shop owners in India": "भारत में बेकरी और केक शॉप के मालिक",
+      "7-day free trial, no card needed; Pro ₹499/month or ₹4,990/year; King ₹799/month or ₹7,990/year":
+        "7 दिन का फ्री ट्रायल, कार्ड की ज़रूरत नहीं; Pro ₹499/महीना या ₹4,990/साल; King ₹799/महीना या ₹7,990/साल",
+      "Home": "होम",
+      "Bakery Billing Software": "बेकरी बिलिंग सॉफ्टवेयर"
+    }
   }
 ];
 
@@ -455,6 +477,9 @@ const STATIC_HI = {
   'Key facts: Salon &amp; beauty parlour billing software': 'मुख्य जानकारी: सैलून और ब्यूटी पार्लर बिलिंग सॉफ्टवेयर',
   'Salon software and beauty parlour software in one app: billing, stylist commission and profit per service': 'सैलून और ब्यूटी पार्लर सॉफ्टवेयर एक ही ऐप में: बिलिंग, स्टाइलिस्ट कमीशन और हर सर्विस का मुनाफ़ा',
   'Key facts: Restaurant POS': 'मुख्य जानकारी: रेस्टोरेंट POS',
+  'Key facts: Bakery billing software': 'मुख्य जानकारी: बेकरी बिलिंग सॉफ्टवेयर',
+  'Udhaar (customer credit) tracking': 'उधार (ग्राहक क्रेडिट) ट्रैकिंग',
+  'WhatsApp receipts': 'WhatsApp रसीद',
   'Key facts: Sweet shop billing software': 'मुख्य जानकारी: मिठाई की दुकान का बिलिंग सॉफ्टवेयर',
   'Key facts: Kirana billing app': 'मुख्य जानकारी: किराना बिलिंग ऐप',
   'Ingredient-level stock tracking': 'सामग्री (इंग्रीडिएंट) के स्तर पर स्टॉक ट्रैकिंग',
@@ -496,6 +521,7 @@ const BLOCK_HI = {
   '<a href="/staff360/">Staff attendance app (Staff360)</a>': '<a href="/staff360/">स्टाफ़ अटेंडेंस ऐप (Staff360)</a>',
   '<a href="/staff360/">Salon staff attendance app</a>': '<a href="/staff360/">सैलून स्टाफ़ अटेंडेंस ऐप</a>',
 };
+Object.assign(BLOCK_HI, JSON.parse(fs.readFileSync(path.join(__dirname, 'hi-seo-blocks.json'), 'utf8')));
 const GLOBAL_SAFE = (en) => /^(Understanding|How to|7-day free trial[;,] )/.test(en);
 function translateStatic(html) {
   let out = html;
@@ -560,7 +586,11 @@ for (const cfg of PAGES) {
   hi = hi.replace(/href="[^"]*\?lang=hi"/g, `href="${cfg.hiPath}"`);
   hi = hi.replace(/href="\/for-[a-z-]+\.html"/g, `href="${cfg.enPath}"`);
   // Blog and free tools have their own Hindi versions — point Hindi pages at them.
-  hi = hi.replace(/href="\/(blog|tools)\//g, 'href="/hi/$1/');
+  // Only when that Hindi page exists; otherwise the link stays on the English page (a /hi/ link with no file is a 404).
+  hi = hi.replace(/href="\/(blog|tools)\/([^"#?]*)"/g, (m, d, rest) => {
+    const p = rest === '' ? 'index' : rest.replace(/\/$/, '');
+    return fs.existsSync(path.join(OUT_DIR, 'hi', d, p + '.html')) ? `href="/hi/${d}/${rest}"` : m;
+  });
   if (cfg.src !== "index.html") hi = translateStatic(hi);
   else for (const [en, h] of Object.entries(BLOCK_HI)) hi = hi.split(en).join(h); // home skips translateStatic, not the block table
 
