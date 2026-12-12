@@ -116,6 +116,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/sweet-shop-billing-software"/>
   </url>
   <url>
+    <loc>https://hisaabnow.com/bakery-billing-software</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/bakery-billing-software"/>
+    <xhtml:link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/bakery-billing-software"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/bakery-billing-software"/>
+  </url>
+  <url>
+    <loc>https://hisaabnow.com/hi/bakery-billing-software</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/bakery-billing-software"/>
+    <xhtml:link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/bakery-billing-software"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/bakery-billing-software"/>
+  </url>
+  <url>
     <loc>https://hisaabnow.com/about</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
@@ -331,11 +347,6 @@
     <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/blog/kirana-store-business-plan"/>
     <xhtml:link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/blog/kirana-store-business-plan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/blog/kirana-store-business-plan"/>
-  </url>
-  <url>
-    <loc>https://hisaabnow.com/bakery-billing-software</loc>
-    <lastmod>2026-10-05</lastmod>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hisaabnow.com/blog/how-to-calculate-margin</loc>
