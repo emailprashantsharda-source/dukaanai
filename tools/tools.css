@@ -110,3 +110,5 @@ table.items input,table.items select{padding:8px;font-size:14px}
 .tpl-err{color:var(--bad);font-size:13px;min-height:18px;margin:0}
 .tpl-note{font-size:13px;color:var(--t2);margin:6px 0 0}
 .tpl-ok{font-size:14px;font-weight:600;color:var(--ok);margin:8px 0 0}
+
+.callout{background:var(--card);border:1px solid var(--border-strong);border-radius:12px;padding:16px 20px;margin:20px 0 8px}.callout p{margin:0}
