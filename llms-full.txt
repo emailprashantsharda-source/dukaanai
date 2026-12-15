@@ -36,15 +36,51 @@ Expiry alerts.
 Page: https://hisaabnow.com/bakery-billing-software
 Low-stock alerts, udhaar tracking and WhatsApp receipts.
 
-## Free tools
-- GST invoice generator: https://hisaabnow.com/tools/gst-invoice-generator
-- GST calculator: https://hisaabnow.com/tools/gst-calculator
-- Profit margin calculator: https://hisaabnow.com/tools/profit-margin-calculator
+## Staff attendance (Staff360)
+Staff360 is HisaabNow's staff attendance and workforce product, at https://hisaabnow.com/staff360/. It is for employees of shops, salons, restaurants, clinics and small offices.
+- Daily attendance register with present, absent, half-day, leave and week off, a monthly view, totals, and a "mark all present" tap.
+- Every edit keeps the old value, the new value and a reason. Employees see only their own attendance; only the owner or a manager can change a record.
+- Staff check-in from their own phone with mobile OTP login (Premium and King PRO). GPS is captured only at the moment of check-in, never in the background. No selfies, face scans or fingerprints; no biometric machine is needed.
+- Shifts, weekly offs, leave requests with approval, working hours and overtime (Premium and King PRO).
+- King PRO adds AI insights and draft salary estimates that the owner reviews and approves. It never pays salaries on its own.
+- Plans: Basic is free for up to 2 staff. Premium is Rs 999 a month for up to 10 staff. King PRO is Rs 4,999 a year per business.
+- It is a cloud web app that opens in any phone or computer browser.
+Pages: https://hisaabnow.com/staff360/attendance-management-system/ (features by plan), https://hisaabnow.com/staff360/attendance-register-app/ (replacing the paper register), https://hisaabnow.com/staff360/pagarbook-alternative/ (Staff360 vs PagarBook).
 
-## Guides and comparisons
+## Free tools (no signup)
+- GST invoice generator and Excel template: https://hisaabnow.com/tools/gst-invoice-generator . Fill in shop, customer and items to get a GST invoice with HSN and CGST/SGST or IGST, then print it or save it as a PDF. A free .xlsx template can also be downloaded.
+- Invoice format in Excel and Word: https://hisaabnow.com/tools/invoice-format-in-excel . Free GST tax invoice formats. The Excel file calculates CGST and SGST or IGST, round-off and the amount in words; the Word file is a layout the user types into. Both are GST tax invoice layouts, so a seller who is not GST-registered should use the online generator instead.
+- Salon bill format: https://hisaabnow.com/tools/salon-bill-format . Beauty parlour bill template with services, stylist, discount and the 5% GST split.
+- Restaurant bill format: https://hisaabnow.com/tools/restaurant-bill-format . Restaurant and dhaba bill template with dishes, discount, service charge and the 5% GST split.
+- Grocery bill format: https://hisaabnow.com/tools/grocery-bill-format . Kirana store bill template with a GST rate for each item, CGST/SGST split and a summary by rate.
+- GST calculator: https://hisaabnow.com/tools/gst-calculator . Add or remove GST, with the CGST/SGST or IGST split.
+- Profit margin calculator: https://hisaabnow.com/tools/profit-margin-calculator . Margin versus markup from cost and selling price.
+- Discount calculator: https://hisaabnow.com/tools/discount-calculator . Price after discount, discount percentage, original price, second discount and GST.
+- Attendance sheet format: https://hisaabnow.com/tools/attendance-sheet-format . Free monthly staff attendance sheet in Excel with P, HD, A, L and WO codes, totals, payable days and a salary sheet; includes an attendance percentage calculator.
+- Salary calculator: https://hisaabnow.com/tools/salary-calculator . Staff salary from present days, half-days, leave and week offs, with overtime at 2x and advances. Salary = monthly salary / days in the month x payable days.
+
+## Guides
 - Blog: https://hisaabnow.com/blog/
-- Comparisons with other billing and POS apps: https://hisaabnow.com/compare/
-  Each comparison page states its sources. Check the other product's own website for its current features and prices.
+- GST invoice format guide for shops: https://hisaabnow.com/blog/gst-invoice-format
+- How to calculate profit margin: https://hisaabnow.com/blog/how-to-calculate-margin
+- How to generate an e-way bill: https://hisaabnow.com/blog/how-to-generate-e-way-bill
+- How to create a kirana store business plan: https://hisaabnow.com/blog/kirana-store-business-plan
+- Salon price list: https://hisaabnow.com/blog/salon-price-list
+- Beauty parlour license in India: https://hisaabnow.com/blog/beauty-parlour-license
+- Beauty parlour business plan: https://hisaabnow.com/blog/beauty-parlour-business-plan
+
+## Comparisons
+All comparisons: https://hisaabnow.com/compare/
+- HisaabNow vs Petpooja: https://hisaabnow.com/compare/petpooja-alternative
+- Petpooja price in India: https://hisaabnow.com/compare/petpooja-price
+- HisaabNow vs Vyapar: https://hisaabnow.com/compare/vyapar-alternative
+- HisaabNow vs myBillBook: https://hisaabnow.com/compare/mybillbook-alternative
+- HisaabNow vs Sapaad: https://hisaabnow.com/compare/sapaad-alternative
+- HisaabNow vs Floreant POS: https://hisaabnow.com/floreant-pos
+Each comparison page states its sources. Check the other product's own website for its current features and prices.
+
+## Related product
+RentalNow is a separate app for bike, scooty and car rental shops by the same team: https://app.hisaabnow.com/Rent/
 
 ## Hindi
 Hindi pages are under https://hisaabnow.com/hi/.
