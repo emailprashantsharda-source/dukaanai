@@ -2,6 +2,36 @@
  "note": "Titles and meta descriptions changed in the last 28 days, by hand or by the SEO agent. The agent reviewer reads this file and will not change the same title/meta again until 28 days have passed, so every change can be measured. Add a line whenever you edit a title or description by hand.",
  "changes": [
   {
+   "path": "/grocery-billing-software",
+   "type": "meta_rewrite",
+   "date": "2026-12-15"
+  },
+  {
+   "path": "/grocery-billing-software",
+   "type": "title_rewrite",
+   "date": "2026-12-15"
+  },
+  {
+   "path": "/blog/kirana-store-business-plan",
+   "type": "meta_rewrite",
+   "date": "2026-12-15"
+  },
+  {
+   "path": "/blog/kirana-store-business-plan",
+   "type": "title_rewrite",
+   "date": "2026-12-15"
+  },
+  {
+   "path": "/tools/grocery-bill-format",
+   "type": "meta_rewrite",
+   "date": "2026-12-15"
+  },
+  {
+   "path": "/tools/grocery-bill-format",
+   "type": "title_rewrite",
+   "date": "2026-12-15"
+  },
+  {
    "path": "/tools/profit-margin-calculator",
    "type": "title_rewrite",
    "date": "2026-11-26"
@@ -162,16 +192,6 @@
    "date": "2026-11-12"
   },
   {
-   "path": "/tools/grocery-bill-format",
-   "type": "title_rewrite",
-   "date": "2026-11-12"
-  },
-  {
-   "path": "/tools/grocery-bill-format",
-   "type": "meta_rewrite",
-   "date": "2026-11-12"
-  },
-  {
    "path": "/tools/discount-calculator",
    "type": "title_rewrite",
    "date": "2026-11-12"
@@ -308,16 +328,6 @@
   },
   {
    "path": "/compare/mybillbook-alternative",
-   "type": "meta_rewrite",
-   "date": "2026-11-01"
-  },
-  {
-   "path": "/blog/kirana-store-business-plan",
-   "type": "title_rewrite",
-   "date": "2026-11-01"
-  },
-  {
-   "path": "/blog/kirana-store-business-plan",
    "type": "meta_rewrite",
    "date": "2026-11-01"
   },
