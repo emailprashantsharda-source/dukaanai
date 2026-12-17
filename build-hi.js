@@ -62,7 +62,7 @@ const PAGES = [
     hiPath: '/hi/salon-billing-software',
     rewriteSchemaUrls: true,
     head: {
-      title: 'सैलून बिलिंग सॉफ्टवेयर और POS भारत · स्टाइलिस्ट कमीशन | HisaabNow',
+      title: 'सैलून बिलिंग सॉफ्टवेयर और POS · स्टाइलिस्ट कमीशन | HisaabNow',
       desc: 'भारतीय सैलून और बार्बर शॉप के लिए POS बिलिंग ऐप। हर सर्विस का असली मुनाफा, स्टाइलिस्ट कमीशन, दोबारा आने वाले ग्राहक। 7 दिन फ्री ट्रायल।',
       ogAlt: 'HisaabNow सैलून POS ऐप — भारतीय सैलून के लिए हर सर्विस का असली मुनाफ़ा, स्टाइलिस्ट कमीशन और AI इनसाइट ट्रैक करें'
     },
@@ -270,7 +270,7 @@ const PAGES = [
     hiPath: '/hi/sweet-shop-billing-software',
     rewriteSchemaUrls: true,
     head: {
-      title: "Mithai Ka Bill: मिठाई की दुकान के लिए बिलिंग सॉफ्टवेयर | HisaabNow",
+      title: "Mithai Ka Bill: मिठाई की दुकान बिलिंग सॉफ्टवेयर | HisaabNow",
       desc: "भारतीय मिठाई की दुकानों के लिए POS और बिलिंग सॉफ्टवेयर। वज़न के हिसाब से कीमत, त्योहार स्टॉक अलर्ट, एक्सपायरी ट्रैकिंग। 7 दिन फ्री ट्रायल।",
       ogAlt: "HisaabNow मिठाई दुकान POS — वज़न से बिलिंग और एक्सपायरी ट्रैकिंग"
     },
