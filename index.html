@@ -723,6 +723,10 @@ section{position:relative}
 .price-card.free{background:linear-gradient(180deg,#EEF9F1 0,#FDFEFD 110px)}
 .price-card.king{background:linear-gradient(180deg,#FCF3EC 0,#FFFEFD 110px)}
 .rec{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#FACD3F;color:#3D2C00;font-size:12px;font-weight:800;padding:4px 13px;border-radius:999px;white-space:nowrap}
+.faq-q h3{font:inherit;margin:0;color:inherit}
+h3.price-tier{margin:0}
+.biz-more{margin:16px 0 0;text-align:center;font-size:14.5px;color:var(--muted)}
+.biz-more a{color:var(--blue);font-weight:600}
 .price-tier{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:800;font-size:21px}
 .price-tier .ic{font-size:20px;color:var(--blue)}
 .price-card.free .price-tier .ic{color:var(--mint-deep)}
@@ -1172,7 +1176,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="eyebrow reveal"><span data-i18n="r.eye">🇮🇳 Made for Indian businesses</span></div>
-        <h1 id="hero-h1" class="reveal delay-1"><span data-i18n="r.h1a">POS billing that tracks real</span> <span class="accent" data-i18n="r.h1b">profit,</span> <span data-i18n="r.h1c">every day.</span></h1>
+        <h1 id="hero-h1" class="reveal delay-1"><span data-i18n="r.h1a">GST billing &amp; POS software that tracks real</span> <span class="accent" data-i18n="r.h1b">profit,</span> <span data-i18n="r.h1c">every day.</span></h1>
         <p class="hero-sub reveal delay-2" data-i18n="r.sub">Billing, GST, inventory, customers, staff and AI insights — all in one simple app.</p>
         <div class="cta-row reveal delay-2">
           <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=homepage&amp;utm_campaign=cta" class="btn btn-primary btn-lg"><span data-i18n="hero.cta.primary">Start Free for 7 Days</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1286,6 +1290,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
         <div class="art"><img src="/assets/home/ill-grocery.svg" width="220" height="180" loading="lazy" decoding="async" alt="Illustration of a basket of fresh vegetables"></div>
       </a>
     </div>
+    <p class="biz-more reveal"><span data-i18n="biz.more">Also built for</span> <a href="/bakery-billing-software" data-i18n="biz.bakery">bakeries and cake shops</a> <span data-i18n="biz.and">and</span> <a href="/kirana-billing-app" data-i18n="biz.kirana">kirana stores</a>.</p>
   </div>
 </section>
 
@@ -1456,7 +1461,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
     <div class="pricing-grid">
       <!-- TRIAL -->
       <div class="price-card free reveal">
-        <div class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span data-i18n="pri.c1.t">Trial</span></div>
+        <h3 class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span data-i18n="pri.c1.t">Trial</span></h3>
         <div class="price-tagline" data-i18n="pri.c1.tag">Try everything first</div>
         <div class="price-num-wrap"><span class="price-num"><span class="ru">₹</span>0</span></div>
         <div class="price-period" data-i18n="pri.c1.p">7 days · all King features</div>
@@ -1471,7 +1476,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
       <!-- PRO -->
       <div class="price-card featured reveal delay-1" data-cycle-show="monthly" id="card-pro">
         <span class="rec" data-i18n="pri.rec">Best for one shop</span>
-        <div class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="pri.c2.t">Pro</span></div>
+        <h3 class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="pri.c2.t">Pro</span></h3>
         <div class="price-tagline" data-i18n="pri.c2.tag">Everything for one shop</div>
         <div class="price-num-wrap">
           <span class="price-num show-monthly"><span class="ru">₹</span>499</span>
@@ -1504,7 +1509,7 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
       </div>
       <!-- KING -->
       <div class="price-card king reveal delay-2" data-cycle-show="monthly" id="card-business">
-        <div class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg><span data-i18n="pri.c3.t">King</span></div>
+        <h3 class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg><span data-i18n="pri.c3.t">King</span></h3>
         <div class="price-tagline" data-i18n="pri.c3.tag">For chains &amp; multi-outlet</div>
         <div class="price-num-wrap">
           <span class="price-num show-monthly"><span class="ru">₹</span>799</span>
@@ -1543,47 +1548,47 @@ if(p.get('lang')==='hi'){location.replace('/hi/'+location.hash);}}catch(e){}})()
     </div>
     <div class="faq-list">
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q1">What exactly is HisaabNow?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q1">What exactly is HisaabNow?</h3></summary>
         <div class="faq-a" data-i18n="faq.a1">HisaabNow is <b>POS billing software</b> built for Indian small businesses — cafés, salons, restaurants, sweet shops, and kirana stores. It does billing, GST invoicing, inventory, and customer udhaar in one place, but the thing that sets it apart is <b>real profit tracking</b> on every sale. Most billing software tells you what you sold. HisaabNow tells you what you actually earned, after costs.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q2">Can I track stylist commissions, dish profit, or customer udhaar?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q2">Can I track stylist commissions, dish profit, or customer udhaar?</h3></summary>
         <div class="faq-a" data-i18n="faq.a2">Yes — these are core features for the verticals that need them. <b>Salons</b> get per-stylist daily totals, services, tips, commission. <b>Restaurants</b> get per-dish profit (Munim flags any dish priced below cost). <b>Kirana stores</b> get a <b>udhaar khaata</b> with auto-WhatsApp reminders to customers whose debts cross 7 or 14 days. <b>Sweet shops</b> get expiry alerts to discount before discarding. <b>Cafés</b> get ingredient-stock alerts when a key ingredient is running out.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q3">Which businesses can use HisaabNow?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q3">Which businesses can use HisaabNow?</h3></summary>
         <div class="faq-a" data-i18n="faq.a3">It's designed for five business types: <b>cafés &amp; coffee shops</b> (recipe cost tracking, voice billing for the morning rush), <b>salons &amp; barber shops</b> (appointment booking, stylist commissions, repeat-customer CRM), <b>restaurants</b> (table-wise billing, kitchen ticket printing, per-dish profit), <b>sweet shops &amp; mithai stores</b> (weight-based pricing, festival inventory, expiry tracking), and <b>kirana &amp; grocery stores</b> (barcode scanning, udhaar khaata with WhatsApp reminders). One platform, five vertical-tuned experiences.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q4">Do I need a separate barcode scanner or printer?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q4">Do I need a separate barcode scanner or printer?</h3></summary>
         <div class="faq-a" data-i18n="faq.a4">No. <b>Barcode scanning</b> works with your phone camera — point, beep, item added. If you want a USB scanner for speed at busy counters, HisaabNow supports those too. For receipts: WhatsApp share, PDF download, or any standard Bluetooth thermal printer. Restaurants can connect a kitchen-side printer for ticket printing.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q5">Does HisaabNow work in Hindi?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q5">Does HisaabNow work in Hindi?</h3></summary>
         <div class="faq-a" data-i18n="faq.a5">Yes. Full Hindi UI plus <b>Hindi voice billing</b> — say <i>"do cappuccino, ek brownie"</i> and HisaabNow adds them to the bill. Voice recognition handles Hindi numerals (ek, do, teen, char...) so you can bill hands-free during the rush. The whole interface, every screen, every button, switches between English and Hindi with one tap.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q6">What does it cost? Is there a trial?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q6">What does it cost? Is there a trial?</h3></summary>
         <div class="faq-a" data-i18n="faq.a6">7-day trial — every feature, no card needed. After that, <b>Pro — ₹499/month</b> or <b>₹4,990/year</b> for a single shop: appointment booking, voice billing, staff commissions, customer loyalty CRM, inventory, udhaar khaata and daily profit insights. <b>King — ₹799/month</b> or <b>₹7,990/year</b> adds up to 5 outlets, a recipe &amp; cost-of-goods calculator, predictive reorder alerts, cross-outlet benchmarking and the advanced AI Munim. The annual plan gives you 2 months free. Cancel anytime via Google Play.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q7">Does it handle GST invoicing?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q7">Does it handle GST invoicing?</h3></summary>
         <div class="faq-a" data-i18n="faq.a7">Yes. HisaabNow generates <b>GST-compliant bills</b> with HSN codes, GSTIN, CGST/SGST/IGST splits, and proper invoice formatting. You can set GST rates per item, mark items as exempt, and export reports for filing. WhatsApp-ready receipts go to customers in two taps.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q8">Can I use HisaabNow on both mobile and desktop?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q8">Can I use HisaabNow on both mobile and desktop?</h3></summary>
         <div class="faq-a" data-i18n="faq.a8">Yes. HisaabNow is an installable web app (PWA) that runs on phones and in a desktop browser, in English and Hindi. You can start with just a phone. No special hardware is needed.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q9">Can I change or cancel my plan?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q9">Can I change or cancel my plan?</h3></summary>
         <div class="faq-a" data-i18n="faq.a9">You can cancel anytime through Google Play. After your 7-day trial you choose <b>Pro</b> or <b>King</b>, and the trial includes every King feature, so you can try everything first. Need help with your plan? Message us on WhatsApp at +91 78383 61200.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q10">How is this different from Khatabook, Vyapar, or myBillBook?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q10">How is this different from Khatabook, Vyapar, or myBillBook?</h3></summary>
         <div class="faq-a" data-i18n="faq.a10">Most Indian <b>billing software</b> tracks revenue. We track <b>real profit</b>. When you sell a cappuccino, HisaabNow auto-deducts the actual cost (beans, milk, cup) and shows you what you earned — not just what the customer paid. Same for stylist services, restaurant dishes, sweet shop kg-pricing. Plus voice billing in Hindi, an AI Munim that flags problems before they kill your month, and a 7-day trial with every Pro feature. We're built for shopkeepers who care about margins, not just bills printed.</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q11">Is HisaabNow good billing software for a small shop?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q11">Is HisaabNow good billing software for a small shop?</h3></summary>
         <div class="faq-a" data-i18n="faq.a11">Yes — HisaabNow is <b>POS billing software</b> made for small Indian shops. You can start billing in minutes on just a phone, with no expensive hardware. It handles <b>GST bills</b>, inventory, udhaar khaata and daily <b>real profit</b>, yet stays simple enough for a single-owner café, salon, sweet shop or kirana store. The 7-day free trial needs no card.</div>
       </details>
     </div>
@@ -1716,7 +1721,7 @@ const I18N = {
     "nav.login": "Login",
     "nav.trial": "Start Free Trial",
     "r.eye": "🇮🇳 Made for Indian businesses",
-    "r.h1a": "POS billing that tracks real",
+    "r.h1a": "GST billing & POS software that tracks real",
     "r.h1b": "profit,",
     "r.h1c": "every day.",
     "r.sub": "Billing, GST, inventory, customers, staff and AI insights — all in one simple app.",
@@ -1745,6 +1750,10 @@ const I18N = {
     "r.ph3": "Kal ki sales kaisi thi?",
     "pv.note": "Sample data, for illustration",
     "r.biz.h": "One simple app. Five kinds of business.",
+    "biz.more": "Also built for",
+    "biz.bakery": "bakeries and cake shops",
+    "biz.and": "and",
+    "biz.kirana": "kirana stores",
     "biz.salon": "Salon",
     "biz.salon.d": "Appointments, stylist commissions and profit per service.",
     "biz.go": "Learn more",
@@ -1988,7 +1997,7 @@ const I18N = {
     "nav.login": "लॉगिन",
     "nav.trial": "फ्री ट्रायल शुरू करें",
     "r.eye": "🇮🇳 भारतीय बिज़नेस के लिए बना",
-    "r.h1a": "POS बिलिंग जो हर दिन असली",
+    "r.h1a": "GST बिलिंग और POS सॉफ़्टवेयर जो हर दिन असली",
     "r.h1b": "मुनाफ़ा",
     "r.h1c": "ट्रैक करे।",
     "r.sub": "बिलिंग, GST, इन्वेंटरी, ग्राहक, स्टाफ़ और AI इनसाइट — सब एक आसान ऐप में।",
@@ -2017,6 +2026,10 @@ const I18N = {
     "r.ph3": "Kal ki sales kaisi thi?",
     "pv.note": "सैंपल डेटा, सिर्फ़ समझाने के लिए",
     "r.biz.h": "एक आसान ऐप। पाँच तरह के बिज़नेस।",
+    "biz.more": "इनके लिए भी:",
+    "biz.bakery": "बेकरी और केक शॉप",
+    "biz.and": "और",
+    "biz.kirana": "किराना स्टोर",
     "biz.salon": "सैलून",
     "biz.salon.d": "अपॉइंटमेंट, स्टाइलिस्ट कमीशन और हर सर्विस पर मुनाफ़ा।",
     "biz.go": "और जानें",

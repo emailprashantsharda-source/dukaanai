@@ -721,6 +721,10 @@ section{position:relative}
 .price-card.free{background:linear-gradient(180deg,#EEF9F1 0,#FDFEFD 110px)}
 .price-card.king{background:linear-gradient(180deg,#FCF3EC 0,#FFFEFD 110px)}
 .rec{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#FACD3F;color:#3D2C00;font-size:12px;font-weight:800;padding:4px 13px;border-radius:999px;white-space:nowrap}
+.faq-q h3{font:inherit;margin:0;color:inherit}
+h3.price-tier{margin:0}
+.biz-more{margin:16px 0 0;text-align:center;font-size:14.5px;color:var(--muted)}
+.biz-more a{color:var(--blue);font-weight:600}
 .price-tier{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:800;font-size:21px}
 .price-tier .ic{font-size:20px;color:var(--blue)}
 .price-card.free .price-tier .ic{color:var(--mint-deep)}
@@ -1165,7 +1169,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="eyebrow reveal"><span data-i18n="r.eye">🇮🇳 भारतीय बिज़नेस के लिए बना</span></div>
-        <h1 id="hero-h1" class="reveal delay-1"><span data-i18n="r.h1a">POS बिलिंग जो हर दिन असली</span> <span class="accent" data-i18n="r.h1b">मुनाफ़ा</span> <span data-i18n="r.h1c">ट्रैक करे।</span></h1>
+        <h1 id="hero-h1" class="reveal delay-1"><span data-i18n="r.h1a">GST बिलिंग और POS सॉफ़्टवेयर जो हर दिन असली</span> <span class="accent" data-i18n="r.h1b">मुनाफ़ा</span> <span data-i18n="r.h1c">ट्रैक करे।</span></h1>
         <p class="hero-sub reveal delay-2" data-i18n="r.sub">बिलिंग, GST, इन्वेंटरी, ग्राहक, स्टाफ़ और AI इनसाइट — सब एक आसान ऐप में।</p>
         <div class="cta-row reveal delay-2">
           <a href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=homepage&amp;utm_campaign=cta" class="btn btn-primary btn-lg"><span data-i18n="hero.cta.primary">7 दिन फ्री शुरू करें</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1279,6 +1283,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
         <div class="art"><img src="/assets/home/ill-grocery.svg" width="220" height="180" loading="lazy" decoding="async" alt="Illustration of a basket of fresh vegetables"></div>
       </a>
     </div>
+    <p class="biz-more reveal"><span data-i18n="biz.more">इनके लिए भी:</span> <a href="/bakery-billing-software" data-i18n="biz.bakery">बेकरी और केक शॉप</a> <span data-i18n="biz.and">और</span> <a href="/kirana-billing-app" data-i18n="biz.kirana">किराना स्टोर</a>.</p>
   </div>
 </section>
 
@@ -1449,7 +1454,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
     <div class="pricing-grid">
       <!-- TRIAL -->
       <div class="price-card free reveal">
-        <div class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span data-i18n="pri.c1.t">ट्रायल</span></div>
+        <h3 class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span data-i18n="pri.c1.t">ट्रायल</span></h3>
         <div class="price-tagline" data-i18n="pri.c1.tag">पहले सब आज़माइए</div>
         <div class="price-num-wrap"><span class="price-num"><span class="ru">₹</span>0</span></div>
         <div class="price-period" data-i18n="pri.c1.p">7 दिन · सभी King फ़ीचर</div>
@@ -1464,7 +1469,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
       <!-- PRO -->
       <div class="price-card featured reveal delay-1" data-cycle-show="monthly" id="card-pro">
         <span class="rec" data-i18n="pri.rec">एक दुकान के लिए बेस्ट</span>
-        <div class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="pri.c2.t">Pro</span></div>
+        <h3 class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="pri.c2.t">Pro</span></h3>
         <div class="price-tagline" data-i18n="pri.c2.tag">एक दुकान के लिए सब कुछ</div>
         <div class="price-num-wrap">
           <span class="price-num show-monthly"><span class="ru">₹</span>499</span>
@@ -1497,7 +1502,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
       </div>
       <!-- KING -->
       <div class="price-card king reveal delay-2" data-cycle-show="monthly" id="card-business">
-        <div class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg><span data-i18n="pri.c3.t">King</span></div>
+        <h3 class="price-tier"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg><span data-i18n="pri.c3.t">King</span></h3>
         <div class="price-tagline" data-i18n="pri.c3.tag">चेन और मल्टी-आउटलेट के लिए</div>
         <div class="price-num-wrap">
           <span class="price-num show-monthly"><span class="ru">₹</span>799</span>
@@ -1536,47 +1541,47 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:700}
     </div>
     <div class="faq-list">
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q1">HisaabNow क्या है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q1">HisaabNow क्या है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a1">HisaabNow भारत के छोटे व्यापारियों के लिए बना <b>POS बिलिंग सॉफ़्टवेयर</b> है — कैफ़े, सैलून, रेस्तरां, मिठाई की दुकान, किराना। बिलिंग, GST, स्टॉक, ग्राहक उधार सब एक ही जगह। पर सबसे ख़ास बात — हर बिक्री पर <b>असली मुनाफ़ा</b> दिखाता है। बाक़ी सॉफ़्टवेयर बताते हैं क्या बेचा। HisaabNow बताता है कि कितना कमाया।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q2">स्टाइलिस्ट कमीशन, डिश मुनाफ़ा, उधार खाता ट्रैक होता है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q2">स्टाइलिस्ट कमीशन, डिश मुनाफ़ा, उधार खाता ट्रैक होता है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a2">हाँ — हर वर्टिकल के लिए ख़ास फ़ीचर। <b>सैलून</b> में हर स्टाइलिस्ट का रोज़ाना टोटल, सर्विस, टिप, कमीशन। <b>रेस्तरां</b> में हर डिश का मुनाफ़ा (मुनीम लागत से कम पर बिकने वाली डिश पकड़ता है)। <b>किराना</b> में <b>उधार खाता</b> — 7 या 14 दिन से पुराने उधार पर ऑटो-WhatsApp। <b>मिठाई</b> में एक्सपायरी अलर्ट ताकि फेंकने से पहले डिस्काउंट दे सकें।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q3">कौन से व्यापार के लिए है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q3">कौन से व्यापार के लिए है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a3">पाँच तरह के व्यापार के लिए: <b>कैफ़े</b> (रेसिपी लागत, हिंदी आवाज़ बिलिंग), <b>सैलून &amp; बार्बर</b> (अपॉइंटमेंट बुकिंग, स्टाइलिस्ट कमीशन, ग्राहक CRM), <b>रेस्तरां</b> (टेबल-वार बिलिंग, किचन पर्ची, हर डिश का मुनाफ़ा), <b>मिठाई की दुकान</b> (वज़न से दाम, त्यौहार स्टॉक, एक्सपायरी), और <b>किराना</b> (बारकोड स्कैन, उधार खाता ऑटो-WhatsApp के साथ)। एक प्लेटफ़ॉर्म, पाँच अलग अनुभव।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q4">क्या अलग बारकोड स्कैनर या प्रिंटर चाहिए?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q4">क्या अलग बारकोड स्कैनर या प्रिंटर चाहिए?</h3></summary>
         <div class="faq-a" data-i18n="faq.a4">नहीं। <b>बारकोड स्कैन</b> फ़ोन कैमरे से होता है। चाहिए तो USB स्कैनर भी जुड़ता है। रसीद के लिए WhatsApp शेयर, PDF, या कोई भी ब्लूटूथ थर्मल प्रिंटर। रेस्तरां किचन में पर्ची प्रिंट के लिए अलग प्रिंटर जोड़ सकते हैं।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q5">क्या HisaabNow हिंदी में चलता है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q5">क्या HisaabNow हिंदी में चलता है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a5">हाँ। पूरा हिंदी इंटरफ़ेस और <b>हिंदी आवाज़ बिलिंग</b> — कहिए <i>"दो कैपुचीनो, एक ब्राउनी"</i> और बिल बन गया। हिंदी अंक (एक, दो, तीन, चार...) समझता है तो आप भीड़ में हाथ ख़ाली रख सकते हैं। हर स्क्रीन, हर बटन एक टैप में हिंदी-अंग्रेज़ी।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q6">क्या ख़र्च है? ट्रायल है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q6">क्या ख़र्च है? ट्रायल है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a6">7 दिन का ट्रायल — हर फीचर, कोई कार्ड नहीं चाहिए। उसके बाद <b>Pro — ₹499/महीना</b> या <b>₹4,990/साल</b> एक दुकान के लिए: अपॉइंटमेंट बुकिंग, वॉइस बिलिंग, स्टाफ कमीशन, कस्टमर लॉयल्टी CRM, इन्वेंटरी, उधार खाता और रोज़ का मुनाफ़ा इनसाइट। <b>King — ₹799/महीना</b> या <b>₹7,990/साल</b> में 5 आउटलेट तक, रेसिपी &amp; कॉस्ट कैलकुलेटर, प्रिडिक्टिव रीऑर्डर अलर्ट, क्रॉस-आउटलेट तुलना और एडवांस्ड AI मुनीम। सालाना प्लान में 2 महीने free। Google Play से कभी भी कैंसल करें।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q7">क्या GST बिलिंग करता है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q7">क्या GST बिलिंग करता है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a7">हाँ। <b>GST-कंप्लायंट बिल</b> — HSN कोड, GSTIN, CGST/SGST/IGST के साथ। हर आइटम पर GST दर सेट कीजिए, छूट वाले आइटम मार्क कीजिए, फ़ाइलिंग के लिए रिपोर्ट निकालिए। WhatsApp पर रसीद दो टैप में।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q8">क्या मोबाइल और डेस्कटॉप दोनों पर चलता है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q8">क्या मोबाइल और डेस्कटॉप दोनों पर चलता है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a8">हाँ। HisaabNow एक इंस्टॉल होने वाला वेब ऐप (PWA) है। यह फ़ोन पर और डेस्कटॉप ब्राउज़र में चलता है, हिंदी और English दोनों में। सिर्फ़ फ़ोन से शुरू कर सकते हैं — किसी ख़ास हार्डवेयर की ज़रूरत नहीं।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q9">क्या प्लान बदल या कैंसल कर सकता हूँ?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q9">क्या प्लान बदल या कैंसल कर सकता हूँ?</h3></summary>
         <div class="faq-a" data-i18n="faq.a9">आप Google Play से कभी भी कैंसल कर सकते हैं। 7 दिन के ट्रायल के बाद आप <b>Pro</b> या <b>King</b> चुनते हैं, और ट्रायल में King के सारे फ़ीचर मिलते हैं, इसलिए पहले सब कुछ आज़मा सकते हैं। प्लान में मदद चाहिए तो WhatsApp पर +91 78383 61200 पर मैसेज कीजिए।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q10">Khatabook, Vyapar से अलग क्या है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q10">Khatabook, Vyapar से अलग क्या है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a10">बाक़ी <b>बिलिंग सॉफ़्टवेयर</b> सिर्फ़ बिक्री दिखाते हैं। हम <b>असली मुनाफ़ा</b> दिखाते हैं। कैपुचीनो बेचा तो लागत (बीन्स, दूध, कप) ख़ुद घट जाती है — आपको असली कमाई दिखती है। यही सैलून सर्विस, रेस्तरां डिश, मिठाई-किलो पर भी। साथ में हिंदी आवाज़ बिलिंग, AI मुनीम जो समस्याएँ पहले बताए, और हर Pro फीचर के साथ 7 दिन का ट्रायल। हम मार्जिन चाहने वाले दुकानदारों के लिए बने हैं।</div>
       </details>
       <details class="faq-item reveal">
-        <summary class="faq-q" data-i18n="faq.q11">छोटी दुकान के लिए HisaabNow अच्छा बिलिंग सॉफ़्टवेयर है?</summary>
+        <summary class="faq-q"><h3 data-i18n="faq.q11">छोटी दुकान के लिए HisaabNow अच्छा बिलिंग सॉफ़्टवेयर है?</h3></summary>
         <div class="faq-a" data-i18n="faq.a11">हाँ — HisaabNow छोटी भारतीय दुकानों के लिए बना <b>POS बिलिंग सॉफ़्टवेयर</b> है। सिर्फ़ फ़ोन पर मिनटों में बिलिंग शुरू, कोई महँगा हार्डवेयर नहीं। <b>GST बिल</b>, इन्वेंटरी, उधार खाता और रोज़ का <b>असली मुनाफ़ा</b> — फिर भी अकेले चलाने वाले कैफ़े, सैलून, मिठाई या किराना के लिए आसान। 7 दिन का फ्री ट्रायल, कोई कार्ड नहीं।</div>
       </details>
     </div>
@@ -1709,7 +1714,7 @@ const I18N = {
     "nav.login": "Login",
     "nav.trial": "Start Free Trial",
     "r.eye": "🇮🇳 Made for Indian businesses",
-    "r.h1a": "POS billing that tracks real",
+    "r.h1a": "GST billing & POS software that tracks real",
     "r.h1b": "profit,",
     "r.h1c": "every day.",
     "r.sub": "Billing, GST, inventory, customers, staff and AI insights — all in one simple app.",
@@ -1738,6 +1743,10 @@ const I18N = {
     "r.ph3": "Kal ki sales kaisi thi?",
     "pv.note": "Sample data, for illustration",
     "r.biz.h": "One simple app. Five kinds of business.",
+    "biz.more": "Also built for",
+    "biz.bakery": "bakeries and cake shops",
+    "biz.and": "and",
+    "biz.kirana": "kirana stores",
     "biz.salon": "Salon",
     "biz.salon.d": "Appointments, stylist commissions and profit per service.",
     "biz.go": "Learn more",
@@ -1981,7 +1990,7 @@ const I18N = {
     "nav.login": "लॉगिन",
     "nav.trial": "फ्री ट्रायल शुरू करें",
     "r.eye": "🇮🇳 भारतीय बिज़नेस के लिए बना",
-    "r.h1a": "POS बिलिंग जो हर दिन असली",
+    "r.h1a": "GST बिलिंग और POS सॉफ़्टवेयर जो हर दिन असली",
     "r.h1b": "मुनाफ़ा",
     "r.h1c": "ट्रैक करे।",
     "r.sub": "बिलिंग, GST, इन्वेंटरी, ग्राहक, स्टाफ़ और AI इनसाइट — सब एक आसान ऐप में।",
@@ -2010,6 +2019,10 @@ const I18N = {
     "r.ph3": "Kal ki sales kaisi thi?",
     "pv.note": "सैंपल डेटा, सिर्फ़ समझाने के लिए",
     "r.biz.h": "एक आसान ऐप। पाँच तरह के बिज़नेस।",
+    "biz.more": "इनके लिए भी:",
+    "biz.bakery": "बेकरी और केक शॉप",
+    "biz.and": "और",
+    "biz.kirana": "किराना स्टोर",
     "biz.salon": "सैलून",
     "biz.salon.d": "अपॉइंटमेंट, स्टाइलिस्ट कमीशन और हर सर्विस पर मुनाफ़ा।",
     "biz.go": "और जानें",
