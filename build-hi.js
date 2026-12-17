@@ -44,9 +44,9 @@ const PAGES = [
          prices, so they belong here — same byte-for-byte key rule applies. */
       "7 days, all King features, no card needed":
         '7 दिन, सभी King फ़ीचर, कार्ड की ज़रूरत नहीं',
-      "Single-salon Pro plan, billed monthly":
+      "Pro plan for one shop, billed monthly":
         'एक दुकान के लिए Pro प्लान, मासिक बिलिंग',
-      "Single-salon Pro plan, billed annually — 2 months free (save ₹998)":
+      "Pro plan for one shop, billed annually — 2 months free (save ₹998)":
         'एक दुकान के लिए Pro प्लान, सालाना बिलिंग — 2 महीने free (₹998 की बचत)',
       "Up to 5 outlets, appointments, customer CRM, staff commissions":
         '5 आउटलेट तक, अपॉइंटमेंट, कस्टमर CRM, स्टाफ़ कमीशन',

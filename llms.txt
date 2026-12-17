@@ -2,7 +2,7 @@
 
 > HisaabNow is a billing and POS web app (PWA) for small shops and food businesses in India. It runs on a phone or desktop, in English and Hindi, and supports Hindi and English voice billing, GST invoices, stock tracking, udhaar (customer credit) and profit reports. Built in Noida, India. 7-day free trial with all features, no card needed.
 
-Pricing changes, so it is not listed here. See https://hisaabnow.com/ for current plans.
+Pricing as published on https://hisaabnow.com/ in December 2026 (INR, per business): 7-day free trial with all features and no card needed. Pro is Rs 499 a month or Rs 4,990 a year for one outlet. King is Rs 799 a month or Rs 7,990 a year for up to 5 outlets, with a recipe and cost-of-goods calculator. Annual plans save 2 months. Prices can change, so check the homepage for current plans.
 
 ## Product pages by business type
 - [Kirana billing app](https://hisaabnow.com/kirana-billing-app): billing for kirana and general stores. Barcode scanning, udhaar khaata with WhatsApp reminders, low-stock alerts.
