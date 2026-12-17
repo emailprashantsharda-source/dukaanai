@@ -501,6 +501,48 @@ h1 .accent {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://hisaabnow.com/#org",
+      "name": "HisaabNow",
+      "url": "https://hisaabnow.com/",
+      "logo": "https://hisaabnow.com/android-chrome-512x512.png",
+      "email": "support@hisaabnow.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Prateek Wisteria, H-404, Sector 77",
+        "addressLocality": "Noida",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "201301",
+        "addressCountry": "IN"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "support@hisaabnow.com",
+          "telephone": "+91-78383-61200",
+          "availableLanguage": [
+            "English",
+            "Hindi"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "privacy",
+          "email": "privacy@hisaabnow.com",
+          "availableLanguage": [
+            "English",
+            "Hindi"
+          ]
+        }
+      ],
+      "sameAs": [
+        "https://www.g2.com/products/hisaabnow/reviews",
+        "https://www.capterra.com/p/10044967/Hisaabnow/",
+        "https://www.capterra.in/software/1100298/Hisaabnow"
+      ]
+    },
+    {
       "@type": "SoftwareApplication",
       "name": "HisaabNow — बेकरी बिलिंग सॉफ्टवेयर",
       "applicationCategory": "BusinessApplication",
@@ -508,9 +550,7 @@ h1 .accent {
       "url": "https://hisaabnow.com/hi/bakery-billing-software",
       "description": "भारतीय बेकरी के लिए बिलिंग सॉफ्टवेयर। GST बिल, WhatsApp रिमाइंडर के साथ उधार खाता, कम स्टॉक अलर्ट, हर आइटम पर असली मुनाफ़ा। 7 दिन फ्री ट्रायल।",
       "publisher": {
-        "@type": "Organization",
-        "name": "HisaabNow",
-        "url": "https://hisaabnow.com/"
+        "@id": "https://hisaabnow.com/#org"
       },
       "audience": {
         "@type": "Audience",
@@ -526,7 +566,8 @@ h1 .accent {
         "hi",
         "en"
       ],
-      "dateModified": "2026-12-12"
+      "dateModified": "2026-12-12",
+      "@id": "https://hisaabnow.com/hi/bakery-billing-software#app"
     },
     {
       "@type": "BreadcrumbList",
@@ -598,6 +639,32 @@ h1 .accent {
         }
       ],
       "inLanguage": "hi"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://hisaabnow.com/hi/bakery-billing-software#service",
+      "serviceType": "POS billing and management for bakeries and cake shops",
+      "name": "HisaabNow Bakery Billing Software",
+      "description": "Point-of-sale, billing, GST invoicing, profit tracking and customer udhaar management for bakeries and cake shops in India.",
+      "provider": {
+        "@id": "https://hisaabnow.com/#org"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Owners of bakeries and cake shops in India"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "INR",
+        "lowPrice": "0",
+        "highPrice": "7990",
+        "offerCount": "5",
+        "description": "7 दिन का फ्री ट्रायल; Pro ₹499/महीना या ₹4,990/साल; King ₹799/महीना या ₹7,990/साल"
+      }
     }
   ]
 }
