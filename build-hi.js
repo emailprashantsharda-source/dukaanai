@@ -595,6 +595,14 @@ for (const cfg of PAGES) {
     const p = rest === '' ? 'index' : rest.replace(/\/$/, '');
     return fs.existsSync(path.join(OUT_DIR, 'hi', d, p + '.html')) ? `href="/hi/${d}/${rest}"` : m;
   });
+  // Vertical pages each have a Hindi twin — Hindi pages should link to it, not to the English page.
+  // The EN/HI language pill (data-lang-btn) keeps pointing at the English URL.
+  const VERTICAL_RE = /^\/(bakery-billing-software|cafe-billing-software|grocery-billing-software|kirana-billing-app|restaurant-pos|salon-billing-software|sweet-shop-billing-software)$/;
+  hi = hi.replace(/<a\s[^>]*>/g, tag => {
+    if (/data-lang-btn/.test(tag)) return tag;
+    return tag.replace(/href="([^"#?]*)"/, (m, u) =>
+      VERTICAL_RE.test(u) && fs.existsSync(path.join(OUT_DIR, 'hi', u.slice(1) + '.html')) ? `href="/hi${u}"` : m);
+  });
   if (cfg.src !== "index.html") hi = translateStatic(hi);
   else for (const [en, h] of Object.entries(BLOCK_HI)) hi = hi.split(en).join(h); // home skips translateStatic, not the block table
 
