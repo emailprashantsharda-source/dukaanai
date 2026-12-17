@@ -253,14 +253,14 @@ const PAGES = [
         "भारत में किराना स्टोर और दुकान मालिक",
       "POS billing and management for kirana stores":
         "किराना स्टोर के लिए POS बिलिंग और मैनेजमेंट",
-      "HisaabNow Grocery Stores POS":
-        "HisaabNow किराना स्टोर POS",
+      "HisaabNow Kirana Billing App":
+        "HisaabNow किराना बिलिंग ऐप",
       "Point-of-sale, billing, GST invoicing, profit tracking, and customer management for kirana stores and dukaans in India.":
         "भारत में किराना स्टोर और दुकानों के लिए पॉइंट-ऑफ़-सेल, बिलिंग, GST इनवॉइसिंग, मुनाफ़ा ट्रैकिंग और ग्राहक मैनेजमेंट।",
       "7-day free trial; Pro ₹99/month or ₹990/year; King ₹199/month or ₹1,990/year":
         "7 दिन का फ्री ट्रायल; Pro ₹99/महीना या ₹990/साल; King ₹199/महीना या ₹1,990/साल",
-      "Grocery Stores":
-        "किराना स्टोर"
+      "Kirana Billing App":
+        "किराना बिलिंग ऐप"
     }
   },
   {
