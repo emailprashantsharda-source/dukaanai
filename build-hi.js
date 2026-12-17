@@ -139,6 +139,8 @@ const PAGES = [
       ogAlt: "HisaabNow कैफ़े POS — भारतीय कैफ़े के लिए बिलिंग और मुनाफ़ा ट्रैकिंग"
     },
     schemaText: {
+      "HisaabNow Cafe Billing Software":
+        "HisaabNow कैफ़े बिलिंग सॉफ्टवेयर",
       "HisaabNow for Cafés":
         "कैफ़े के लिए HisaabNow",
       "POS billing app for Indian cafés. Recipe builder with auto-cost, Hindi voice billing, Ingredient stock auto-alert, WhatsApp receipts in 2 taps.":
@@ -275,6 +277,8 @@ const PAGES = [
       ogAlt: "HisaabNow मिठाई दुकान POS — वज़न से बिलिंग और एक्सपायरी ट्रैकिंग"
     },
     schemaText: {
+      "HisaabNow Sweet Shop Billing Software":
+        "HisaabNow मिठाई दुकान बिलिंग सॉफ्टवेयर",
       "HisaabNow for Sweet Shops":
         "मिठाई की दुकान के लिए HisaabNow",
       "POS billing app for Indian sweet shops. Weight-based pricing, Festival inventory alerts, Expiry tracking — never waste, Tray-to-bill counter mode.":
