@@ -79,7 +79,7 @@ const PAGES = [
       "POS and billing software for India's 60+ million micro and small business owners — salons, kirana, cafés, restaurants, sweet shops.":
         'भारत के 6 करोड़+ छोटे और सूक्ष्म बिज़नेस मालिकों के लिए POS और बिलिंग सॉफ़्टवेयर — सैलून, किराना, कैफ़े, रेस्तरां, मिठाई की दुकानें।',
 
-      "Salon POS & Billing Software India · Stylist Commission · HisaabNow":
+      "Salon & Beauty Parlour Software with Billing | HisaabNow":
         'सैलून POS और बिलिंग सॉफ़्टवेयर भारत · स्टाइलिस्ट कमीशन · HisaabNow',
 
       "HisaabNow for Salons": 'सैलून के लिए HisaabNow',
