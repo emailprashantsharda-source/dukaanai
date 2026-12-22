@@ -189,6 +189,32 @@ article.post{padding-top:40px;padding-bottom:24px}
 .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .footer-links{display:flex;flex-wrap:wrap;gap:16px}
 .footer-links a{text-decoration:none}
+
+/* Beauty parlour article conversion refinement */
+.hn-salon-cta{margin:32px 0;padding:22px;border:1px solid #FFE082;border-radius:18px;background:linear-gradient(145deg,#FFF7E0 0%,#fff 100%)}
+.hn-salon-cta h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px);line-height:1.2}
+.hn-salon-cta p{margin:0 0 14px;color:#3f3a32}
+.hn-salon-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.hn-salon-benefits span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;line-height:1.35}
+.hn-salon-benefits b{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#FFF0C2;font-size:16px}
+.hn-salon-cta .hn-form{display:grid;grid-template-columns:minmax(0,1fr);max-width:520px}
+.hn-salon-cta .hn-form button{width:100%;background:#000}
+.hn-salon-cta .hn-alt{margin:12px 0 0;font-size:14px}
+.hn-salon-cta .hn-alt a{font-weight:800}
+.hn-salon-cta .hn-trust{font-size:12.5px;color:#6b6255;margin:12px 0 0}
+.hn-salon-cta .hn-trust strong{color:#2f6b3d}
+.hn-mobile-actions{display:none}
+@media(max-width:759px){
+  .hn-mobile-actions{position:fixed;z-index:9988;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#24170f;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+  .hn-mobile-actions a,.hn-mobile-actions button{display:flex;justify-content:center;align-items:center;min-height:44px;padding:9px 8px;border:0;border-radius:999px;font:700 13px/1.2 Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+  .hn-mobile-actions a{background:#FFC043;color:#24170f}
+  .hn-mobile-actions button{background:#fff;color:#24170f}
+  body{padding-bottom:76px}
+  #hn-sticky{display:none!important}
+  .hn-salon-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .hn-salon-cta{padding:18px}
+}
+
 </style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
@@ -296,8 +322,8 @@ article.post{padding-top:40px;padding-bottom:24px}
 
 <aside class="hn-inline-cta" data-hn-block="inline">
     <h3>See which salon services really earn</h3>
-    <p>HisaabNow tracks service-wise profit, stylist commission and repeat customers from the first bill.</p>
-    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/salon-billing-software#try" data-hn-cta="inline_trial">See how it works</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">Chat with us</button></div>
+    <p>Track service-wise profit, stylist commission and repeat customers from the first bill with HisaabNow.</p>
+    <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/salon-billing-software#try" data-hn-cta="inline_salon_demo">Explore salon billing</a><button type="button" class="hn-btn hn-btn-line" data-hn-chat="demo">Chat with a salon expert</button></div>
   </aside>
 <h2>Mistakes to avoid</h2>
 <ul>
@@ -329,20 +355,31 @@ article.post{padding-top:40px;padding-bottom:24px}
       <li><a href="https://www.businesstoday.in/india/story/gst-rate-cut-salon-visits-gyms-yoga-classes-to-get-cheaper-from-sept-22-says-cbic-494193-2025-09-16" target="_blank" rel="noopener nofollow">Business Today: CBIC on the 5% rate for salon services</a></li>
     </ul>
   </aside>
-  <aside class="cta">
-    <h2>Want this done for you automatically?</h2>
-    <p>HisaabNow does the billing, GST and profit tracking for your shop. Leave your number and we will show you how, or start your free trial yourself.</p>
+  <aside class="hn-salon-cta" id="salon-demo" data-hn-block="salon-demo">
+    <h2>Run your salon. Don’t get buried in paperwork.</h2>
+    <p>Manage salon billing, GST invoices, stylist commissions, inventory and daily profits — all in one place.</p>
+    <div class="hn-salon-benefits" aria-label="HisaabNow salon features">
+      <span><b aria-hidden="true">▤</b>Billing &amp; GST</span>
+      <span><b aria-hidden="true">♙</b>Stylist commission</span>
+      <span><b aria-hidden="true">▣</b>Inventory</span>
+      <span><b aria-hidden="true">▥</b>Profit reports</span>
+    </div>
     <form class="hn-form" data-kind="callback" data-slug="beauty-parlour-license" data-cat="salon" data-lang="en" novalidate>
-      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Your mobile number" aria-label="Your mobile number" required>
-      <button type="submit">Call me for a free demo</button>
+      <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Enter your mobile number" aria-label="Your mobile number" required>
+      <button type="submit">Get a Free Salon Demo</button>
     </form>
     <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
     <p class="hn-ok" role="status">Thanks! Our team will contact you on this number.</p>
     <p class="hn-alt">or <a href="/salon-billing-software#try" data-hn-cta="end_trial">Start free trial</a></p>
+    <p class="hn-trust"><strong>✓</strong> Share your number and our team will help you get started.</p>
   </aside>
 </article>
 </main>
 <div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="Free template"><span>Free beauty parlour plan and break-even sheet (Excel)</span><a href="#free-template">Get it</a><button type="button" aria-label="Close">×</button></div>
+<div class="hn-mobile-actions" role="region" aria-label="Salon demo actions">
+  <button type="button" data-hn-chat="demo">Talk to an Expert</button>
+  <a href="#salon-demo" data-hn-cta="mobile_salon_demo">Get Free Demo</a>
+</div>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>© 2026 HisaabNow · Made in India 🇮🇳</div>
