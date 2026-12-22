@@ -116,7 +116,7 @@ const CFG = Object.assign({
 }, window.HISAABNOW_CHAT_CONFIG || {});
 
 const WA_NUMBER = CFG.waNumber;
-const SESSION_KEY = 'hn_chat_session_blog_v1';
+const SESSION_KEY = 'hn_chat_session_blog_v2'; // reset stale transcripts after chatbot prompt updates
 const ARTICLE_MODE = (CTX && CTX.slug !== 'index') ? CTX : null;
 
 /* ─── Language detection ──────────────────────────────────────────── */
