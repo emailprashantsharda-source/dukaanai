@@ -116,17 +116,9 @@
   }
   document.addEventListener('submit', onSubmit, true);
 
-  // Buttons that open the chat at its demo step (fall back to the demo box if the widget is missing).
+  // Track blog CTA clicks only. hn-chat.js exclusively owns [data-hn-chat]
+  // triggers; handling them here as well caused the demo flow to run twice.
   document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('[data-hn-chat]') : null;
-    if (t) {
-      e.preventDefault();
-      var chat = window.HisaabNowChat;
-      if (chat && typeof chat.openDemo === 'function') { track('blog_cta_click', { cta: 'inline_chat', article: slugOfPage() }); chat.openDemo(); return; }
-      var end = document.querySelector('.cta .hn-form input');
-      if (end) { end.scrollIntoView({ behavior: 'smooth', block: 'center' }); end.focus(); }
-      return;
-    }
     var c = e.target && e.target.closest ? e.target.closest('[data-hn-cta]') : null;
     if (c) track('blog_cta_click', { cta: c.getAttribute('data-hn-cta'), article: slugOfPage() });
   }, true);
