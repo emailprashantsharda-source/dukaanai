@@ -666,10 +666,13 @@ async function askDemoTime() {
   saveSession();
   track('intent_demo', { category: state.category });
   const L = I[state.lang];
-  await botSay(L.askWhen, 400);
+  const salonArticle = !!(CTX && CTX.slug === 'beauty-parlour-license');
+  await botSay(salonArticle
+    ? (state.lang === 'hi' ? 'Hamare salon expert aapko kab call karein?' : 'When should our salon expert call you?')
+    : L.askWhen, 400);
   setQuickReplies([
-    { label: L.demoNow, primary: true, action: () => askPhone('today') },
-    { label: L.demoTomorrow, action: () => askPhone('tomorrow') },
+    { label: salonArticle ? (state.lang === 'hi' ? 'Aaj call karein' : 'Call me today') : L.demoNow, primary: true, action: () => askPhone('today') },
+    { label: salonArticle ? (state.lang === 'hi' ? 'Kal call karein' : 'Call me tomorrow') : L.demoTomorrow, action: () => askPhone('tomorrow') },
     { label: L.demoWA, action: openWhatsApp },
   ]);
 }
@@ -713,7 +716,10 @@ async function askPhone(timing) {
   state.pendingDemo = timing;
   saveSession();
   track('demo_phone_prompt', { category: state.category, timing });
-  await botSay(I[state.lang].askPhone, 300);
+  const salonArticle = !!(CTX && CTX.slug === 'beauty-parlour-license');
+  await botSay(salonArticle
+    ? (state.lang === 'hi' ? 'Free salon demo ke liye apna mobile number bhejiye 👇' : 'Share your mobile number to arrange your free salon demo 👇')
+    : I[state.lang].askPhone, 300);
   inputEl.focus();
   inputEl.setAttribute('inputmode', 'tel');
   inputEl.setAttribute('placeholder', state.lang === 'hi' ? 'Mobile number…' : 'Mobile number…');
