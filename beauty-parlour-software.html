@@ -40,6 +40,46 @@
 @media(max-width:900px){.nav-menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:12px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 16px 28px #17213a12;align-items:stretch;flex-direction:column;gap:4px}.nav.open .nav-menu{display:flex}.dd-panel{position:static;box-shadow:none;margin:4px 0}.nav-toggle{display:block;margin-left:auto}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:540px){.foot-grid{grid-template-columns:1fr}.foot-brand{grid-column:auto}.foot-bottom{flex-direction:column}.brand{font-size:18px}}
 </style>
+<style>
+/* Shared HisaabNow premium salon landing-page refinements */
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fdfcf9;color:#20232c}
+.hero{position:relative;overflow:hidden;padding:88px 0 76px;background:radial-gradient(ellipse at 84% 18%,rgba(255,194,77,.25),transparent 34%),linear-gradient(120deg,#fffdf9 0%,#fbf7ef 100%);border-bottom:1px solid #eee8dd}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(198,143,39,.13);border-radius:50%;right:-125px;bottom:-205px;pointer-events:none}
+.hero-grid{position:relative;z-index:1;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:clamp(32px,6vw,76px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #ead8b7;border-radius:99px;background:#fffaf0;color:#8d611b;letter-spacing:.045em}
+.hero h1{max-width:760px;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.045em;font-weight:820;color:#171b25}
+.lead{font-size:clamp(17px,1.6vw,19px);line-height:1.7;color:#626979;max-width:670px}
+.hero-card{position:relative;padding:30px;background:linear-gradient(145deg,#fff 0%,#fffaf1 100%);border:1px solid #eee2cc;border-radius:26px;box-shadow:0 24px 70px rgba(53,42,20,.10)}
+.hero-card:before{content:"HISAABNOW SALON";display:block;margin-bottom:17px;color:#a97722;font-size:10px;letter-spacing:.15em;font-weight:850}
+.hero-card h2{font-size:22px;line-height:1.25;letter-spacing:-.025em;color:#1f2430}
+.hero-card li{padding:9px 0 9px 5px;border-bottom:1px solid #f0eadf;color:#4d5361}
+.hero-card li:last-child{border:0}
+.actions{margin-top:30px;gap:13px}
+.actions .btn,.cta .btn{padding:14px 20px;border-radius:12px;box-shadow:0 8px 18px rgba(25,29,40,.12);transition:transform .18s ease,box-shadow .18s ease}
+.actions .btn:hover,.cta .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(25,29,40,.16)}
+.btn:not(.alt){background:#1d2230}
+.btn.alt{background:#fff;border-color:#e6dfd2}
+.trust{display:flex;flex-wrap:wrap;gap:8px;color:#747b88;font-weight:600}
+.section{padding:76px 0}
+.section:nth-of-type(odd){background:#fff}
+.section h2{max-width:850px;font-size:clamp(29px,3.5vw,42px);font-weight:820;letter-spacing:-.04em;color:#1d2230}
+.section-intro{font-size:16px;line-height:1.75;color:#697080}
+.grid{gap:18px;margin-top:32px}
+.card{position:relative;min-height:190px;padding:27px 25px;border:1px solid #ece8df;border-radius:19px;box-shadow:0 8px 28px rgba(31,35,45,.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:before{content:"";display:block;width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,#d69a2c,#f3d28d);margin-bottom:20px}
+.card:hover{transform:translateY(-4px);border-color:#dfc58f;box-shadow:0 18px 36px rgba(31,35,45,.09)}
+.card h3{font-size:19px;letter-spacing:-.02em;color:#202634}
+.card p{font-size:14.5px;line-height:1.7;color:#697080}
+.cta{padding:46px 48px;border-radius:26px;background:linear-gradient(120deg,#20232d,#34302a);box-shadow:0 20px 50px rgba(29,31,38,.14)}
+.cta h2{font-size:clamp(27px,3vw,36px);letter-spacing:-.035em}
+.cta p{line-height:1.7;color:#e6e0d6}
+.cta .btn{background:#f1bd55;color:#201b12!important}
+.faq details{border-radius:14px;box-shadow:0 6px 20px rgba(31,35,45,.035);border-color:#ece8df}
+.faq summary{color:#242a37}
+.related a{border-radius:999px;padding:10px 16px;font-size:13px;background:#fffaf0;border-color:#ebdfc8;color:#75531b}
+@media(max-width:760px){.hero{padding:58px 0 48px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(37px,10vw,48px)}.section{padding:54px 0}.grid{grid-template-columns:1fr}.card{min-height:0}.cta{padding:30px 24px}.nav-inner{height:64px}}
+@media(prefers-reduced-motion:reduce){.card,.actions .btn,.cta .btn{transition:none}}
+</style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol><symbol id="i-blog" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol><symbol id="i-guide" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-3 8a3.5 3.5 0 0 0 6 0z"/><path d="M19 7l-3 8a3.5 3.5 0 0 0 6 0z"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 3 3v9"/><path d="M7 3v6"/><path d="M10 3v6a3 3 0 0 1-3 3"/><path d="M19 21V3c-3 1.5-4.5 4.5-4.5 8 0 2.2 1.5 3 4.5 3"/></symbol></defs></svg>
 
