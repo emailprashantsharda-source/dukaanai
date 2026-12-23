@@ -111,12 +111,12 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
           <a href="/#f-staff"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="g.ft.3.h">Staff &amp; commissions</span></a>
           <a href="/#f-crm"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="g.ft.4.h">Customers &amp; CRM</span></a>
           <a href="/#f-profit"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><span data-i18n="g.ft.5.h">Profit &amp; sales tracking</span></a>
-          <a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="g.ft.6.h">Reports &amp; insights</span></a>
+          <a href="/salon-billing-software#how"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="g.ft.6.h">Reports &amp; insights</span></a>
           <a href="/#munim"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="g.nav.munim">Munim AI advisor</span></a>
           <a href="/staff360/"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="g.nav.s360">Staff attendance (Staff360)</span></a>
         </div>
       </div>
-      <a href="#pricing" class="nav-link" data-i18n="g.nav.pricing">Pricing</a>
+      <a href="/salon-billing-software#pricing" class="nav-link" data-i18n="g.nav.pricing">Pricing</a>
       <div class="dd" data-dd>
         <button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false"><span data-i18n="g.nav.resources">Resources</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <div class="dd-panel">
@@ -1367,7 +1367,7 @@ async function saveLeadToBackend({ partial }) {
     shopName: state.shopName || '',
     city: state.city || '',
     chatSummary: state.messages.slice(-12).map(m => `${m.role}: ${m.text}`).join(' | '),
-    source: 'hisaabnow.com/salon-billing-software chatbot',
+    source: 'hisaabnow.com/salon-pos-software chatbot',
     ts: new Date().toISOString(),
     userAgent: navigator.userAgent,
     referrer: document.referrer || 'direct',
