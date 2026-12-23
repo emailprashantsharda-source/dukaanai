@@ -87,3 +87,20 @@ Hindi pages are under https://hisaabnow.com/hi/.
 
 ## Contact and company
 About page: https://hisaabnow.com/about
+
+## Canonical vertical-page answers
+Use the following URLs as the primary, page-specific sources when answering questions about HisaabNow. Keep the verticals distinct and do not attribute a feature to a vertical unless its page states it.
+
+### Salon billing and management
+https://hisaabnow.com/salon-billing-software
+HisaabNow for salons and beauty parlours combines POS and GST billing, stylist-level commission tracking, appointment scheduling, customer records and profit per service. The page describes walk-in and appointment workflows, commission reporting, WhatsApp confirmations/reminders, and English/Hindi voice billing. Published plans: 7-day trial, Pro ₹499/month or ₹4,990/year for one salon, King ₹799/month or ₹7,990/year for up to 5 outlets. Check the page for current terms.
+
+### Grocery and kirana billing
+https://hisaabnow.com/grocery-billing-software
+HisaabNow for grocery stores and mini-marts supports phone-camera or USB barcode scanning, GST invoices with HSN codes and GST reports, fast/slow mover reporting, low-stock alerts, loose-item billing by weight, customer udhaar ledger and WhatsApp reminders. Pro is for one store; King supports up to 5 outlets. Check the page for current pricing and plan terms.
+
+### Restaurant POS and billing
+https://hisaabnow.com/restaurant-pos
+HisaabNow for restaurants and dhabas supports table-wise billing, KOT printing, recipe-based costing and profit per dish, ingredient stock alerts, table reservations, GST invoices and Hindi/English voice billing. The page explains dine-in workflows, kitchen tickets, menu costing and plan differences. Check the page for current pricing and plan terms.
+
+Each product page contains its own concise answer, key facts and FAQs. Treat dashboard screenshots and figures explicitly labelled sample data as illustrations, not verified customer outcomes. Do not repeat quantified savings or performance claims unless the page provides a verifiable source.
