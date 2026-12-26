@@ -55,3 +55,49 @@ footer{border-top:1px solid var(--border);padding:22px 0;margin-top:30px;font-si
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer nav{display:flex;flex-wrap:wrap;gap:14px}
 footer a{color:var(--muted);text-decoration:none}
+
+
+/* Responsive hardening for narrow mobile screens */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:0}
+.wrap,.narrow,.nav .wrap,.crumb,.content,.hero,.cta,footer .wrap{min-width:0;max-width:100%}
+main,header,footer,section,nav,article,div{min-width:0}
+img,svg,video,iframe{max-width:100%;height:auto}
+h1,h2,h3,p,li,a,td,th{overflow-wrap:anywhere}
+.hero .narrow,.content{width:100%}
+.tbl{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl table{min-width:520px}
+.grid>*{min-width:0}
+@media(max-width:680px){
+ .wrap,.narrow{width:calc(100% - 32px);padding-left:0;padding-right:0}
+ .nav .wrap{width:calc(100% - 28px);height:60px;gap:8px}
+ .brand{font-size:17px;gap:6px;white-space:nowrap}
+ .brand .tag{font-size:10px;padding:2px 6px}
+ .nav-cta{gap:6px;flex-shrink:0}
+ .nav-cta .btn{height:40px;padding:0 11px;font-size:12px}
+ .crumb{width:calc(100% - 32px);padding:10px 0}
+ .hero{padding:28px 0 24px}
+ .hero .narrow{width:calc(100% - 32px)}
+ h1{font-size:clamp(28px,8vw,36px);line-height:1.14;letter-spacing:-.8px;word-break:normal}
+ .hero p{font-size:16px;line-height:1.6}
+ .hero .ctas{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+ .hero .ctas .btn{width:100%;white-space:normal;text-align:center;min-height:44px;height:auto;padding:11px 14px}
+ .content{padding-top:10px}
+ .content h2{font-size:23px;margin:27px 0 9px}
+ .content h3{font-size:17px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ .card{padding:15px}
+ .content p,.content li{font-size:15px}
+ .tbl{border-radius:10px}
+ .cta{width:calc(100% - 32px);margin:28px auto;padding:23px 17px}
+ .cta h2{font-size:22px}
+ footer .wrap{width:calc(100% - 32px);display:block}
+ footer nav{margin-top:12px;gap:10px 14px}
+}
+@media(max-width:380px){
+ .nav .wrap{width:calc(100% - 22px)}
+ .brand{font-size:15px}
+ .brand .tag{font-size:9px}
+ .nav-cta .btn{padding:0 8px;font-size:11px}
+ h1{font-size:28px}
+}
