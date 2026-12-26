@@ -522,4 +522,14 @@
     <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/staff360/enterprise/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/staff360/enterprise/"/>
   </url>
+  <url>
+    <loc>https://hisaabnow.com/staff360/gps-attendance-app/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hisaabnow.com/staff360/without-biometric/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
