@@ -125,6 +125,12 @@
 #s360-chat-widget .s360-send{border:0;border-radius:22px;background:#176b45;color:white;padding:0 16px;font-weight:700;cursor:pointer}
 #s360-chat-widget .s360-foot{text-align:center;color:#77857c;font-size:10px;padding:0 8px 8px;background:white}
 @media(max-width:520px){#s360-chat-widget{right:14px;bottom:14px}#s360-chat-widget .s360-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}#s360-chat-widget.open .s360-fab{display:none}}
+
+/* Keep the floating assistant visible above sticky navigation and page sections */
+#s360-chat-widget{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;right:18px!important;bottom:18px!important;z-index:2147483000!important;width:auto!important;height:auto!important;overflow:visible!important}
+#s360-chat-widget .s360-fab{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:2147483000!important;place-items:center!important;width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;border:0!important;border-radius:50%!important;background:#078c45!important;color:#fff!important;box-shadow:0 8px 26px #123d2a55!important;font-size:25px!important;line-height:1!important}
+#s360-chat-widget.open .s360-fab{display:none!important}
+@media(max-width:520px){#s360-chat-widget{right:14px!important;bottom:14px!important}#s360-chat-widget .s360-panel{right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important}}
 </style>
 <div id="s360-chat-widget">
  <section class="s360-panel" role="dialog" aria-label="Staff360 assistant" aria-modal="false">
