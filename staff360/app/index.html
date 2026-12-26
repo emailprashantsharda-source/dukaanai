@@ -6,9 +6,6 @@
 <title>HisaabNow Staff360</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#078C45">
-<link rel="manifest" href="/staff360/manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Staff360">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,11 +62,6 @@ body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:
 <script type="module">
   import { bootApp } from '/staff360/app/shell.js?v=s360v2h';
   bootApp();
-</script>
-<script>
-if('serviceWorker' in navigator){
- window.addEventListener('load',()=>navigator.serviceWorker.register('/staff360/sw.js',{scope:'/staff360/'}).catch(err=>console.warn('Staff360 service worker registration failed',err)));
-}
 </script>
 </body>
 </html>
