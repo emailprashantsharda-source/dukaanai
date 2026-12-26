@@ -19,7 +19,7 @@
 .s360-install-copy{flex:1;min-width:0}.s360-install-copy strong{display:block;font-size:17px;color:#163d28;margin-bottom:4px}.s360-install-copy p{margin:0;color:#53665a;font-size:14px;line-height:1.5}
 .s360-install-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.s360-install-actions button,.s360-install-actions a{border:0;border-radius:10px;padding:11px 16px;background:#078c45;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
 .s360-install-actions .s360-install-later{background:transparent;color:#53665a;border:1px solid #cbdccf}
-.s360-install-help{display:none;margin:12px 0 0;padding:12px 14px;background:#fff;border:1px solid #dce9df;border-radius:12px;color:#405448;font-size:13px;line-height:1.55}
+.s360-install-help{display:none;flex:1 0 100%;width:100%;margin:12px 0 0;padding:12px 14px;background:#fff;border:1px solid #dce9df;border-radius:12px;color:#405448;font-size:13px;line-height:1.55}
 .s360-install-help.show{display:block}
 @media(max-width:640px){.s360-install{margin:18px 16px 0;padding:15px;align-items:flex-start;flex-wrap:wrap;gap:12px}.s360-install-icon{width:44px;height:44px;flex-basis:44px;font-size:22px}.s360-install-copy{flex:1 1 calc(100% - 60px)}.s360-install-copy strong{font-size:16px}.s360-install-copy p{font-size:13px}.s360-install-actions{width:100%}.s360-install-actions button,.s360-install-actions a{flex:1;text-align:center}}
 </style>
@@ -263,7 +263,7 @@
   if(isIOS){
    help.textContent='To install on iPhone: open this page in Safari, tap the Share button, then choose “Add to Home Screen” and tap Add.';
   }else{
-   help.textContent='To install Staff360: open the app in Chrome, tap the browser menu (⋮), then choose “Install app” or “Add to Home screen”. If the option is not visible yet, open the Staff360 app once and try again.';
+   help.textContent='Chrome has not offered one-tap installation on this visit. To install now, tap Chrome’s ⋮ menu (top-right) and choose “Install app” or “Add to Home screen”. If neither option appears, open the “Open App” link, use Staff360 once, then return to this page and check the menu again.';
   }
  });
  laterBtn.addEventListener('click',()=>{banner.hidden=true;});
