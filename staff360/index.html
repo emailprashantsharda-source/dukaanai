@@ -8,6 +8,21 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://hisaabnow.com/staff360/">
 <link rel="stylesheet" href="/staff360/s360-page.css">
+<link rel="manifest" href="/staff360/manifest.webmanifest">
+<meta name="theme-color" content="#078C45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Staff360">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.s360-install{margin:22px auto 0;padding:18px 20px;max-width:900px;border:1px solid #cfe7d7;border-radius:18px;background:linear-gradient(110deg,#effaf2,#fff);display:flex;align-items:center;gap:16px;box-shadow:0 8px 24px rgba(18,76,42,.07)}
+.s360-install-icon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:#078c45;color:#fff;display:grid;place-items:center;font-size:25px;font-weight:800}
+.s360-install-copy{flex:1;min-width:0}.s360-install-copy strong{display:block;font-size:17px;color:#163d28;margin-bottom:4px}.s360-install-copy p{margin:0;color:#53665a;font-size:14px;line-height:1.5}
+.s360-install-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.s360-install-actions button,.s360-install-actions a{border:0;border-radius:10px;padding:11px 16px;background:#078c45;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.s360-install-actions .s360-install-later{background:transparent;color:#53665a;border:1px solid #cbdccf}
+.s360-install-help{display:none;margin:12px 0 0;padding:12px 14px;background:#fff;border:1px solid #dce9df;border-radius:12px;color:#405448;font-size:13px;line-height:1.55}
+.s360-install-help.show{display:block}
+@media(max-width:640px){.s360-install{margin:18px 16px 0;padding:15px;align-items:flex-start;flex-wrap:wrap;gap:12px}.s360-install-icon{width:44px;height:44px;flex-basis:44px;font-size:22px}.s360-install-copy{flex:1 1 calc(100% - 60px)}.s360-install-copy strong{font-size:16px}.s360-install-copy p{font-size:13px}.s360-install-actions{width:100%}.s360-install-actions button,.s360-install-actions a{flex:1;text-align:center}}
+</style>
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
@@ -45,6 +60,12 @@
  <p>Staff360 is online staff attendance software that helps Indian businesses record employee attendance, manage GPS check-ins, shifts and leave, and review monthly reports. Use it as a staff attendance app on your phone or manage the team from a computer — without a biometric machine.</p>
  <div class="ctas"><a class="btn" href="/staff360/login/?utm_source=website&amp;utm_medium=seo&amp;utm_campaign=staff360-main">Start with Staff360</a><a class="btn ghost" href="#business-sizes">Explore business solutions</a></div>
 </div></section>
+<section class="s360-install" id="s360-install-banner" aria-label="Install Staff360 app">
+ <div class="s360-install-icon" aria-hidden="true">S</div>
+ <div class="s360-install-copy"><strong>Take Staff360 with you</strong><p>Install the Staff360 app on your phone for quick access to attendance, shifts and team updates — right from your home screen.</p></div>
+ <div class="s360-install-actions"><button type="button" id="s360-install-button">Install Staff360 App</button><a href="/staff360/app/?utm_source=staff360_homepage&amp;utm_medium=install_banner&amp;utm_campaign=pwa">Open App</a><button type="button" class="s360-install-later" id="s360-install-later" aria-label="Dismiss install banner">Later</button></div>
+ <div class="s360-install-help" id="s360-install-help" role="status" aria-live="polite"></div>
+</section>
 <div class="narrow content">
  <h2>One workforce platform for different business sizes</h2>
  <p>Attendance requirements change as a business grows. A small team may need a simple daily register. A growing company may need shift controls and employee self check-in. Larger organisations often need consistent processes and visibility across teams or locations. Choose the page that best describes your operation.</p>
@@ -210,5 +231,43 @@
 })();
 </script>
 
+<script>
+(function(){
+ const banner=document.getElementById('s360-install-banner');
+ const installBtn=document.getElementById('s360-install-button');
+ const laterBtn=document.getElementById('s360-install-later');
+ const help=document.getElementById('s360-install-help');
+ if(!banner||!installBtn)return;
+ let installPrompt=null;
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(isStandalone){banner.hidden=true;return;}
+ try{
+  if('serviceWorker' in navigator){
+   window.addEventListener('load',()=>navigator.serviceWorker.register('/staff360/sw.js',{scope:'/staff360/'}).catch(err=>console.warn('Staff360 service worker registration failed',err)));
+  }
+ }catch(e){console.warn('Staff360 PWA setup unavailable',e);}
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();installPrompt=event;installBtn.textContent='Install Staff360 App';
+ });
+ window.addEventListener('appinstalled',()=>{banner.hidden=true;installPrompt=null;});
+ installBtn.addEventListener('click',async()=>{
+  if(installPrompt){
+   installPrompt.prompt();
+   const choice=await installPrompt.userChoice;
+   if(choice&&choice.outcome==='accepted')banner.hidden=true;
+   installPrompt=null;
+   return;
+  }
+  help.classList.add('show');
+  if(isIOS){
+   help.textContent='To install on iPhone: open this page in Safari, tap the Share button, then choose “Add to Home Screen” and tap Add.';
+  }else{
+   help.textContent='To install Staff360: open the app in Chrome, tap the browser menu (⋮), then choose “Install app” or “Add to Home screen”. If the option is not visible yet, open the Staff360 app once and try again.';
+  }
+ });
+ laterBtn.addEventListener('click',()=>{banner.hidden=true;});
+})();
+</script>
 </body>
 </html>
