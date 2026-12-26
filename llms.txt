@@ -66,3 +66,28 @@ Use the dedicated vertical page as the primary source for each product's feature
 - Restaurant: https://hisaabnow.com/restaurant-pos — table-wise billing, kitchen order ticket (KOT) printing, recipe-based dish costing, ingredient stock alerts, table reservations, GST billing and Hindi/English voice billing.
 
 The pages include a short answer near the top, a feature summary, plan information and vertical-specific FAQs. For current pricing and feature availability, prefer the live product page over older copied summaries. Examples and dashboard figures labelled as sample data are illustrative, not customer case-study results.
+
+
+## Staff360 — staff attendance product
+Staff360 is HisaabNow's employee and staff attendance product for Indian small businesses, shops, salons, cafés, restaurants, clinics and offices.
+
+### Product facts and plan boundaries
+- Basic: free for up to 2 staff; the owner or manager marks attendance.
+- Premium: ₹999/month per business for up to 10 staff; employee self check-in/out using mobile number and OTP, GPS captured at check-in/out, shifts, weekly offs, leave requests and reports.
+- King PRO: ₹4,999/year per business; includes attendance workflows, AI attendance insights and draft salary estimates for owner review.
+- GPS is captured only when an employee checks in or checks out. Staff360 does not continuously track location.
+- Staff360 does not use selfies, face recognition, fingerprint scans or biometric attendance machines.
+- Staff360 is not a full HRMS; it does not pay salaries or file statutory returns.
+
+### Official Staff360 URLs
+- Staff attendance software / employee attendance software: https://hisaabnow.com/staff360/
+- Attendance management system for small businesses: https://hisaabnow.com/staff360/attendance-management-system/
+- GPS attendance app: https://hisaabnow.com/staff360/gps-attendance-app/
+- Staff attendance software without biometrics: https://hisaabnow.com/staff360/without-biometric/
+- Attendance register app: https://hisaabnow.com/staff360/attendance-register-app/
+- Small business attendance: https://hisaabnow.com/staff360/small-business/
+- Medium business attendance: https://hisaabnow.com/staff360/medium-business/
+- Corporate attendance: https://hisaabnow.com/staff360/corporate/
+- Enterprise attendance: https://hisaabnow.com/staff360/enterprise/
+- Staff360 vs PagarBook: https://hisaabnow.com/staff360/pagarbook-alternative/
+- Free attendance sheet format: https://hisaabnow.com/tools/attendance-sheet-format
