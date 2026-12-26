@@ -494,4 +494,32 @@
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://hisaabnow.com/staff360/small-business/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/staff360/small-business/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/staff360/small-business/"/>
+  </url>
+  <url>
+    <loc>https://hisaabnow.com/staff360/medium-business/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/staff360/medium-business/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/staff360/medium-business/"/>
+  </url>
+  <url>
+    <loc>https://hisaabnow.com/staff360/corporate/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/staff360/corporate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/staff360/corporate/"/>
+  </url>
+  <url>
+    <loc>https://hisaabnow.com/staff360/enterprise/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/staff360/enterprise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/staff360/enterprise/"/>
+  </url>
 </urlset>
