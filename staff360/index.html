@@ -105,63 +105,46 @@
 
 <!-- Staff360 product assistant -->
 <style>
-#s360-chat-widget{font-family:Inter,system-ui,-apple-system,sans-serif;color:#17231d;position:fixed;z-index:999990;right:22px;bottom:22px}
-#s360-chat-widget *{box-sizing:border-box}
-#s360-chat-widget .s360-fab{width:60px;height:60px;border:0;border-radius:50%;background:#176b45;color:#fff;box-shadow:0 8px 26px #123d2a44;cursor:pointer;font-size:25px}
-#s360-chat-widget .s360-panel{position:fixed;right:22px;bottom:94px;width:min(390px,calc(100vw - 28px));height:min(620px,calc(100dvh - 120px));background:#f7faf8;border:1px solid #dce9e0;border-radius:18px;box-shadow:0 18px 55px #102b1e30;display:none;overflow:hidden;flex-direction:column}
-#s360-chat-widget.open .s360-panel{display:flex}
-#s360-chat-widget .s360-head{background:#176b45;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between}
-#s360-chat-widget .s360-head strong{display:block;font-size:16px}
-#s360-chat-widget .s360-head small{opacity:.86}
-#s360-chat-widget .s360-close{background:transparent;color:white;border:0;font-size:24px;cursor:pointer}
-#s360-chat-widget .s360-messages{padding:15px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
-#s360-chat-widget .s360-msg{max-width:91%;padding:11px 13px;border-radius:14px;background:white;border:1px solid #e3ebe5;font-size:13px;line-height:1.5;white-space:pre-line}
-#s360-chat-widget .s360-msg.user{align-self:flex-end;background:#e2f2e8;border-color:#cce6d5}
-#s360-chat-widget .s360-quick{padding:0 13px 10px;display:flex;flex-wrap:wrap;gap:7px}
-#s360-chat-widget .s360-quick button{border:1px solid #b9d9c5;background:white;color:#176b45;border-radius:20px;padding:8px 11px;font-size:12px;cursor:pointer}
-#s360-chat-widget .s360-quick button.primary{background:#176b45;color:#fff;border-color:#176b45}
-#s360-chat-widget .s360-compose{display:flex;gap:8px;padding:11px;border-top:1px solid #e1eae4;background:white}
-#s360-chat-widget input{min-width:0;flex:1;border:1px solid #d6e2da;border-radius:22px;padding:11px 13px;font:inherit;font-size:13px}
-#s360-chat-widget .s360-send{border:0;border-radius:22px;background:#176b45;color:white;padding:0 16px;font-weight:700;cursor:pointer}
-#s360-chat-widget .s360-foot{text-align:center;color:#77857c;font-size:10px;padding:0 8px 8px;background:white}
-@media(max-width:520px){#s360-chat-widget{right:14px;bottom:14px}#s360-chat-widget .s360-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}#s360-chat-widget.open .s360-fab{display:none}}
-
-/* Keep the floating assistant visible above sticky navigation and page sections */
-#s360-chat-widget{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;right:18px!important;bottom:18px!important;z-index:2147483000!important;width:auto!important;height:auto!important;overflow:visible!important}
-#s360-chat-widget .s360-fab{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:2147483000!important;place-items:center!important;width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;border:0!important;border-radius:50%!important;background:#078c45!important;color:#fff!important;box-shadow:0 8px 26px #123d2a55!important;font-size:25px!important;line-height:1!important}
+#s360-chat-widget,#s360-chat-widget *{box-sizing:border-box}
+#s360-chat-widget{--hn-gold:#FFC043;--hn-orange:#FF7A1A;--hn-gold-deep:#B8860B;--hn-cream:#FFFBF5;--hn-text:#18181B;--hn-text-2:#545454;--hn-text-3:#8A8A8A;--hn-line:#EDE7DC;--hn-wa:#25D366;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--hn-text);position:fixed!important;z-index:2147483000!important;right:18px!important;bottom:18px!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:auto!important;height:auto!important;line-height:1.45}
+#s360-chat-widget .s360-fab{position:fixed!important;bottom:20px!important;right:20px!important;width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;border-radius:50%!important;background:linear-gradient(135deg,var(--hn-gold) 0%,var(--hn-orange) 100%)!important;box-shadow:0 10px 28px rgba(184,134,11,.42),0 4px 12px rgba(24,24,27,.12)!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer;border:0!important;z-index:2147483000!important;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+#s360-chat-widget .s360-fab:hover{transform:scale(1.06)}#s360-chat-widget .s360-fab:active{transform:scale(.94)}
+#s360-chat-widget .s360-fab svg{width:28px;height:28px;color:#fff}
+#s360-chat-widget .s360-fab:before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--hn-gold);opacity:0;animation:s360-hn-pulse 2.4s ease-out infinite}
+@keyframes s360-hn-pulse{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.45);opacity:0}}
 #s360-chat-widget.open .s360-fab{display:none!important}
-@media(max-width:520px){#s360-chat-widget{right:14px!important;bottom:14px!important}#s360-chat-widget .s360-panel{right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important}}
-
-/* Readability baseline: body copy 16px; secondary text 14px minimum */
-body{font-size:16px;line-height:1.65}
-.crumb{font-size:14px}
-.badge{font-size:14px}
-.nav-cta .btn{font-size:14px}
-.content p,.content li{font-size:16px;line-height:1.65}
-.content .card p,.note,table{font-size:14px}
-.related a,footer{font-size:14px}
-.faq summary{font-size:15px}
-#s360-chat-widget .s360-head strong{font-size:17px}
-#s360-chat-widget .s360-head small{font-size:14px}
-#s360-chat-widget .s360-msg{font-size:15px;line-height:1.55}
-#s360-chat-widget .s360-quick button{font-size:14px;min-height:40px}
-#s360-chat-widget input{font-size:16px}
-#s360-chat-widget .s360-send{font-size:14px;min-height:42px}
-#s360-chat-widget .s360-foot{font-size:12px}
-@media(max-width:680px){
- .nav-cta .btn{font-size:13px}
- .content p,.content li{font-size:16px}
- #s360-chat-widget .s360-panel{font-size:16px}
-}
+#s360-chat-widget .s360-panel{position:fixed;right:20px;bottom:92px;width:380px;height:min(640px,calc(100dvh - 120px));background:var(--hn-cream);border:0;border-radius:18px;box-shadow:0 12px 40px rgba(24,24,27,.14),0 4px 12px rgba(24,24,27,.08);display:none;overflow:hidden;flex-direction:column;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .22s ease}
+#s360-chat-widget.open .s360-panel{display:flex;transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
+#s360-chat-widget .s360-head{background:linear-gradient(135deg,#2B1810 0%,#4A2C1A 100%);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+#s360-chat-widget .s360-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:linear-gradient(135deg,var(--hn-gold) 0%,var(--hn-orange) 100%);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;position:relative}
+#s360-chat-widget .s360-avatar:after{content:'';position:absolute;bottom:1px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--hn-wa);border:2px solid #2B1810}
+#s360-chat-widget .s360-head-copy{flex:1;min-width:0}
+#s360-chat-widget .s360-head strong{display:block;font-weight:700;font-size:16px}
+#s360-chat-widget .s360-head small{display:flex;align-items:center;gap:5px;font-size:12px;opacity:.82}
+#s360-chat-widget .s360-head small:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--hn-wa)}
+#s360-chat-widget .s360-close{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:transparent;color:#fff;border:0;border-radius:8px;font-size:24px;cursor:pointer;opacity:.9}
+#s360-chat-widget .s360-messages{padding:16px 14px 8px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 20% 10%,rgba(255,192,67,.06) 0%,transparent 40%),radial-gradient(circle at 80% 90%,rgba(255,122,26,.04) 0%,transparent 40%),var(--hn-cream);scroll-behavior:smooth}
+#s360-chat-widget .s360-msg{max-width:86%;padding:9px 13px;border-radius:16px;background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(24,24,27,.06);font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+#s360-chat-widget .s360-msg.user{align-self:flex-end;background:#FFF1CF;border-bottom-left-radius:16px;border-bottom-right-radius:4px;box-shadow:none}
+#s360-chat-widget .s360-quick{padding:4px 14px 12px;display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0;background:var(--hn-cream)}
+#s360-chat-widget .s360-quick button{padding:8px 12px;min-height:38px;border-radius:18px;background:#fff;border:1.5px solid var(--hn-gold);color:var(--hn-gold-deep);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:normal;transition:transform .12s,background .15s}
+#s360-chat-widget .s360-quick button:hover{background:var(--hn-gold);color:#2B1810}
+#s360-chat-widget .s360-quick button.primary{background:linear-gradient(135deg,var(--hn-gold) 0%,var(--hn-orange) 100%);border-color:transparent;color:#fff}
+#s360-chat-widget .s360-compose{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#fff;border-top:1px solid var(--hn-line);flex-shrink:0}
+#s360-chat-widget input{flex:1;min-width:0;border:0;outline:none;padding:10px 14px;font:inherit;font-size:16px;border-radius:22px;background:var(--hn-cream);color:var(--hn-text)}
+#s360-chat-widget input::placeholder{color:var(--hn-text-3)}
+#s360-chat-widget .s360-send{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--hn-gold) 0%,var(--hn-orange) 100%);color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+#s360-chat-widget .s360-foot{text-align:center;color:var(--hn-text-3);font-size:11px;padding:0 8px 7px;background:#fff;flex-shrink:0}
+@media(max-width:520px){#s360-chat-widget{right:14px!important;bottom:14px!important}#s360-chat-widget .s360-fab{right:16px!important;bottom:16px!important}#s360-chat-widget .s360-panel{right:0;bottom:0;width:100vw;height:100dvh;height:100vh;border-radius:0;padding-bottom:env(safe-area-inset-bottom,0)}}
 </style>
 <div id="s360-chat-widget">
- <section class="s360-panel" role="dialog" aria-label="Staff360 assistant" aria-modal="false">
-  <header class="s360-head"><div><strong>Staff360 Assistant</strong><small>Attendance help · English / Hinglish</small></div><button class="s360-close" type="button" aria-label="Close chat">×</button></header>
+ <section class="s360-panel" role="dialog" aria-label="Staff360 Assistant" aria-modal="false">
+  <header class="s360-head"><div class="s360-avatar">HN</div><div class="s360-head-copy"><strong>Staff360 Assistant</strong><small>Online · replies instantly</small></div><button class="s360-close" type="button" aria-label="Close chat">×</button></header>
   <div class="s360-messages" aria-live="polite"></div><div class="s360-quick"></div>
-  <form class="s360-compose"><input aria-label="Type your message" placeholder="Ask about Staff360…" autocomplete="off"><button class="s360-send" type="submit">Send</button></form>
-  <div class="s360-foot">Staff360 · by HisaabNow</div>
+  <form class="s360-compose"><input aria-label="Type your message" placeholder="Type your message…" autocomplete="off"><button class="s360-send" type="submit" aria-label="Send message">➤</button></form>
+  <div class="s360-foot">Powered by HisaabNow</div>
  </section>
- <button class="s360-fab" type="button" aria-label="Chat with Staff360 assistant">✦</button>
+ <button class="s360-fab" type="button" aria-label="Chat with Staff360 assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
 </div>
 <script>
 (function(){
