@@ -102,5 +102,94 @@
 <section class="cta"><div class="narrow"><h2>Bring clarity to employee attendance</h2><p>Start with Staff360 and choose the plan that matches your team's needs.</p><a class="btn" href="/staff360/login/?utm_source=website&amp;utm_medium=seo&amp;utm_campaign=staff360-bottom">Get started</a></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 HisaabNow · Staff360</span><nav><a href="/staff360/">Staff360</a><a href="/staff360/attendance-management-system/">Attendance management system</a><a href="/staff360/attendance-register-app/">Attendance register app</a><a href="/legal/privacy.html">Privacy</a></nav></div></footer>
+
+<!-- Staff360 product assistant -->
+<style>
+#s360-chat-widget{font-family:Inter,system-ui,-apple-system,sans-serif;color:#17231d;position:fixed;z-index:999990;right:22px;bottom:22px}
+#s360-chat-widget *{box-sizing:border-box}
+#s360-chat-widget .s360-fab{width:60px;height:60px;border:0;border-radius:50%;background:#176b45;color:#fff;box-shadow:0 8px 26px #123d2a44;cursor:pointer;font-size:25px}
+#s360-chat-widget .s360-panel{position:fixed;right:22px;bottom:94px;width:min(390px,calc(100vw - 28px));height:min(620px,calc(100dvh - 120px));background:#f7faf8;border:1px solid #dce9e0;border-radius:18px;box-shadow:0 18px 55px #102b1e30;display:none;overflow:hidden;flex-direction:column}
+#s360-chat-widget.open .s360-panel{display:flex}
+#s360-chat-widget .s360-head{background:#176b45;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between}
+#s360-chat-widget .s360-head strong{display:block;font-size:16px}
+#s360-chat-widget .s360-head small{opacity:.86}
+#s360-chat-widget .s360-close{background:transparent;color:white;border:0;font-size:24px;cursor:pointer}
+#s360-chat-widget .s360-messages{padding:15px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+#s360-chat-widget .s360-msg{max-width:91%;padding:11px 13px;border-radius:14px;background:white;border:1px solid #e3ebe5;font-size:13px;line-height:1.5;white-space:pre-line}
+#s360-chat-widget .s360-msg.user{align-self:flex-end;background:#e2f2e8;border-color:#cce6d5}
+#s360-chat-widget .s360-quick{padding:0 13px 10px;display:flex;flex-wrap:wrap;gap:7px}
+#s360-chat-widget .s360-quick button{border:1px solid #b9d9c5;background:white;color:#176b45;border-radius:20px;padding:8px 11px;font-size:12px;cursor:pointer}
+#s360-chat-widget .s360-quick button.primary{background:#176b45;color:#fff;border-color:#176b45}
+#s360-chat-widget .s360-compose{display:flex;gap:8px;padding:11px;border-top:1px solid #e1eae4;background:white}
+#s360-chat-widget input{min-width:0;flex:1;border:1px solid #d6e2da;border-radius:22px;padding:11px 13px;font:inherit;font-size:13px}
+#s360-chat-widget .s360-send{border:0;border-radius:22px;background:#176b45;color:white;padding:0 16px;font-weight:700;cursor:pointer}
+#s360-chat-widget .s360-foot{text-align:center;color:#77857c;font-size:10px;padding:0 8px 8px;background:white}
+@media(max-width:520px){#s360-chat-widget{right:14px;bottom:14px}#s360-chat-widget .s360-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}#s360-chat-widget.open .s360-fab{display:none}}
+</style>
+<div id="s360-chat-widget">
+ <section class="s360-panel" role="dialog" aria-label="Staff360 assistant" aria-modal="false">
+  <header class="s360-head"><div><strong>Staff360 Assistant</strong><small>Attendance help · English / Hinglish</small></div><button class="s360-close" type="button" aria-label="Close chat">×</button></header>
+  <div class="s360-messages" aria-live="polite"></div><div class="s360-quick"></div>
+  <form class="s360-compose"><input aria-label="Type your message" placeholder="Ask about Staff360…" autocomplete="off"><button class="s360-send" type="submit">Send</button></form>
+  <div class="s360-foot">Staff360 · by HisaabNow</div>
+ </section>
+ <button class="s360-fab" type="button" aria-label="Chat with Staff360 assistant">✦</button>
+</div>
+<script>
+(function(){
+ const root=document.getElementById('s360-chat-widget');if(!root)return;
+ const panel=root.querySelector('.s360-panel'),fab=root.querySelector('.s360-fab'),close=root.querySelector('.s360-close'),messages=root.querySelector('.s360-messages'),quick=root.querySelector('.s360-quick'),form=root.querySelector('form'),input=root.querySelector('input');
+ const WA='917838361200',ENDPOINT='https://us-central1-panshopmanager.cloudfunctions.net/saveChatLead';
+ let lead={phone:'',name:'',company:'',teamSize:'',intent:'general',plan:'',lang:'en'},step='';
+ const answers={
+  plans:'Staff360 has three plans:\n• Basic: Free for up to 2 staff. Owner or manager marks attendance.\n• Premium: ₹999/month for up to 10 staff. Staff self check-in/out using mobile OTP, GPS captured at punch time, shifts, weekly offs, leave requests and reports.\n• King PRO: ₹4,999/year. Adds AI attendance insights, anomaly and repeated-late-arrival patterns, draft salary estimates and scheduled WhatsApp attendance reports.',
+  features:'Staff360 helps manage daily staff attendance, employee check-in/check-out, shifts, weekly offs, leave requests and attendance reports. Premium supports employee self check-in/out through mobile OTP, with GPS captured only when they punch in or out.',
+  gps:'GPS is captured only at the time of check-in and check-out on eligible plans. Staff360 does not continuously track an employee’s location in the background.',
+  biometric:'No biometric machine, fingerprint, selfie or face recognition is required. Eligible paid plans use mobile OTP for employee self check-in/out.',
+  basic:'Basic is free for up to 2 staff. The owner or manager records attendance. It is a good way to start digitising a small team.',
+  premium:'Premium costs ₹999/month for up to 10 staff. It includes employee self check-in/out via mobile OTP, GPS at punch time, shifts, weekly offs, leave requests and reports.',
+  king:'King PRO costs ₹4,999/year. It includes Premium attendance workflows plus AI attendance insights, anomaly and repeated-late-arrival patterns, draft salary estimates and scheduled WhatsApp attendance reports.',
+  payroll:'Staff360 can prepare draft salary estimates on King PRO for owner review. It does not pay salaries or file statutory returns, and it is not a complete HRMS.',
+  enterprise:'Staff360 focuses on staff attendance and related workforce workflows. It is not a complete HRMS, payroll compliance or ERP suite. Contact the team to discuss your organisation’s requirements.'
+ };
+ function say(text,who='bot'){const el=document.createElement('div');el.className='s360-msg '+(who==='user'?'user':'');el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+ function choices(items){quick.innerHTML='';items.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item.label;b.className=item.primary?'primary':'';b.type='button';b.onclick=()=>{say(item.label,'user');quick.innerHTML='';item.action()};quick.appendChild(b)})}
+ function menu(){choices([{label:'Plans & pricing',primary:true,action:()=>answer('plans')},{label:'Features',action:()=>answer('features')},{label:'GPS & privacy',action:()=>answer('gps')},{label:'No biometric?',action:()=>answer('biometric')},{label:'Book a demo',action:()=>startLead('demo')},{label:'WhatsApp team',action:whatsapp}])}
+ function answer(key){lead.intent=key;say(answers[key]||'I can help with Staff360 plans, attendance features, GPS check-ins, privacy and demos.');choices([{label:'Book a demo',primary:true,action:()=>startLead('demo')},{label:'See plans',action:()=>answer('plans')},{label:'Main menu',action:menu}])}
+ function startLead(intent){lead.intent=intent;step='phone';say('Great. Share your 10-digit Indian mobile number and our team can follow up about Staff360.');input.placeholder='10-digit mobile number';input.focus();quick.innerHTML=''}
+ async function saveLead(){
+  const payload={phone:'+91'+lead.phone.replace(/\D/g,''),category:'staff360',categoryLabel:'Staff360 staff attendance',intent:lead.intent,lang:lead.lang,timing:'follow_up',name:lead.name,shopName:lead.company,city:'',teamSize:lead.teamSize,plan:lead.plan,chatSummary:'Staff360 website chatbot enquiry; intent='+lead.intent+'; plan='+lead.plan+'; team size='+lead.teamSize,source:'hisaabnow.com Staff360 chatbot',ts:new Date().toISOString(),userAgent:navigator.userAgent,referrer:document.referrer||'direct',status:'new'};
+  try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',mode:'cors',cache:'no-store'});if(!r.ok)throw new Error('Lead save failed '+r.status);say('Thank you! Your Staff360 enquiry has been submitted. You can also message our team on WhatsApp.');choices([{label:'WhatsApp Staff360 team',primary:true,action:whatsapp},{label:'Main menu',action:menu}])}
+  catch(e){say('I could not submit the enquiry just now. Please use WhatsApp and our team can help you.');choices([{label:'WhatsApp Staff360 team',primary:true,action:whatsapp}])}
+ }
+ function whatsapp(){const msg='Hi, I’m interested in Staff360 staff attendance software.\nEnquiry: '+lead.intent+'\nPlan: '+(lead.plan||'Not decided')+'\nTeam size: '+(lead.teamSize||'Not specified');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')}
+ function process(raw){
+  const t=raw.trim();if(!t)return;
+  say(t,'user');
+  if(step==='phone'){const d=t.replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(d)){say('Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.');return}lead.phone=d;step='name';say('What is your name?');input.placeholder='Your name';return}
+  if(step==='name'){lead.name=t.slice(0,100);step='company';say('What is your business or company name?');input.placeholder='Business / company name';return}
+  if(step==='company'){lead.company=t.slice(0,120);step='team';say('How many staff do you need to manage?');choices([{label:'1–2',action:()=>team('1-2')},{label:'3–10',action:()=>team('3-10')},{label:'11–50',action:()=>team('11-50')},{label:'50+',action:()=>team('50+')},{label:'Not sure',action:()=>team('Not sure')}]);input.placeholder='Or type team size';return}
+  if(step==='team'){team(t);return}
+  const q=t.toLowerCase();
+  if(/price|pricing|plan|kitna|cost|₹|rupee/.test(q))return answer('plans');
+  if(/gps|location|track/.test(q))return answer('gps');
+  if(/biometric|finger|face|selfie/.test(q))return answer('biometric');
+  if(/payroll|salary|salary slip|pf|esi/.test(q))return answer('payroll');
+  if(/feature|what does|what can|attendance|leave|shift|report/.test(q))return answer('features');
+  if(/basic|free/.test(q))return answer('basic');
+  if(/premium|999/.test(q))return answer('premium');
+  if(/king|pro|4999/.test(q))return answer('king');
+  if(/enterprise|large team|multi location/.test(q))return answer('enterprise');
+  if(/demo|call|contact|talk/.test(q))return startLead('demo');
+  say('I can help with Staff360 plans, attendance features, GPS check-ins, biometric-free attendance, payroll scope or a product demo. What would you like to know?');menu();
+ }
+ function team(v){lead.teamSize=v;step='';say('Which plan are you considering?');choices([{label:'Basic — Free',action:()=>plan('Basic')},{label:'Premium — ₹999/month',action:()=>plan('Premium')},{label:'King PRO — ₹4,999/year',action:()=>plan('King PRO')},{label:'Need help choosing',action:()=>plan('Need help choosing')}])}
+ function plan(v){lead.plan=v;step='';say('Thanks. Please share your mobile number so the Staff360 team can follow up.');step='phone';input.placeholder='10-digit mobile number';input.focus()}
+ form.addEventListener('submit',e=>{e.preventDefault();const v=input.value;input.value='';process(v)});
+ fab.addEventListener('click',()=>{root.classList.add('open');if(!messages.children.length){say('Hi! Welcome to Staff360 👋\nI can help you choose an attendance plan, understand GPS and privacy, or arrange a demo.');menu()}});
+ close.addEventListener('click',()=>root.classList.remove('open'));
+})();
+</script>
+
 </body>
 </html>
