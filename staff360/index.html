@@ -184,7 +184,7 @@
   say('I can help with Staff360 plans, attendance features, GPS check-ins, biometric-free attendance, payroll scope or a product demo. What would you like to know?');menu();
  }
  function team(v){lead.teamSize=v;step='';say('Which plan are you considering?');choices([{label:'Basic — Free',action:()=>plan('Basic')},{label:'Premium — ₹999/month',action:()=>plan('Premium')},{label:'King PRO — ₹4,999/year',action:()=>plan('King PRO')},{label:'Need help choosing',action:()=>plan('Need help choosing')}])}
- function plan(v){lead.plan=v;step='';say('Thanks. Please share your mobile number so the Staff360 team can follow up.');step='phone';input.placeholder='10-digit mobile number';input.focus()}
+ function plan(v){lead.plan=v;step='';say('Thanks. I’m submitting your Staff360 enquiry…');saveLead()}
  form.addEventListener('submit',e=>{e.preventDefault();const v=input.value;input.value='';process(v)});
  fab.addEventListener('click',()=>{root.classList.add('open');if(!messages.children.length){say('Hi! Welcome to Staff360 👋\nI can help you choose an attendance plan, understand GPS and privacy, or arrange a demo.');menu()}});
  close.addEventListener('click',()=>root.classList.remove('open'));
