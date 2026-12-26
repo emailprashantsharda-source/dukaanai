@@ -173,7 +173,7 @@
  };
  function say(text,who='bot'){const el=document.createElement('div');el.className='s360-msg '+(who==='user'?'user':'');el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
  function choices(items){quick.innerHTML='';items.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item.label;b.className=item.primary?'primary':'';b.type='button';b.onclick=()=>{say(item.label,'user');quick.innerHTML='';item.action()};quick.appendChild(b)})}
- function menu(){choices([{label:'Plans & pricing',primary:true,action:()=>answer('plans')},{label:'Features',action:()=>answer('features')},{label:'GPS & privacy',action:()=>answer('gps')},{label:'No biometric?',action:()=>answer('biometric')},{label:'Book a demo',action:()=>startLead('demo')},{label:'WhatsApp team',action:whatsapp}])}
+ function menu(){choices([{label:'Explore Staff360',primary:true,action:()=>answer('features')},{label:'See Plans & Pricing',action:()=>answer('plans')},{label:'Book a Demo',action:()=>startLead('demo')},{label:'GPS & Privacy',action:()=>answer('gps')},{label:'WhatsApp Team',action:whatsapp}])}
  function answer(key){lead.intent=key;say(answers[key]||'I can help with Staff360 plans, attendance features, GPS check-ins, privacy and demos.');choices([{label:'Book a demo',primary:true,action:()=>startLead('demo')},{label:'See plans',action:()=>answer('plans')},{label:'Main menu',action:menu}])}
  function startLead(intent){lead.intent=intent;step='phone';say('Great. Share your 10-digit Indian mobile number and our team can follow up about Staff360.');input.placeholder='10-digit mobile number';input.focus();quick.innerHTML=''}
  async function saveLead(){
@@ -205,7 +205,7 @@
  function team(v){lead.teamSize=v;step='';say('Which plan are you considering?');choices([{label:'Basic — Free',action:()=>plan('Basic')},{label:'Premium — ₹999/month',action:()=>plan('Premium')},{label:'King PRO — ₹4,999/year',action:()=>plan('King PRO')},{label:'Need help choosing',action:()=>plan('Need help choosing')}])}
  function plan(v){lead.plan=v;step='';say('Thanks. I’m submitting your Staff360 enquiry…');saveLead()}
  form.addEventListener('submit',e=>{e.preventDefault();const v=input.value;input.value='';process(v)});
- fab.addEventListener('click',()=>{root.classList.add('open');if(!messages.children.length){say('Hi! Welcome to Staff360 👋\nI can help you choose an attendance plan, understand GPS and privacy, or arrange a demo.');menu()}});
+ fab.addEventListener('click',()=>{root.classList.add('open');if(!messages.children.length){say('Welcome to Staff360! 👋\nMake staff attendance effortless.\n\nLet your employees check in from their phones while you manage attendance, GPS check-ins, shifts and leaves — all in one place.\n\nStart free with up to 2 staff.');menu()}});
  close.addEventListener('click',()=>root.classList.remove('open'));
 })();
 </script>
