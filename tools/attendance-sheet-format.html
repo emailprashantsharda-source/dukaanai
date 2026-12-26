@@ -347,6 +347,26 @@ body.attendance-page{font-size:16px;line-height:1.6}
 #s360-chat-widget.open .s360-fab{display:none!important}
 @media(max-width:520px){#s360-chat-widget{right:14px!important;bottom:14px!important}#s360-chat-widget .s360-panel{right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important}}
 
+
+/* HisaabNow homepage-matched assistant styling; keep the requested soft-green chat canvas */
+#s360-chat-widget{font-family:Inter,system-ui,-apple-system,sans-serif!important;color:#35251d!important}
+#s360-chat-widget .s360-fab{background:linear-gradient(135deg,#f4a340,#e77927)!important;color:#fff!important;box-shadow:0 8px 26px #8b4b1f44!important;position:relative!important}
+#s360-chat-widget .s360-fab:before{content:"";position:absolute;inset:-5px;border:2px solid #efa04b;border-radius:50%;opacity:.45;animation:s360pulse 2s infinite}
+@keyframes s360pulse{0%{transform:scale(.94);opacity:.55}70%,100%{transform:scale(1.18);opacity:0}}
+#s360-chat-widget .s360-head{background:linear-gradient(115deg,#35231b,#68432c)!important;color:#fff!important;padding:16px 18px!important;min-height:68px!important}
+#s360-chat-widget .s360-head strong{font-size:16px!important;font-weight:750!important}
+#s360-chat-widget .s360-head small{font-size:12px!important;opacity:.88!important}
+#s360-chat-widget .s360-close{color:#fff!important}
+#s360-chat-widget .s360-messages{background:radial-gradient(circle at 20% 10%,rgba(7,140,69,.07) 0%,transparent 42%),radial-gradient(circle at 80% 90%,rgba(7,140,69,.04) 0%,transparent 42%),#EAF7EE!important}
+#s360-chat-widget .s360-msg{font-size:15px!important;line-height:1.55!important;padding:12px 14px!important;color:#342820!important;background:#fff!important;border:1px solid #eee5dc!important}
+#s360-chat-widget .s360-msg.user{background:#fff3d9!important;border-color:#f3dfb8!important}
+#s360-chat-widget .s360-quick button{font-size:14px!important;border:1px solid #e8c58f!important;background:#fffaf2!important;color:#79502d!important;padding:9px 12px!important}
+#s360-chat-widget .s360-quick button.primary{background:#e99538!important;border-color:#e99538!important;color:#fff!important}
+#s360-chat-widget .s360-compose{border-top:1px solid #eee3d7!important}
+#s360-chat-widget input{font-size:15px!important}
+#s360-chat-widget .s360-send{background:#e99538!important;color:#fff!important;font-size:14px!important}
+#s360-chat-widget .s360-foot{font-size:11px!important}
+
 /* Mobile chat must fit the visible browser viewport, including Android browser chrome */
 @media(max-width:520px){
  #s360-chat-widget .s360-panel{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;border-radius:0!important;box-sizing:border-box!important;padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;overflow:hidden!important}
@@ -357,7 +377,7 @@ body.attendance-page{font-size:16px;line-height:1.6}
 </style>
 <div id="s360-chat-widget">
  <section class="s360-panel" role="dialog" aria-label="Staff360 assistant" aria-modal="false">
-  <header class="s360-head"><div><strong>Staff360 Assistant</strong><small>Attendance help · English / Hinglish</small></div><button class="s360-close" type="button" aria-label="Close chat">×</button></header>
+  <header class="s360-head"><div><strong>HisaabNow Assistant</strong><small>How can we help you today?</small></div><button class="s360-close" type="button" aria-label="Close chat">×</button></header>
   <div class="s360-messages" aria-live="polite"></div><div class="s360-quick"></div>
   <form class="s360-compose"><input aria-label="Type your message" placeholder="Ask about Staff360…" autocomplete="off"><button class="s360-send" type="submit">Send</button></form>
   <div class="s360-foot">Staff360 · by HisaabNow</div>
