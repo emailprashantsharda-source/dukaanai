@@ -1,4 +1,4 @@
-const CACHE_NAME = "staff360-shell-v1";
+const CACHE_NAME = "staff360-shell-v2";
 const APP_SHELL = [
   "/staff360/app/",
   "/staff360/app/index.html",
@@ -10,9 +10,15 @@ const APP_SHELL = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async cache => {
+      // Cache each asset independently: one missing optional asset must not
+      // prevent the service worker from installing and controlling the app.
+      await Promise.allSettled(APP_SHELL.map(async path => {
+        const response = await fetch(path, { cache: "reload" });
+        if (response.ok) await cache.put(path, response);
+      }));
+      await self.skipWaiting();
+    })
   );
 });
 
