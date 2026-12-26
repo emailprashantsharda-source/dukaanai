@@ -113,6 +113,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tools/tools.css">
 <script src="/hn-analytics.js" defer></script>
+
+<style>
+/* Staff360 conversion banners on the attendance-sheet acquisition page */
+.s360-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 30px;border-radius:18px;background:linear-gradient(110deg,#073b82 0%,#0755a4 55%,#063779 100%);color:#fff;box-shadow:0 8px 24px rgba(7,59,130,.12)}
+.s360-banner .s360-brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;font-size:22px;font-weight:800;letter-spacing:-.04em}
+.s360-banner .s360-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#fff;color:#0755a4;font-size:23px}
+.s360-banner .s360-copy{flex:1;min-width:0}
+.s360-banner h2{font-size:clamp(19px,2.4vw,25px);line-height:1.2;margin:0 0 6px;color:#fff}
+.s360-banner p{font-size:14px;line-height:1.5;margin:0;color:#e7f0ff}
+.s360-banner .s360-action{flex:0 0 auto;text-align:center}
+.s360-banner .s360-btn{display:inline-block;padding:12px 22px;border-radius:999px;background:#a5f45b;color:#103b12;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.s360-banner .s360-proof{font-size:11px;color:#e7f0ff;margin-top:7px;white-space:nowrap}
+.s360-banner.mid{margin:30px 0;background:linear-gradient(110deg,#effaf2,#e6f7ed);color:#102a1b;border:1px solid #ccebd6;box-shadow:none}
+.s360-banner.mid h2{color:#102a1b}.s360-banner.mid p{color:#435b4a}.s360-banner.mid .s360-mark{background:#087f43;color:#fff}
+.s360-banner.mid .s360-btn{background:#078c45;color:#fff}
+.s360-banner.bottom{margin:34px 0 14px}
+.s360-banner a:focus-visible{outline:3px solid #ffc043;outline-offset:4px}
+@media(max-width:700px){.s360-banner{align-items:flex-start;flex-direction:column;padding:22px;gap:14px}.s360-banner .s360-action{width:100%;text-align:left}.s360-banner .s360-btn{width:100%;text-align:center}.s360-banner .s360-proof{white-space:normal}.s360-banner .s360-brand{font-size:20px}}
+</style>
 </head>
 <body>
 <nav class="nav"><div class="wrap nav-inner">
@@ -124,6 +143,14 @@
 <main>
 <section class="hero"><div class="narrow"><div class="badge">Free · No signup · Works in Excel and Google Sheets</div><h1>Monthly Employee Attendance Sheet in Excel with Formula (Free Download)</h1><p>A ready monthly attendance sheet for shops, restaurants, salons and small offices: one row per employee, a column for each day, automatic totals, payable days and a salary sheet. Download it or print it as your attendance register.</p></div></section>
 <div class="narrow"><div class="cta" style="margin:20px 0 8px"><h2>Download the free attendance sheet (Excel)</h2><p>An .xlsx monthly staff attendance register for up to 25 employees. Type P, A, HD, L or WO for each day; present days, half-days, leave, week offs and payable days are counted for you. A second sheet turns payable days into salary. Works in Excel, Google Sheets and LibreOffice.</p><p><a class="btn" href="/tools/staff-attendance-sheet-excel.xlsx" download>Download attendance sheet (.xlsx)</a></p></div></div>
+
+<section class="narrow" aria-label="Staff360 free trial">
+<div class="s360-banner" style="margin:22px auto 30px">
+ <div class="s360-brand"><span class="s360-mark" aria-hidden="true">✓</span><span>Staff360<small style="display:block;font-size:10px;font-weight:500;letter-spacing:0">by HisaabNow</small></span></div>
+ <div class="s360-copy"><h2>Ready to move beyond Excel?</h2><p>Manage staff attendance digitally with GPS check-in, shifts, leave and monthly reports — all in one app.</p></div>
+ <div class="s360-action"><a class="s360-btn" href="/staff360/login/?utm_source=attendance_sheet_tool&amp;utm_medium=website_banner&amp;utm_campaign=staff360_free_trial&amp;utm_content=top">Start Free Trial →</a><div class="s360-proof">Explore Staff360 at no cost</div></div>
+</div>
+</section>
 <div class="narrow"><div class="content">
 <div class="callout"><p><strong>Quick answer:</strong> a monthly attendance sheet has one row for each employee and one column for each day of the month. Mark each day with a code: P (present), A (absent), HD (half-day), L (leave) or WO (week off). At the month end, add up each code. Payable days = present + paid leave + paid week offs + half-days × 0.5. The free Excel sheet above does these totals for you and carries them into a salary sheet.</p></div>
 <h2>Monthly attendance sheet format in Excel</h2>
@@ -167,6 +194,12 @@
 </div>
 <p><strong>Attendance % = days present ÷ working days × 100</strong>, with each half-day counted as 0.5.</p>
 
+
+<aside class="s360-banner mid" aria-label="Try Staff360 free">
+ <div class="s360-brand"><span class="s360-mark" aria-hidden="true">↗</span><span>Staff360</span></div>
+ <div class="s360-copy"><h2>Excel is a good start. Staff360 makes attendance easier.</h2><p>Let your team check in on mobile. Manage attendance, GPS check-ins, shifts and leave without maintaining a spreadsheet every day.</p></div>
+ <div class="s360-action"><a class="s360-btn" href="/staff360/login/?utm_source=attendance_sheet_tool&amp;utm_medium=website_banner&amp;utm_campaign=staff360_free_trial&amp;utm_content=middle">Try Staff360 Free →</a><div class="s360-proof">Start with a Free Trial</div></div>
+</aside>
 <h2>Salary sheet format from attendance</h2>
 <p>The second sheet in the download is a salary sheet: monthly salary, payable days, per-day rate, overtime and advances, and the net amount for each employee. The formula it uses:</p>
 <p><strong>Salary = monthly salary ÷ days in the month × payable days</strong>. Some businesses divide by 30 or 26 instead of the calendar days; pick one rule and use it every month. To try different rules, use the free <a href="/tools/salary-calculator">salary and overtime calculator</a>.</p>
@@ -174,7 +207,12 @@
 <h2>When an Excel sheet is not enough</h2>
 <p>A spreadsheet works for a few staff if one person fills it every day. Once you have shifts, late arrivals or staff in more than one place, <a href="/staff360/">Staff360, HisaabNow's staff attendance app</a>, keeps the same register on your phone, lets staff check in themselves with GPS, and keeps a history of every change. It never uses selfies, face scans or fingerprints.</p>
 </div>
-<aside class="cta"><h2>Stop counting ticks at month end</h2><p>Staff360 marks attendance in a tap and adds up the month for you.</p><p style="margin-top:12px;"><a class="btn" href="/staff360/login/?utm_source=website&amp;utm_medium=seo&amp;utm_campaign=tool-attsheet">Try Staff360 free</a></p></aside>
+
+<aside class="s360-banner bottom" aria-label="Start Staff360 free trial">
+ <div class="s360-copy"><h2>Ready to leave manual attendance behind?</h2><p>Take the next step from an Excel attendance sheet to digital staff attendance with Staff360 by HisaabNow.</p></div>
+ <div class="s360-brand"><span class="s360-mark" aria-hidden="true">✓</span><span>Staff360</span></div>
+ <div class="s360-action"><a class="s360-btn" href="/staff360/login/?utm_source=attendance_sheet_tool&amp;utm_medium=website_banner&amp;utm_campaign=staff360_free_trial&amp;utm_content=bottom">Start Free Trial →</a><div class="s360-proof">Staff attendance, made simpler</div></div>
+</aside>
 <p style="margin:14px 0 4px;font-weight:700;font-size:14px;">Also useful</p><div class="related"><a href="/tools/salary-calculator">Salary &amp; overtime calculator</a><a href="/staff360/attendance-register-app/">Attendance register app</a><a href="/staff360/attendance-management-system/">Attendance management system</a><a href="/staff360/pagarbook-alternative/">PagarBook alternative</a>
   <a href="/staff360/gps-attendance-app/">GPS attendance app</a>
   <a href="/staff360/without-biometric/">Staff attendance without biometrics</a></div>
