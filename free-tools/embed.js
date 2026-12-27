@@ -41,6 +41,9 @@ const extra = `
 .gstx details.card{margin:0}
 .gstx summary{padding:0}
 .gstx #pricing{padding:0 14px}
+.gstx .nav{position:static;z-index:auto;width:auto;backdrop-filter:none}
+.gstx .modal{z-index:1000}
+.gstx .toast{z-index:1001}
 .gstx .modal ul{padding-left:18px;margin:10px 0}
 @media (max-width:860px){.gstx .mob{position:sticky;margin:12px -14px -20px}.gstx .upbox{width:100%;justify-content:space-between}}
 `;
@@ -87,7 +90,7 @@ for (const [l, dir] of [[0, 'tools'], [1, 'hi/tools']]) {
     s = s.replace('<section class="faq">', () => `</div></div>\n${mark('pricing', '')}\n<div class="narrow"><div class="content"><section class="faq">`);
     s = s.replace('</body>', () => `${mark('foot', '')}\n</body>`);
     s = s.replace('</head>', () => `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst-embed.css?v=1">
+<link rel="stylesheet" href="/free-tools/gst-embed.css?v=2">
 <link rel="stylesheet" href="/free-tools/gst-page.css?v=1">
 </head>`);
   }
