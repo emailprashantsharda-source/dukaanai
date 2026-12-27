@@ -47,6 +47,7 @@ const S = {
   nInvoice: ['GST Invoice', 'GST बिल'], nList: ['My Invoices', 'मेरे बिल'],
   gstOff: ['GST is off because your GSTIN is blank.', 'GSTIN खाली है, इसलिए GST बंद है।'], addGstin: ['Add GSTIN', 'GSTIN जोड़ें'],
   done: ['saved and downloaded. Find it in My Invoices.', 'सेव और डाउनलोड हो गया। मेरे बिल में देखें।'], nPlan: ['Upgrade to Pro', 'Pro लें'],
+  draft: ['Save as draft', 'ड्राफ़्ट सेव करें'], draftSaved: ['Draft saved. Find it in My Invoices.', 'ड्राफ़्ट सेव हुआ। मेरे बिल में देखें।'],
   print: ['Print', 'प्रिंट'], createT: ['GST Invoice Generator', 'GST बिल बनाएं'], createS: ['Fill the details and preview in real time', 'जानकारी भरें, प्रीव्यू साथ-साथ देखें'],
   newInv: ['New', 'नया बिल'], save: ['Save Invoice', 'बिल सेव करें'], savedBtn: ['Saved ✓', 'सेव हो गया ✓'], saving: ['Saving…', 'सेव हो रहा है…'], pdf: ['Download PDF', 'PDF डाउनलोड'], wa: ['WhatsApp (Pro)', 'WhatsApp (Pro)'],
   prevBtn: ['Preview / Edit', 'प्रीव्यू / बदलें'],
@@ -194,12 +195,12 @@ function page(l, o = {}) {
           <label>${t('discType')}<select data-f="discType"><option value="pct">%</option><option value="amt">₹</option></select></label>
           ${input('notes', 'notes', 'maxlength="500"')}${input('terms', 'terms', 'maxlength="200"')}
         </div></details>
+        <div><button type="button" class="link" data-act="draft">${t('draft')}</button></div>
       </div>
       <div class="prev"><div class="paper" id="paper"></div></div>
     </div>
     <div class="mob"><button class="btn2" data-act="preview">${t('prevBtn')}</button><button class="btn2" data-act="save">${t('save')}</button><button class="btn" data-act="pdf">PDF</button><button class="btn2" data-act="print">${t('print')}</button><button class="btn2" data-act="share">WhatsApp</button></div>
   </div>
-  <div class="pad" id="history" hidden><div class="head"><h2>${t('nList')}</h2></div><div class="list" id="list"></div></div>
 </div>
 </div>
 
@@ -221,7 +222,73 @@ function page(l, o = {}) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-app.js?v=8"></script>
+<script src="/free-tools/gst-paper.js?v=1"></script>
+<script src="/free-tools/gst-app.js?v=9"></script>
+</body>
+</html>
+`;
+}
+
+
+// ── My Invoices (signed-in workspace, not for search engines) ────────────
+const W = {
+  wsTitle: ['My Invoices | HisaabNow', 'मेरे बिल | HisaabNow'], newInvoice: ['New invoice', 'नया बिल'], customers: ['Customers', 'ग्राहक'], reports: ['Reports', 'रिपोर्ट'], account: ['Account', 'अकाउंट'], invoices: ['Invoices', 'बिल'], invoicesWord: ['invoices', 'बिल'],
+  wsLoginT: ['Verify your mobile to see your invoices', 'अपने बिल देखने के लिए मोबाइल वेरिफ़ाई करें'],
+  pd_today: ['Today', 'आज'], pd_week: ['Week', 'हफ़्ता'], pd_month: ['This month', 'इस महीने'], pd_lastmonth: ['Last month', 'पिछले महीने'], pd_custom: ['Custom', 'तारीख चुनें'], from: ['From', 'कब से'], to: ['To', 'कब तक'],
+  billed: ['Billed', 'बिल की रकम'], received: ['Received', 'मिला'], outstanding: ['Outstanding', 'बाकी'], gstSales: ['GST on sales', 'बिक्री पर GST'],
+  search: ['Search number, customer or GSTIN', 'नंबर, ग्राहक या GSTIN खोजें'],
+  st_all: ['All', 'सभी'], st_unpaid: ['Unpaid', 'बाकी'], st_partial: ['Part paid', 'कुछ मिला'], st_overdue: ['Overdue', 'तारीख निकल गई'], st_paid: ['Paid', 'मिल गया'], st_draft: ['Draft', 'ड्राफ़्ट'], st_cancelled: ['Cancelled', 'रद्द'],
+  col_inv: ['Invoice', 'बिल'], col_cust: ['Customer', 'ग्राहक'], col_date: ['Date', 'तारीख'], col_amt: ['Amount', 'रकम'], col_recd: ['Received', 'मिला'], col_bal: ['Balance', 'बाकी'], col_status: ['Status', 'स्थिति'],
+  noMatch: ['No invoices for this period or search.', 'इस अवधि या खोज में कोई बिल नहीं।'], latestOnly: ['Showing your latest 500 invoices. Reports cover all of them.', 'आपके नए 500 बिल दिख रहे हैं। रिपोर्ट में सभी शामिल हैं।'],
+  payHint: ['Record payments received with Pro.', 'Pro में मिली रकम दर्ज करें।'],
+  back: ['Back', 'वापस'], invAmount: ['Invoice amount', 'बिल की रकम'], credited: ['Credit notes', 'क्रेडिट नोट'], balance: ['Balance', 'बाकी'], refund: ['To refund', 'लौटाना है'],
+  recordPay: ['Record payment', 'पेमेंट दर्ज करें'], payDate: ['Date', 'तारीख'], payRef: ['Reference (optional)', 'रेफ़रेंस (वैकल्पिक)'], savePay: ['Save payment', 'पेमेंट सेव करें'], paySaved: ['Payment saved.', 'पेमेंट सेव हो गया।'], badAmount: ['Enter an amount up to the balance.', 'बाकी रकम तक की राशि लिखें।'],
+  m_cash: ['Cash', 'नकद'], m_upi: ['UPI', 'UPI'], m_bank: ['Bank', 'बैंक'], m_card: ['Card', 'कार्ड'], m_other: ['Other', 'अन्य'],
+  payPro: ['Record part and full payments and see what is still due.', 'पूरा या कुछ पेमेंट दर्ज करें और बाकी रकम देखें।'],
+  editDraft: ['Edit draft', 'ड्राफ़्ट बदलें'], deleteDraft: ['Delete draft', 'ड्राफ़्ट हटाएं'], askDelete: ['Delete this draft? This cannot be undone.', 'यह ड्राफ़्ट हटाएं? यह वापस नहीं आएगा।'],
+  cancelInv: ['Cancel invoice', 'बिल रद्द करें'], askCancel: ['Cancel {n}? It stays in your history as cancelled. This cannot be undone.', '{n} रद्द करें? यह इतिहास में रद्द दिखेगा। इसे वापस नहीं कर सकते।'], cancelled: ['Invoice cancelled.', 'बिल रद्द हो गया।'],
+  creditNote: ['Credit note', 'क्रेडिट नोट'], creditFor: ['Credit note for', 'क्रेडिट नोट:'], cnNumber: ['The credit note number is given when you issue it.', 'क्रेडिट नोट नंबर जारी करने पर मिलेगा।'], reason: ['Reason', 'कारण'], r_return: ['Goods returned', 'सामान वापस आया'], r_order: ['Order cancelled', 'ऑर्डर रद्द'], r_other: ['Other', 'अन्य'],
+  comingBack: ['What is coming back?', 'क्या वापस आ रहा है?'], sold: ['Sold', 'बेचा'], leftQty: ['left', 'बचा'], returnQty: ['Return qty', 'वापसी मात्रा'], creditTotal: ['Credit total', 'कुल क्रेडिट'], newBalance: ['New balance', 'नया बाकी'], issueCn: ['Issue credit note', 'क्रेडिट नोट जारी करें'], issued: ['issued.', 'जारी हुआ।'], chooseQty: ['Enter the quantity coming back.', 'वापस आने वाली मात्रा लिखें।'], askCredit: ['Issue a credit note of {a}? This cannot be undone.', '{a} का क्रेडिट नोट जारी करें? इसे वापस नहीं कर सकते।'], cnKeep: ['The original invoice is not changed. Both stay in history with date and time.', 'मूल बिल नहीं बदलता। दोनों तारीख और समय के साथ इतिहास में रहते हैं।'], against: ['Against', 'बिल'],
+  taxableSales: ['Taxable sales', 'टैक्स योग्य बिक्री'], download: ['Download (CSV, opens in Excel)', 'डाउनलोड (CSV, Excel में खुलता है)'], pickDates: ['Choose both dates.', 'दोनों तारीख चुनें।'],
+  rp_sales: ['Sales register', 'बिक्री रजिस्टर'], rp_monthly: ['Monthly GST summary', 'महीनेवार GST सारांश'], rp_hsn: ['HSN / SAC summary', 'HSN / SAC सारांश'], rp_customers: ['Customer-wise sales', 'ग्राहकवार बिक्री'], rp_credits: ['Credit notes', 'क्रेडिट नोट'],
+  repPro: ['GST summaries and CSV downloads for your accountant.', 'अपने अकाउंटेंट के लिए GST सारांश और CSV डाउनलोड।'],
+  disclaimer: ['Management reports only. Check with your accountant before GST filing. HisaabNow does not file returns.', 'सिर्फ़ आपके हिसाब के लिए। GST भरने से पहले अकाउंटेंट से जांच लें। HisaabNow रिटर्न नहीं भरता।'],
+  plan: ['Plan', 'प्लान'], till: ['till', 'तक'], sharePro: ['WhatsApp sharing is a Pro feature.', 'WhatsApp पर भेजना Pro में है।'],
+  loadFail: ['Could not load your invoices. Check your internet and try again.', 'बिल लोड नहीं हुए। इंटरनेट जांचकर दोबारा करें।'], retry: ['Try again', 'दोबारा करें'], actFail: ['Not saved: could not reach the server. Please try again.', 'सेव नहीं हुआ: सर्वर से जुड़ नहीं पाए। दोबारा कोशिश करें।'],
+};
+function listPage(l) {
+  const all = { ...S, ...require('./invoice').s, ...W };
+  const t = (k) => all[k][l];
+  const js = Object.fromEntries(Object.keys(all).map((k) => [k, all[k][l]]));
+  const pre = l ? '/hi' : '';
+  return `<!doctype html>
+<html lang="${l ? 'hi-IN' : 'en-IN'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${t('wsTitle')}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/free-tools/gst.css?v=7">
+<link rel="stylesheet" href="/free-tools/my-invoices.css?v=1">
+<script src="/hn-analytics.js" defer></script>
+</head>
+<body>
+<header class="mi-top"><a class="logo" href="${pre}/free-tools/invoice-generator"><i>H</i>HisaabNow</a><div class="right"><a class="link" href="${l ? '' : '/hi'}/free-tools/my-invoices">${l ? 'English' : 'हिंदी'}</a><span id="plan"></span></div></header>
+<nav class="tabs">${['invoices', 'customers', 'reports', 'account'].map((k, i) => `<button type="button" data-tab="${k}"${i ? '' : ' class="on"'}>${t(k)}</button>`).join('')}</nav>
+<main id="view"></main>
+<div class="modal" id="login" hidden><div class="card">
+  <b>${t('wsLoginT')}</b><p class="muted">${t('otpNote')}</p>
+  <div id="otpStep1"><label>${t('mobileL')}<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><p><button class="btn" id="sendOtp" data-act="send">${t('sendOtp')}</button></p></div>
+  <div id="otpStep2" hidden><label>${t('otpL')}<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><p><button class="btn" id="verifyOtp" data-act="verify">${t('verify')}</button></p></div>
+  <div class="err" id="otpErr" role="alert"></div><div id="recaptcha"></div>
+  <a class="link" href="${pre}/free-tools/invoice-generator">${t('close')}</a>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
+<script src="/free-tools/gst-core.js"></script>
+<script src="/free-tools/gst-paper.js?v=1"></script>
+<script src="/free-tools/my-invoices.js?v=1"></script>
 </body>
 </html>
 `;
@@ -248,5 +315,8 @@ for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
 const invoice = require('./invoice');
 for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
   fs.writeFileSync(path.join(root, dir, 'invoice-generator.html'), page(l, invoice));
+}
+for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
+  fs.writeFileSync(path.join(root, dir, 'my-invoices.html'), listPage(l));
 }
 module.exports = { page };

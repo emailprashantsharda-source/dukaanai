@@ -3,22 +3,18 @@
 (function () {
   'use strict';
   var C = window.GSTCore, T = window.HN_T || {};
-  var CONFIG = { apiKey: 'AIzaSyB8v9gYxCg4qBfLl2J08D9TeUVygKVAqC8', authDomain: 'panshopmanager.firebaseapp.com', projectId: 'panshopmanager',
-    appId: '1:448042777087:web:9b4c4a0bd4dbc425bccfca', messagingSenderId: '448042777087' };
-  var APPCHECK_KEY = '6LfZQcYsAAAAAL9TGObuIHv-SllzTi_aHkmNdlnH';
-  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  var DRAFT = 'hn_gst_draft', SELLER = 'hn_gst_seller', LOGO = 'hn_gst_logo';
+  var CONFIG = window.GSTPaper.CONFIG, APPCHECK_KEY = window.GSTPaper.APPCHECK_KEY, SDK = window.GSTPaper.SDK;
+  var HANDOFF = 'hn_gst_handoff', DRAFTID = 'hn_gst_draftid', DRAFT = 'hn_gst_draft', SELLER = 'hn_gst_seller', LOGO = 'hn_gst_logo';
 
   var $ = function (id) { return document.getElementById(id); };
   function t(k) { return T[k] || k; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function inr(n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  var esc = window.GSTPaper.esc, inr = window.GSTPaper.inr;
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function today() { var d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); }
   function toast(msg) { var el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { el.hidden = true; }, 5000); }
 
   var pendingMobile = '', PROMPTED = 'hn_gst_saveprompt';
-  var state = { user: null, pro: false, used: null, saved: false, invoices: [] };
+  var state = { user: null, pro: false, used: null, saved: false };
   function blankItem() { return { desc: '', hsn: '', qty: '1', unit: '', price: '', gst: 18, disc: '' }; }
   function blank() {
     var seller = store(SELLER) || { name: '', phone: '', address: '', gstin: '', state: '', upi: '' };
@@ -28,6 +24,13 @@
   var inv = blank();
   var draft = store(DRAFT);
   if (draft && draft.seller && draft.buyer && draft.items) inv = draft;
+  // My Invoices sends an invoice here to copy it, or to finish a draft.
+  var draftId = store(DRAFTID) || '';
+  var handoff = store(HANDOFF);
+  if (handoff && handoff.inv && handoff.inv.seller && handoff.inv.buyer && handoff.inv.items) {
+    inv = handoff.inv; draftId = handoff.draftId || ''; inv.number = ''; if (!draftId) { inv.date = today(); inv.due = ''; }
+    store(HANDOFF, null); store(DRAFTID, draftId); store(DRAFT, inv);
+  }
 
   // ── form ────────────────────────────────────────────────────────────────
   function get(path) { return path.split('.').reduce(function (o, k) { return o[k]; }, inv); }
@@ -56,40 +59,9 @@
   }
 
   // ── preview ─────────────────────────────────────────────────────────────
-  function paid() { return state.pro; }
-  function paperHtml(data, forFile) {
-    var r = C.compute(data), s = data.seller, b = data.buyer;
-    var logo = paid() ? store(LOGO) : null;
-    var rows = r.lines.map(function (l, i) {
-      return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.desc) + (l.hsn ? '<br><small>HSN/SAC ' + esc(l.hsn) + '</small>' : '') + '</td><td class="r">' + l.qty + ' ' + esc(l.unit) + '</td><td class="r">' + inr(l.price) + '</td>' +
-        (r.registered ? '<td class="r">' + l.rate + '%</td>' : '') + '<td class="r">' + inr(l.total) + '</td></tr>';
-    }).join('');
-    function line(label, v, cls) { return '<div class="' + (cls || '') + '"><span>' + esc(label) + '</span><span>' + inr(v) + '</span></div>'; }
-    function who(p) { return esc(p.address) + (p.phone ? '<br>' + esc(t('phone')) + ': ' + esc(p.phone) : '') + (p.gstin ? '<br>GSTIN: ' + esc(p.gstin.toUpperCase()) : ''); }
-    return (forFile && !state.user ? '<div class="wm">HisaabNow</div>' : '') +
-      '<div class="two"><div>' + (logo ? '<img class="logoimg" alt="" src="' + logo + '">' : '') + '<h4>' + esc(s.name || t('yourBusiness')) + '</h4>' + who(s) + '</div><div class="r"><h4>' + esc(r.title === 'Bill' && T.billTitle || r.title) + '</h4>' +
-      '# ' + esc(data.number || 'INV-000001') + '<br>' + esc(data.date) + (data.due ? '<br>' + esc(t('due')) + ': ' + esc(data.due) : '') + '</div></div>' +
-      '<div class="two"><div><b>' + esc(t('billTo')) + '</b><br>' + esc(b.name || t('cashCustomer')) + '<br>' + who(b) + '</div>' +
-      (r.registered && C.STATES[data.pos] ? '<div class="r"><b>' + esc(t('pos')) + '</b><br>' + data.pos + ' – ' + C.STATES[data.pos] + '</div>' : '') + '</div>' +
-      '<table><thead><tr><th>#</th><th>' + esc(t('item')) + '</th><th class="r">' + esc(t('qty')) + '</th><th class="r">' + esc(t('price')) + '</th>' + (r.registered ? '<th class="r">GST</th>' : '') + '<th class="r">' + esc(t('amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="tot">' + (r.discount ? line(t('discount'), r.discount) : '') + (r.registered ? line(t('taxable'), r.taxable) + (r.inter ? line('IGST', r.igst) : line('CGST', r.cgst) + line('SGST', r.sgst)) : '') +
-      (r.roundOff ? line(t('roundOff'), r.roundOff) : '') + line(t('total'), r.grand, 'g') + '</div>' +
-      '<p>' + esc(C.amountInWords(r.grand)) + '</p>' + (r.registered ? '<p>' + esc(t('reverse')) + '</p>' : '') + (data.notes ? '<p><b>' + esc(t('notes')) + ':</b> ' + esc(data.notes) + '</p>' : '') + (data.terms ? '<p><b>' + esc(t('terms')) + ':</b> ' + esc(data.terms) + '</p>' : '') +
-      (s.upi && r.grand ? '<div class="two"><div class="qr" data-upi="upi://pay?pa=' + encodeURIComponent(s.upi) + '&pn=' + encodeURIComponent(s.name) + '&am=' + r.grand + '&cu=INR"></div><div class="r">UPI: ' + esc(s.upi) + '</div></div>' : '') +
-      '<div class="sign">' + esc(t('signFor')) + ' ' + esc(s.name || t('yourBusiness')) + '<div>' + esc(t('signatory')) + '</div></div>' +
-      (paid() ? '' : '<div class="brand">Made with HisaabNow · hisaabnow.com</div>');
-  }
-  var scripts = {};
-  function load(src) {
-    scripts[src] = scripts[src] || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { delete scripts[src]; no(new Error('load')); }; document.head.appendChild(s); });
-    return scripts[src];
-  }
-  function drawQr(root) {
-    var el = root.querySelector('[data-upi]'); if (!el) return Promise.resolve();
-    return load('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(function () {
-      el.innerHTML = ''; new window.QRCode(el, { text: el.getAttribute('data-upi'), width: 192, height: 192 });
-    }).catch(function () {});
-  }
+  var P = window.GSTPaper;
+  var drawQr = P.drawQr;
+  function paperHtml(data, forFile) { return P.html(data, { forFile: forFile, pro: state.pro, loggedIn: !!state.user }); }
   var qrTimer;
   function preview() {
     var r = C.compute(inv);
@@ -133,21 +105,7 @@
     if (msg) { toast(msg); document.body.classList.remove('showprev'); }
     return !msg;
   }
-  function makePdf() {
-    var box = document.createElement('div');
-    box.className = 'paper';
-    box.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;border:0;border-radius:0;padding:36px;font-size:13px';
-    box.innerHTML = paperHtml(inv, true);
-    document.body.appendChild(box);
-    return Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'), load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), drawQr(box)])
-      .then(function () { return window.html2canvas(box, { scale: 2, windowWidth: 1200, backgroundColor: '#ffffff' }); })
-      .then(function (canvas) {
-        var pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' }), W = 595.28, H = 841.89;
-        var h = canvas.height * W / canvas.width, img = canvas.toDataURL('image/jpeg', 0.92);
-        for (var y = 0; y < h - 2; y += H) { if (y) pdf.addPage(); pdf.addImage(img, 'JPEG', 0, -y, W, h); }
-        return pdf;
-      }).finally(function () { box.remove(); });
-  }
+  function makePdf() { return P.pdf(inv, { pro: state.pro, loggedIn: !!state.user }); }
   // Print only the invoice: a full-width copy is shown to the printer and everything else is hidden.
   function printInvoice() {
     if (!ready()) return;
@@ -224,7 +182,7 @@
       return new Promise(function (ok) {
         m[1].onAuthStateChanged(auth, function (u) {
           state.user = u && u.phoneNumber ? u : null;
-          if (!state.user) { state.pro = false; state.used = null; state.invoices = []; }
+          if (!state.user) { state.pro = false; state.used = null; }
           paintPlan(); preview();
           ok({ auth: auth, sdk: m[1], call: function (name, data) { return m[2].httpsCallable(fns, name)(data).then(function (r) { return r.data; }); } });
         });
@@ -268,21 +226,29 @@
 
   // ── save, history, plans ────────────────────────────────────────────────
   function refresh(f) {
-    return f.call('ftListInvoices').then(function (d) { state.pro = d.pro; state.used = d.used; state.limit = d.limit; state.invoices = d.invoices; paintPlan(); preview(); renderList(); });
+    return f.call('ftListInvoices').then(function (d) { state.pro = d.pro; state.used = d.used; state.limit = d.limit; paintPlan(); preview(); });
   }
   function save() {
     if (!ready() || state.saved) return;
     needLogin(function (f) {
       setSaving(true);
-      return f.call('ftSaveInvoice', { invoice: inv }).then(function (d) {
+      return f.call('ftSaveInvoice', { invoice: inv, draftId: draftId }).then(function (d) {
         inv.number = d.number; document.querySelector('[data-f="number"]').value = d.number;
-        state.saved = true; state.used = d.used; state.limit = d.limit; state.pro = d.pro; store(DRAFT, inv); preview();
+        state.saved = true; draftId = ''; store(DRAFTID, ''); state.used = d.used; state.limit = d.limit; state.pro = d.pro; store(DRAFT, inv); preview();
         toast(t('saved') + ' ' + d.number);
         // The server numbers invoices; if it differs from the PDF already downloaded, keep the form open.
         if (state.downloaded && d.number !== state.pdfNumber) { state.downloaded = false; toast(t('saved') + ' ' + d.number + '. ' + t('spAgain')); showSaved(d.number, true); return; }
         state.fresh = true; clearIfDone(); showSaved(d.number);
       }).catch(function (e) { if (String(e.code).indexOf('resource-exhausted') >= 0) openPlans(); toast(why(e)); })
         .finally(function () { setSaving(false); });
+    });
+  }
+  function saveDraft() {
+    if (state.saved) return;
+    if (!inv.seller.name.trim()) return toast(t('needName'));
+    needLogin(function (f) {
+      return f.call('ftSaveDraft', { id: draftId, invoice: inv }).then(function (d) { draftId = d.id; store(DRAFTID, d.id); toast(t('draftSaved')); })
+        .catch(function (e) { toast(why(e)); });
     });
   }
   function setSaving(on) { state.saving = on; paintPlan(); }
@@ -296,18 +262,9 @@
     $('logoRow').hidden = !state.pro;
     if ($('logoLock')) $('logoLock').hidden = state.pro;
   }
-  function renderList() {
-    $('list').innerHTML = state.invoices.length ? state.invoices.map(function (v, i) {
-      return '<div class="card inv"><div><b>' + esc(v.number) + '</b> · ' + esc(v.inv.buyer.name || t('cashCustomer')) + '<div class="muted">' + esc(v.inv.date) + '</div></div><b>' + inr(v.grand) + '</b>' +
-        '<div class="row"><button class="btn2" data-open="' + i + '">' + esc(t('open')) + '</button><button class="btn2" data-copy="' + i + '">' + esc(t('duplicate')) + '</button></div></div>';
-    }).join('') : '<p class="muted">' + esc(t('noInvoices')) + '</p>';
-  }
-  function view(name) {
-    $('editor').hidden = name !== 'editor'; $('history').hidden = name !== 'history';
-    document.querySelectorAll('.nav[data-view]').forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-view') === name); });
-    document.body.classList.remove('showprev');
-  }
-  function openHistory() { needLogin(function (f) { view('history'); $('list').textContent = t('loading'); return refresh(f).catch(function (e) { $('list').textContent = why(e); }); }); }
+  var LIST = (/^\/hi\//.test(location.pathname) ? '/hi' : '') + '/free-tools/my-invoices';
+  function view() { $('editor').hidden = false; document.body.classList.remove('showprev'); }
+  function openHistory() { location.href = LIST; }
   function openPlans() { hidePrompt(); $('plansModal').hidden = false; }
   function buy(cycle) {
     $('plansModal').hidden = true;
@@ -321,7 +278,7 @@
     });
   }
   function start(data) {
-    hidePrompt(); inv = data; state.saved = false; state.fresh = false; state.downloaded = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view('editor'); toTop();
+    hidePrompt(); inv = data; draftId = ''; store(DRAFTID, ''); state.saved = false; state.fresh = false; state.downloaded = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view(); toTop();
   }
   var embedded = !$('landing');
   function toTop() { if (embedded) $('app').scrollIntoView(); else window.scrollTo(0, 0); }
@@ -341,19 +298,18 @@
     var rd = new FileReader(); rd.onload = function () { store(LOGO, rd.result); preview(); }; rd.readAsDataURL(file);
   });
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-act],[data-del],[data-open],[data-copy],[data-view]'); if (!el) return;
+    var el = e.target.closest('[data-act],[data-del],[data-view]'); if (!el) return;
     var a = el.getAttribute('data-act');
     if (el.hasAttribute('data-del')) { inv.items.splice(el.getAttribute('data-del'), 1); if (!inv.items.length) inv.items.push(blankItem()); renderItems(); return changed(); }
-    if (el.hasAttribute('data-open')) { var v = state.invoices[el.getAttribute('data-open')]; start(JSON.parse(JSON.stringify(v.inv))); state.saved = true; return paintPlan(); }
-    if (el.hasAttribute('data-copy')) { var c = JSON.parse(JSON.stringify(state.invoices[el.getAttribute('data-copy')].inv)); c.number = ''; c.date = today(); return start(c); }
     if (el.getAttribute('data-view') === 'history') return openHistory();
-    if (el.getAttribute('data-view') === 'editor') return view('editor');
+    if (el.getAttribute('data-view') === 'editor') return view();
     if (a === 'create') { e.preventDefault(); openApp(true); history.replaceState(null, '', '#create'); }
-    else if (a === 'login') { e.preventDefault(); openApp(true); openHistory(); }
+    else if (a === 'login') { e.preventDefault(); openHistory(); }
     else if (a === 'gstin') { var g = document.querySelector('[data-f="seller.gstin"]'); g.closest('details').open = true; g.scrollIntoView({ block: 'center' }); g.focus(); }
     else if (a === 'add') { inv.items.push(blankItem()); renderItems(); changed(); }
     else if (a === 'new') start(blank());
     else if (a === 'save') save();
+    else if (a === 'draft') saveDraft();
     else if (a === 'pdf') download();
     else if (a === 'share') share();
     else if (a === 'print') printInvoice();
@@ -367,12 +323,12 @@
     else if (a === 'sv-next') { hidePrompt(); if (state.saved) download(); }
     else if (a === 'verify') verifyOtp();
     else if (a === 'close') { $('login').hidden = true; $('plansModal').hidden = true; }
-    else if (a === 'logout') firebase().then(function (f) { f.sdk.signOut(f.auth); view('editor'); });
+    else if (a === 'logout') firebase().then(function (f) { f.sdk.signOut(f.auth); view(); });
   });
 
   fill(); preview(); paintPlan();
   if (window.innerWidth <= 860) document.querySelectorAll('.form details').forEach(function (d, i) { d.open = i !== 3; });
   var payu = new URLSearchParams(location.search).get('payu');
-  if (location.hash === '#create' || payu) openApp(false);
+  if (location.hash === '#create' || payu || handoff) openApp(!!handoff);
   if (payu) toast(t('pay_' + (/^(success|failed|pending)$/.test(payu) ? payu : 'failed')));
 })();
