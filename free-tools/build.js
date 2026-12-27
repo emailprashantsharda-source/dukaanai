@@ -233,7 +233,7 @@ ${APP(l)}
 <script src="/free-tools/gst-core.js"></script>
 <script src="/free-tools/gst-paper.js?v=2"></script>
 <script src="/free-tools/pwa.js?v=3"></script>
-<script src="/free-tools/gst-app.js?v=12"></script>
+<script src="/free-tools/gst-app.js?v=13"></script>
 </body>
 </html>
 `;
@@ -306,7 +306,7 @@ ${APP(l)}
 <script src="/free-tools/gst-core.js"></script>
 <script src="/free-tools/gst-paper.js?v=2"></script>
 <script src="/free-tools/pwa.js?v=3"></script>
-<script src="/free-tools/my-invoices.js?v=4"></script>
+<script src="/free-tools/my-invoices.js?v=5"></script>
 </body>
 </html>
 `;
