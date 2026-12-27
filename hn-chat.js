@@ -1273,7 +1273,8 @@ async function showResource() {
 }
 
 function setupTeaser() {
-  if (!ARTICLE_MODE) return;
+  // Pages that show their own offer opt out, so the pop-up does not cover it.
+  if (!ARTICLE_MODE || document.body.hasAttribute('data-no-teaser')) return;
   var seenKey = 'hn_teaser_' + CTX.key;
   try { if (sessionStorage.getItem(seenKey)) return; } catch (e) {}
   var shown = false;
