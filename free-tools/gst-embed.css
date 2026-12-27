@@ -142,5 +142,8 @@ body.showprev .gstx .form{display:none}
 .gstx details.card{margin:0}
 .gstx summary{padding:0}
 .gstx #pricing{padding:0 14px}
+.gstx .nav{position:static;z-index:auto;width:auto;backdrop-filter:none}
+.gstx .modal{z-index:1000}
+.gstx .toast{z-index:1001}
 .gstx .modal ul{padding-left:18px;margin:10px 0}
 @media (max-width:860px){.gstx .mob{position:sticky;margin:12px -14px -20px}.gstx .upbox{width:100%;justify-content:space-between}}
