@@ -40,7 +40,9 @@ const S = {
   q2: ['I do not have a GSTIN. Can I use it?', 'मेरे पास GSTIN नहीं है, क्या इस्तेमाल कर सकते हैं?'], a2: ['Yes. Leave GSTIN blank: no tax is added and the document is titled Bill.', 'हाँ। GSTIN खाली छोड़ें: टैक्स नहीं जुड़ेगा और दस्तावेज़ पर Bill लिखा होगा।'],
   q3: ['Does this file my GST return?', 'क्या इससे GST रिटर्न भरता है?'], a3: ['No. It makes invoices only and is not connected to the GST portal.', 'नहीं। यह सिर्फ़ बिल बनाता है, GST पोर्टल से जुड़ा नहीं है।'],
   guide: ['Read the GST invoice format guide', 'GST बिल फ़ॉर्मेट गाइड पढ़ें'],
-  nInvoice: ['GST Invoice', 'GST बिल'], nList: ['Invoices', 'मेरे बिल'], nPlan: ['Upgrade to Pro', 'Pro लें'],
+  nInvoice: ['GST Invoice', 'GST बिल'], nList: ['My Invoices', 'मेरे बिल'],
+  gstOff: ['GST is off because your GSTIN is blank.', 'GSTIN खाली है, इसलिए GST बंद है।'], addGstin: ['Add GSTIN', 'GSTIN जोड़ें'],
+  done: ['saved and downloaded. Find it in My Invoices.', 'सेव और डाउनलोड हो गया। मेरे बिल में देखें।'], nPlan: ['Upgrade to Pro', 'Pro लें'],
   createT: ['Create GST Invoice', 'GST बिल बनाएं'], createS: ['Fill the details and preview in real time', 'जानकारी भरें, प्रीव्यू साथ-साथ देखें'],
   newInv: ['New', 'नया बिल'], save: ['Save Invoice', 'बिल सेव करें'], savedBtn: ['Saved ✓', 'सेव हो गया ✓'], saving: ['Saving…', 'सेव हो रहा है…'], pdf: ['Download PDF', 'PDF डाउनलोड'], wa: ['WhatsApp (Pro)', 'WhatsApp (Pro)'],
   prevBtn: ['Preview / Edit', 'प्रीव्यू / बदलें'],
@@ -93,7 +95,7 @@ function page(l) {
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css">
+<link rel="stylesheet" href="/free-tools/gst.css?v=3">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/hn-analytics.js" defer></script>
 </head>
@@ -103,7 +105,7 @@ function page(l) {
 <header class="wrap top">
   <a class="logo" href="${pre}/"><i>H</i>HisaabNow</a>
   <nav><a href="${pre}/tools/">${t('tools')}</a><a href="#pricing">${t('pricing')}</a><a href="${pre}/blog/">${t('blog')}</a><a href="${hi ? BASE + SLUG : BASE + '/hi' + SLUG}">${hi ? 'English' : 'हिंदी'}</a></nav>
-  <div class="acts"><button class="btn2" data-act="login">${t('login')}</button><button class="btn" data-act="create">${t('start')}</button></div>
+  <div class="acts"><button class="btn2" data-act="login">${t('nList')}</button><button class="btn" data-act="create">${t('start')}</button></div>
 </header>
 <main>
 <section class="wrap hero">
@@ -161,7 +163,7 @@ function page(l) {
         <details class="card" open><summary>${t('cust_d')}</summary><div class="f">
           ${input('buyer.name', 'cname', 'maxlength="120"')}${input('buyer.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('buyer.gstin', 'cgstin', 'maxlength="15"')}${stateSel('buyer.state', 'stateL')}${input('buyer.address', 'address', 'maxlength="300"')}
         </div><div class="err" id="err-buyer"></div></details>
-        <details class="card" open><summary>${t('items_d')}</summary><div id="items"></div><button type="button" class="link" data-act="add">${t('add')}</button>
+        <details class="card" open><summary>${t('items_d')}</summary><div class="err" id="gstOff" hidden>${t('gstOff')} <button type="button" class="link" data-act="gstin">${t('addGstin')}</button></div><div id="items"></div><button type="button" class="link" data-act="add">${t('add')}</button>
           <div><label class="muted"><input type="checkbox" data-f="inclusive">${t('incl')}</label></div></details>
         <details class="card" open><summary>${t('inv_d')}</summary><div class="f">
           ${input('number', 'number', 'maxlength="16"')}${input('date', 'date', 'type="date"')}${input('due', 'due', 'type="date"')}${stateSel('pos', 'pos')}${input('disc', 'discL', 'inputmode="decimal"')}
@@ -193,7 +195,7 @@ function page(l) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-app.js?v=2"></script>
+<script src="/free-tools/gst-app.js?v=3"></script>
 </body>
 </html>
 `;

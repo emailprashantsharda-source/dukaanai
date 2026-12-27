@@ -95,9 +95,13 @@
     clearTimeout(qrTimer); qrTimer = setTimeout(function () { drawQr($('paper')); }, 300);
     var used = inv.items.filter(function (i) { return String(i.desc).trim() || Number(i.price) > 0; });
     document.querySelectorAll('[data-total]').forEach(function (el) { var k = used.indexOf(inv.items[el.getAttribute('data-total')]); el.textContent = k >= 0 ? inr(r.lines[k].total) : ''; });
+    var off = !String(inv.seller.gstin || '').trim();
+    document.querySelectorAll('select[data-k="gst"]').forEach(function (el) { el.disabled = off; });
+    $('gstOff').hidden = !off;
     gstinNote('seller.gstin', 'err-seller'); gstinNote('buyer.gstin', 'err-buyer');
   }
   function changed() {
+    state.downloaded = false; state.fresh = false;
     if (state.saved) { state.saved = false; inv.number = ''; var n = document.querySelector('[data-f="number"]'); if (n) n.value = ''; }
     store(DRAFT, inv); store(SELLER, inv.seller);
     preview(); paintPlan();
@@ -143,10 +147,16 @@
       }).finally(function () { box.remove(); });
   }
   function fileName() { return (inv.number || 'INV-000001').replace(/[^A-Za-z0-9-]/g, '-') + '.pdf'; }
+  function clearIfDone() {
+    if (!state.fresh || !state.downloaded) return;
+    var number = inv.number;
+    start(blank());
+    toast(number + ' ' + t('done'));
+  }
   function download() {
     if (!ready()) return;
     toast(t('making'));
-    makePdf().then(function (pdf) { pdf.save(fileName()); toast(t('downloaded')); }).catch(function () { toast(t('pdfFail')); });
+    makePdf().then(function (pdf) { pdf.save(fileName()); state.downloaded = true; toast(t('downloaded')); clearIfDone(); }).catch(function () { toast(t('pdfFail')); });
   }
   function share() {
     if (!ready()) return;
@@ -224,6 +234,7 @@
         inv.number = d.number; document.querySelector('[data-f="number"]').value = d.number;
         state.saved = true; state.used = d.used; state.limit = d.limit; state.pro = d.pro; store(DRAFT, inv); preview();
         toast(t('saved') + ' ' + d.number);
+        state.fresh = true; clearIfDone();
       }).catch(function (e) { if (String(e.code).indexOf('resource-exhausted') >= 0) openPlans(); toast(why(e)); })
         .finally(function () { setSaving(false); });
     });
@@ -263,7 +274,7 @@
     });
   }
   function start(data) {
-    inv = data; state.saved = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view('editor'); window.scrollTo(0, 0);
+    inv = data; state.saved = false; state.fresh = false; state.downloaded = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view('editor'); window.scrollTo(0, 0);
   }
   function openApp(scroll) {
     $('landing').hidden = true; $('app').hidden = false;
@@ -288,6 +299,7 @@
     if (el.getAttribute('data-view') === 'editor') return view('editor');
     if (a === 'create') { e.preventDefault(); openApp(true); history.replaceState(null, '', '#create'); }
     else if (a === 'login') { e.preventDefault(); openApp(true); openHistory(); }
+    else if (a === 'gstin') { var g = document.querySelector('[data-f="seller.gstin"]'); g.closest('details').open = true; g.scrollIntoView({ block: 'center' }); g.focus(); }
     else if (a === 'add') { inv.items.push(blankItem()); renderItems(); changed(); }
     else if (a === 'new') start(blank());
     else if (a === 'save') save();
