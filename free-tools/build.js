@@ -124,7 +124,7 @@ ${APP(l)}
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=8">
+<link rel="stylesheet" href="/free-tools/gst.css?v=9">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/hn-analytics.js" defer></script>
 </head>
@@ -286,7 +286,7 @@ function listPage(l) {
 ${APP(l)}
 <title>${t('wsTitle')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=8">
+<link rel="stylesheet" href="/free-tools/gst.css?v=9">
 <link rel="stylesheet" href="/free-tools/my-invoices.css?v=2">
 <script src="/hn-analytics.js" defer></script>
 </head>
