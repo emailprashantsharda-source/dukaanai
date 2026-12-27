@@ -61,6 +61,7 @@ const S = {
   freePlan: ['Free: 5 saved invoices a month', 'फ्री: महीने के 5 सेव बिल'], usedMonth: ['free invoices used this month', 'फ्री बिल इस महीने इस्तेमाल'], proActive: ['Pro is active', 'Pro चालू है'],
   needName: ['Enter your business name.', 'व्यापार का नाम लिखें।'], needItem: ['Add at least one item with a rate.', 'रेट के साथ कम से कम एक सामान जोड़ें।'], needDate: ['Enter the invoice date.', 'बिल की तारीख डालें।'], needPos: ['Select the place of supply.', 'सप्लाई की जगह चुनें।'],
   gstin_format: ['GSTIN should be 15 characters.', 'GSTIN 15 अक्षरों का होता है।'], gstin_checksum: ['Check the GSTIN, it has a typo.', 'GSTIN जांचें, उसमें गलती है।'], gstin_state: ['Unknown state code in GSTIN.', 'GSTIN में राज्य कोड गलत है।'],
+  reverse: ['Reverse charge: No', 'रिवर्स चार्ज: नहीं'], signFor: ['For', 'वास्ते'], signatory: ['Authorised signatory', 'अधिकृत हस्ताक्षरकर्ता'],
   making: ['Making your PDF…', 'PDF बन रहा है…'], downloaded: ['PDF downloaded.', 'PDF डाउनलोड हो गया।'], pdfFail: ['Could not make the PDF. Check your internet and try again.', 'PDF नहीं बन पाया। इंटरनेट जांचकर दोबारा करें।'],
   waText: ['Invoice', 'बिल'], attach: ['PDF downloaded. Attach it in WhatsApp.', 'PDF डाउनलोड हो गया, WhatsApp में जोड़ें।'],
   saved: ['Invoice saved:', 'बिल सेव हुआ:'], cloudFail: ['Not saved: could not reach the server. Please try again.', 'सेव नहीं हुआ: सर्वर से जुड़ नहीं पाए। दोबारा कोशिश करें।'],
@@ -99,7 +100,7 @@ function page(l) {
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=4">
+<link rel="stylesheet" href="/free-tools/gst.css?v=5">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/hn-analytics.js" defer></script>
 </head>
@@ -199,7 +200,7 @@ function page(l) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-app.js?v=3"></script>
+<script src="/free-tools/gst-app.js?v=4"></script>
 </body>
 </html>
 `;
@@ -211,3 +212,4 @@ for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
   fs.writeFileSync(path.join(root, dir, 'gst-invoice-generator.html'), page(l));
 }
 console.log('built');
+module.exports = { page };
