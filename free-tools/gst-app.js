@@ -19,7 +19,7 @@
   function blank() {
     var seller = store(SELLER) || { name: '', phone: '', address: '', gstin: '', state: '', upi: '' };
     return { seller: seller, buyer: { name: '', phone: '', address: '', gstin: '', state: '' }, items: [blankItem()], pos: seller.state || '', inclusive: false,
-      disc: '', discType: 'pct', date: today(), due: '', number: '', notes: '', terms: '' };
+      disc: '', discType: 'pct', date: today(), due: '', number: '', notes: '', terms: '', ref: '', payTerms: '' };
   }
   var inv = blank();
   var draft = store(DRAFT);
@@ -28,9 +28,68 @@
   var draftId = store(DRAFTID) || '';
   var handoff = store(HANDOFF);
   if (handoff && handoff.inv && handoff.inv.seller && handoff.inv.buyer && handoff.inv.items) {
-    inv = handoff.inv; draftId = handoff.draftId || ''; inv.number = ''; if (!draftId) { inv.date = today(); inv.due = ''; }
+    inv = handoff.inv; draftId = handoff.draftId || ''; inv.number = ''; if (!draftId) { inv.date = today(); inv.due = ''; inv.ref = ''; setDue(); }
     store(HANDOFF, null); store(DRAFTID, draftId); store(DRAFT, inv);
   }
+
+  function setDue() {
+    if (!inv.payTerms && inv.payTerms !== 0) return;
+    var d = new Date(inv.date + 'T00:00:00Z'); if (isNaN(d)) return;
+    d.setUTCDate(d.getUTCDate() + Number(inv.payTerms)); inv.due = d.toISOString().slice(0, 10);
+  }
+
+  // ── saved customers and items (Pro) ─────────────────────────────────────
+  var book = null, bookFor = '', bookWait = null;
+  function loadBook() {
+    return firebase().then(function (f) {
+      if (!state.user) return null;
+      if (book && bookFor === state.user.uid) return book;
+      bookWait = bookWait || f.call('ftBook').then(function (d) { book = d; bookFor = state.user.uid; return d; }).finally(function () { bookWait = null; });
+      return bookWait;
+    }).catch(function () { return null; });
+  }
+  function closeSugg() { var el = document.querySelector('.sugg'); if (el) el.remove(); }
+  function suggest(el) {
+    var isItem = el.getAttribute('data-k') === 'desc';
+    if (!isItem && el.getAttribute('data-f') !== 'buyer.name') return;
+    loadBook().then(function (b) {
+      if (document.activeElement !== el) return;
+      closeSugg();
+      if (!b || !b.pro) return;
+      var q = el.value.trim().toLowerCase();
+      var list = (isItem ? b.items : b.customers).filter(function (x) {
+        var text = isItem ? x.desc : x.name + ' ' + x.phone + ' ' + x.gstin;
+        return text.toLowerCase().indexOf(q) >= 0;
+      }).slice(0, 6);
+      if (!list.length) return;
+      var box = document.createElement('div'); box.className = 'sugg';
+      box.innerHTML = list.map(function (x, i) {
+        return '<button type="button" data-pick="' + i + '">' + (isItem
+          ? '<span><b>' + esc(x.desc) + '</b><small>' + esc([x.hsn && 'HSN ' + x.hsn, 'GST ' + x.gst + '%', x.unit].filter(Boolean).join(' · ')) + '</small></span><b>' + inr(x.price) + '</b>'
+          : '<span><b>' + esc(x.name) + '</b><small>' + esc(x.phone || x.gstin || '') + '</small></span><span>' + (x.due > 0 ? '<small>' + esc(t('due_amt')) + '</small><b class="owed">' + inr(x.due) + '</b>' : '<small>' + esc(t('noDues')) + '</small>') + '</span>') + '</button>';
+      }).join('') + (!isItem && q ? '<button type="button" class="new" data-pick="new">' + esc(t('useNew').replace('{x}', el.value.trim())) + '</button>' : '');
+      // pointerdown default is stopped so the field keeps focus while a row is tapped
+      box.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      box.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-pick]'); if (!btn) return;
+        e.preventDefault(); e.stopPropagation();
+        var x = list[btn.getAttribute('data-pick')]; closeSugg(); el.blur();
+        if (!x) return;
+        if (isItem) {
+          var it = inv.items[el.getAttribute('data-i')];
+          ['desc', 'hsn', 'unit', 'price', 'gst'].forEach(function (k) { it[k] = x[k]; });
+          renderItems();
+        } else {
+          ['name', 'phone', 'address', 'gstin', 'state'].forEach(function (k) { inv.buyer[k] = x[k] || ''; });
+          inv.pos = inv.buyer.state || inv.seller.state; fill();
+        }
+        changed();
+      });
+      el.parentNode.classList.add('ac'); el.parentNode.appendChild(box);
+    });
+  }
+  document.addEventListener('focusin', function (e) { if (e.target.matches('#app input')) { closeSugg(); suggest(e.target); } });
+  document.addEventListener('focusout', function (e) { if (e.target.matches('#app input')) closeSugg(); });
 
   // ── form ────────────────────────────────────────────────────────────────
   function get(path) { return path.split('.').reduce(function (o, k) { return o[k]; }, inv); }
@@ -47,7 +106,7 @@
   function renderItems() {
     $('items').innerHTML = inv.items.map(function (it, i) {
       function input(key, label, cls, attrs) { return '<label class="' + cls + '">' + esc(t(label)) + '<input data-i="' + i + '" data-k="' + key + '" value="' + esc(it[key]) + '" ' + (attrs || '') + '></label>'; }
-      return '<div class="it">' + input('desc', 'item', 'wide', 'maxlength="200"') + input('qty', 'qty', '', 'inputmode="decimal"') + input('price', 'price', '', 'inputmode="decimal"') +
+      return '<div class="it"><label class="wide ac">' + esc(t('item')) + ' <i class="probadge" data-act="plans">PRO</i><input data-i="' + i + '" data-k="desc" value="' + esc(it.desc) + '" maxlength="200" autocomplete="off"></label>' + input('qty', 'qty', '', 'inputmode="decimal"') + input('price', 'price', '', 'inputmode="decimal"') +
         '<label>GST<select data-i="' + i + '" data-k="gst">' + C.RATES.map(function (r) { return '<option value="' + r + '"' + (Number(it.gst) === r ? ' selected' : '') + '>' + r + '%</option>'; }).join('') + '</select></label>' +
         input('hsn', 'hsn', '', 'maxlength="8" inputmode="numeric"') + input('unit', 'unit', 'half', 'maxlength="10"') + input('disc', 'itemDisc', 'half', 'inputmode="decimal"') +
         '<div class="foot"><button type="button" class="link" data-del="' + i + '">' + esc(t('remove')) + '</button><b data-total="' + i + '"></b></div></div>';
@@ -86,12 +145,16 @@
       var v = el.type === 'checkbox' ? el.checked : el.value;
       if (/gstin$/.test(f)) v = el.value = v.toUpperCase();
       set(f, v);
+      if (f === 'payTerms' || f === 'date') { setDue(); document.querySelector('[data-f="due"]').value = inv.due; }
+      if (f === 'due') { inv.payTerms = ''; document.querySelector('[data-f="payTerms"]').value = ''; }
+      if (f === 'seller.ifsc') { inv.seller.ifsc = el.value = v.toUpperCase(); }
+      if (f === 'buyer.name') suggest(el);
       var m = /^(seller|buyer)\.gstin$/.exec(f);
       if (m && !C.gstinError(v) && v) { inv[m[1]].state = v.slice(0, 2); document.querySelector('[data-f="' + m[1] + '.state"]').value = v.slice(0, 2); }
       // place of supply follows the buyer's state, else the seller's
       if (/^(seller|buyer)\.(state|gstin)$/.test(f)) { inv.pos = inv.buyer.state || inv.seller.state; document.querySelector('[data-f="pos"]').value = inv.pos; }
       changed();
-    } else if (k) { inv.items[el.getAttribute('data-i')][k] = el.value; changed(); }
+    } else if (k) { inv.items[el.getAttribute('data-i')][k] = el.value; changed(); if (k === 'desc') suggest(el); }
   }
 
   // ── checks, PDF, share ──────────────────────────────────────────────────
@@ -234,7 +297,7 @@
       setSaving(true);
       return f.call('ftSaveInvoice', { invoice: inv, draftId: draftId }).then(function (d) {
         inv.number = d.number; document.querySelector('[data-f="number"]').value = d.number;
-        state.saved = true; draftId = ''; store(DRAFTID, ''); state.used = d.used; state.limit = d.limit; state.pro = d.pro; store(DRAFT, inv); preview();
+        state.saved = true; book = null; draftId = ''; store(DRAFTID, ''); state.used = d.used; state.limit = d.limit; state.pro = d.pro; store(DRAFT, inv); preview();
         toast(t('saved') + ' ' + d.number);
         // The server numbers invoices; if it differs from the PDF already downloaded, keep the form open.
         if (state.downloaded && d.number !== state.pdfNumber) { state.downloaded = false; toast(t('saved') + ' ' + d.number + '. ' + t('spAgain')); showSaved(d.number, true); return; }
@@ -327,7 +390,7 @@
   });
 
   fill(); preview(); paintPlan();
-  if (window.innerWidth <= 860) document.querySelectorAll('.form details').forEach(function (d, i) { d.open = i !== 3; });
+  if (window.innerWidth <= 860) document.querySelectorAll('.form details').forEach(function (d, i) { d.open = i < 3; });
   var payu = new URLSearchParams(location.search).get('payu');
   if (location.hash === '#create' || payu || handoff) openApp(!!handoff);
   if (payu) toast(t('pay_' + (/^(success|failed|pending)$/.test(payu) ? payu : 'failed')));

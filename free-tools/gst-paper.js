@@ -24,13 +24,15 @@
     function who(p) { return esc(p.address) + (p.phone ? '<br>' + esc(t('phone')) + ': ' + esc(p.phone) : '') + (p.gstin ? '<br>GSTIN: ' + esc(p.gstin.toUpperCase()) : ''); }
     return (o.stamp ? '<div class="wm stamp">' + esc(o.stamp) + '</div>' : forFile && !o.loggedIn ? '<div class="wm">HisaabNow</div>' : '') +
       '<div class="two"><div>' + (logo ? '<img class="logoimg" alt="" src="' + logo + '">' : '') + '<h4>' + esc(s.name || t('yourBusiness')) + '</h4>' + who(s) + '</div><div class="r"><h4>' + esc(r.title === 'Bill' && T.billTitle || r.title) + '</h4>' +
-      '# ' + esc(data.number || 'INV-000001') + '<br>' + esc(data.date) + (data.due ? '<br>' + esc(t('due')) + ': ' + esc(data.due) : '') + '</div></div>' +
+      '# ' + esc(data.number || 'INV-000001') + '<br>' + esc(data.date) + (data.due ? '<br>' + esc(t('due')) + ': ' + esc(data.due) : '') + (data.ref ? '<br>' + esc(t('refT')) + ': ' + esc(data.ref) : '') + '</div></div>' +
       '<div class="two"><div><b>' + esc(t('billTo')) + '</b><br>' + esc(b.name || t('cashCustomer')) + '<br>' + who(b) + '</div>' +
       (r.registered && C.STATES[data.pos] ? '<div class="r"><b>' + esc(t('pos')) + '</b><br>' + data.pos + ' – ' + C.STATES[data.pos] + '</div>' : '') + '</div>' +
       '<table><thead><tr><th>#</th><th>' + esc(t('item')) + '</th><th class="r">' + esc(t('qty')) + '</th><th class="r">' + esc(t('price')) + '</th>' + (r.registered ? '<th class="r">GST</th>' : '') + '<th class="r">' + esc(t('amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="tot">' + (r.discount ? line(t('discount'), r.discount) : '') + (r.registered ? line(t('taxable'), r.taxable) + (r.inter ? line('IGST', r.igst) : line('CGST', r.cgst) + line('SGST', r.sgst)) : '') +
       (r.roundOff ? line(t('roundOff'), r.roundOff) : '') + line(t('total'), r.grand, 'g') + '</div>' +
-      '<p>' + esc(C.amountInWords(r.grand)) + '</p>' + (r.registered ? '<p>' + esc(t('reverse')) + '</p>' : '') + (data.notes ? '<p><b>' + esc(t('notes')) + ':</b> ' + esc(data.notes) + '</p>' : '') + (data.terms ? '<p><b>' + esc(t('terms')) + ':</b> ' + esc(data.terms) + '</p>' : '') +
+      '<p>' + esc(C.amountInWords(r.grand)) + '</p>' + (r.registered ? '<p>' + esc(t('reverse')) + '</p>' : '') + (data.payTerms || data.payTerms === 0 ? '<p><b>' + esc(t('payTerms')) + ':</b> ' + esc(Number(data.payTerms) ? t('ptDays').replace('{n}', Number(data.payTerms)) : t('pt0')) + '</p>' : '') +
+      (s.accNo || s.ifsc ? '<p><b>' + esc(t('bankT')) + ':</b><br>' + [s.bankName, s.accNo && 'A/c ' + s.accNo, s.ifsc && 'IFSC ' + s.ifsc].filter(Boolean).map(esc).join('<br>') + '</p>' : '') +
+      (data.notes ? '<p><b>' + esc(t('notes')) + ':</b> ' + esc(data.notes) + '</p>' : '') + (data.terms ? '<p><b>' + esc(t('terms')) + ':</b> ' + esc(data.terms) + '</p>' : '') +
       (s.upi && r.grand ? '<div class="two"><div class="qr" data-upi="upi://pay?pa=' + encodeURIComponent(s.upi) + '&pn=' + encodeURIComponent(s.name) + '&am=' + r.grand + '&cu=INR"></div><div class="r">UPI: ' + esc(s.upi) + '</div></div>' : '') +
       '<div class="sign">' + esc(t('signFor')) + ' ' + esc(s.name || t('yourBusiness')) + '<div>' + esc(t('signatory')) + '</div></div>' +
       (o.pro ? '' : '<div class="brand">Made with HisaabNow · hisaabnow.com</div>');

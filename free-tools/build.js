@@ -45,6 +45,9 @@ const S = {
   q3: ['Does this file my GST return?', 'क्या इससे GST रिटर्न भरता है?'], a3: ['No. It makes invoices only and is not connected to the GST portal.', 'नहीं। यह सिर्फ़ बिल बनाता है, GST पोर्टल से जुड़ा नहीं है।'],
   guide: ['Read the GST invoice format guide', 'GST बिल फ़ॉर्मेट गाइड पढ़ें'],
   nInvoice: ['GST Invoice', 'GST बिल'], nList: ['My Invoices', 'मेरे बिल'],
+  pay_d: ['Payment details on invoice', 'बिल पर भुगतान की जानकारी'], bankName: ['Bank account name', 'खाताधारक का नाम'], accNo: ['Account number', 'खाता नंबर'], ifsc: ['IFSC', 'IFSC'], bankT: ['Bank details', 'बैंक की जानकारी'],
+  payTerms: ['Payment terms', 'भुगतान की शर्त'], ptNone: ['Not set', 'तय नहीं'], pt0: ['Due on receipt', 'बिल मिलते ही'], ptDays: ['Due in {n} days', '{n} दिन में'], refL: ['Reference / PO number', 'रेफ़रेंस / PO नंबर'], refT: ['Ref', 'रेफ़रेंस'],
+  useNew: ['+ Use “{x}” as new customer', '+ “{x}” को नया ग्राहक रखें'], due_amt: ['Due', 'बाकी'], noDues: ['No dues', 'कुछ बाकी नहीं'],
   gstOff: ['GST is off because your GSTIN is blank.', 'GSTIN खाली है, इसलिए GST बंद है।'], addGstin: ['Add GSTIN', 'GSTIN जोड़ें'],
   done: ['saved and downloaded. Find it in My Invoices.', 'सेव और डाउनलोड हो गया। मेरे बिल में देखें।'], nPlan: ['Upgrade to Pro', 'Pro लें'],
   draft: ['Save as draft', 'ड्राफ़्ट सेव करें'], draftSaved: ['Draft saved. Find it in My Invoices.', 'ड्राफ़्ट सेव हुआ। मेरे बिल में देखें।'],
@@ -118,7 +121,7 @@ function page(l, o = {}) {
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=7">
+<link rel="stylesheet" href="/free-tools/gst.css?v=8">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/hn-analytics.js" defer></script>
 </head>
@@ -181,19 +184,22 @@ function page(l, o = {}) {
     <div class="cols">
       <div class="form">
         <details class="card" open><summary>${t('biz_d')}</summary><div class="f">
-          ${input('seller.name', 'name', 'maxlength="120" autocomplete="organization"')}${input('seller.gstin', 'gstin', 'maxlength="15"')}${stateSel('seller.state', 'stateL')}${input('seller.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('seller.address', 'address', 'maxlength="300"')}${input('seller.upi', 'upi', 'maxlength="100"')}
+          ${input('seller.name', 'name', 'maxlength="120" autocomplete="organization"')}${input('seller.gstin', 'gstin', 'maxlength="15"')}${stateSel('seller.state', 'stateL')}${input('seller.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('seller.address', 'address', 'maxlength="300"')}
           <label id="logoRow" hidden>${t('logoL')}<input type="file" id="logo" accept="image/png,image/jpeg"></label>
           <button type="button" id="logoLock" class="logolock" data-act="plans"><span>${t('logoAdd')}</span><i>PRO</i></button>
         </div><div class="err" id="err-seller"></div></details>
         <details class="card" open><summary>${t('cust_d')}</summary><div class="f">
-          ${input('buyer.name', 'cname', 'maxlength="120"')}${input('buyer.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('buyer.gstin', 'cgstin', 'maxlength="15"')}${stateSel('buyer.state', 'stateL')}${input('buyer.address', 'address', 'maxlength="300"')}
+          <label class="ac">${t('cname')} <i class=\"probadge\" data-act=\"plans\">PRO</i><input data-f="buyer.name" maxlength="120" autocomplete="off"></label>${input('buyer.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('buyer.gstin', 'cgstin', 'maxlength="15"')}${stateSel('buyer.state', 'stateL')}${input('buyer.address', 'address', 'maxlength="300"')}
         </div><div class="err" id="err-buyer"></div></details>
         <details class="card" open><summary>${t('items_d')}</summary><div class="err" id="gstOff" hidden>${t('gstOff')} <button type="button" class="link" data-act="gstin">${t('addGstin')}</button></div><div id="items"></div><button type="button" class="link" data-act="add">${t('add')}</button>
           <div><label class="muted"><input type="checkbox" data-f="inclusive">${t('incl')}</label></div></details>
+        <details class="card" open><summary>${t('pay_d')}</summary><div class="f">
+          ${input('seller.bankName', 'bankName', 'maxlength="100"')}${input('seller.accNo', 'accNo', 'maxlength="34" autocomplete="off"')}${input('seller.ifsc', 'ifsc', 'maxlength="11"')}${input('seller.upi', 'upi', 'maxlength="100"')}
+        </div></details>
         <details class="card" open><summary>${t('inv_d')}</summary><div class="f">
-          ${input('number', 'number', 'maxlength="16"')}${input('date', 'date', 'type="date"')}${input('due', 'due', 'type="date"')}${stateSel('pos', 'pos')}${input('disc', 'discL', 'inputmode="decimal"')}
+          ${input('number', 'number', 'maxlength="16"')}${input('date', 'date', 'type="date"')}<label>${t('payTerms')}<select data-f="payTerms"><option value="">${t('ptNone')}</option><option value="0">${t('pt0')}</option>${[7, 15, 30].map((n) => `<option value="${n}">${t('ptDays').replace('{n}', n)}</option>`).join('')}</select></label>${input('due', 'due', 'type="date"')}${stateSel('pos', 'pos')}${input('disc', 'discL', 'inputmode="decimal"')}
           <label>${t('discType')}<select data-f="discType"><option value="pct">%</option><option value="amt">₹</option></select></label>
-          ${input('notes', 'notes', 'maxlength="500"')}${input('terms', 'terms', 'maxlength="200"')}
+          ${input('ref', 'refL', 'maxlength="60"')}${input('notes', 'notes', 'maxlength="500"')}${input('terms', 'terms', 'maxlength="200"')}
         </div></details>
         <div><button type="button" class="link" data-act="draft">${t('draft')}</button></div>
       </div>
@@ -222,8 +228,8 @@ function page(l, o = {}) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-paper.js?v=1"></script>
-<script src="/free-tools/gst-app.js?v=9"></script>
+<script src="/free-tools/gst-paper.js?v=2"></script>
+<script src="/free-tools/gst-app.js?v=10"></script>
 </body>
 </html>
 `;
@@ -253,6 +259,12 @@ const W = {
   rp_sales: ['Sales register', 'बिक्री रजिस्टर'], rp_monthly: ['Monthly GST summary', 'महीनेवार GST सारांश'], rp_hsn: ['HSN / SAC summary', 'HSN / SAC सारांश'], rp_customers: ['Customer-wise sales', 'ग्राहकवार बिक्री'], rp_credits: ['Credit notes', 'क्रेडिट नोट'],
   repPro: ['GST summaries and CSV downloads for your accountant.', 'अपने अकाउंटेंट के लिए GST सारांश और CSV डाउनलोड।'],
   disclaimer: ['Management reports only. Check with your accountant before GST filing. HisaabNow does not file returns.', 'सिर्फ़ आपके हिसाब के लिए। GST भरने से पहले अकाउंटेंट से जांच लें। HisaabNow रिटर्न नहीं भरता।'],
+  remind: ['Send reminder on WhatsApp', 'WhatsApp पर याद दिलाएं'], remPreview: ['Message preview', 'मैसेज ऐसा दिखेगा'],
+  remNote: ['WhatsApp opens with this message. You check it and press send. Nothing is sent automatically.', 'WhatsApp में यह मैसेज खुलेगा। आप देखकर भेजें। अपने आप कुछ नहीं जाता।'],
+  remWas: ['Hello {c}, a payment of {a} for invoice {n} from {s} was due on {d}.', 'नमस्ते {c}, {s} के बिल {n} के {a} की तारीख {d} थी।'],
+  remIs: ['Hello {c}, a payment of {a} for invoice {n} from {s} is due on {d}.', 'नमस्ते {c}, {s} के बिल {n} के {a} {d} तक देने हैं।'],
+  remOpen: ['Hello {c}, a payment of {a} for invoice {n} from {s} is pending.', 'नमस्ते {c}, {s} के बिल {n} के {a} बाकी हैं।'],
+  payUpi: ['Pay by UPI: {x}', 'UPI से भुगतान: {x}'], payBank: ['Bank transfer: A/c {a}, IFSC {i}', 'बैंक ट्रांसफ़र: खाता {a}, IFSC {i}'], thanks: ['Thank you.', 'धन्यवाद।'],
   plan: ['Plan', 'प्लान'], till: ['till', 'तक'], sharePro: ['WhatsApp sharing is a Pro feature.', 'WhatsApp पर भेजना Pro में है।'],
   loadFail: ['Could not load your invoices. Check your internet and try again.', 'बिल लोड नहीं हुए। इंटरनेट जांचकर दोबारा करें।'], retry: ['Try again', 'दोबारा करें'], actFail: ['Not saved: could not reach the server. Please try again.', 'सेव नहीं हुआ: सर्वर से जुड़ नहीं पाए। दोबारा कोशिश करें।'],
 };
@@ -269,8 +281,8 @@ function listPage(l) {
 <meta name="robots" content="noindex">
 <title>${t('wsTitle')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=7">
-<link rel="stylesheet" href="/free-tools/my-invoices.css?v=1">
+<link rel="stylesheet" href="/free-tools/gst.css?v=8">
+<link rel="stylesheet" href="/free-tools/my-invoices.css?v=2">
 <script src="/hn-analytics.js" defer></script>
 </head>
 <body>
@@ -287,8 +299,8 @@ function listPage(l) {
 <div class="toast" id="toast" role="status" hidden></div>
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-paper.js?v=1"></script>
-<script src="/free-tools/my-invoices.js?v=1"></script>
+<script src="/free-tools/gst-paper.js?v=2"></script>
+<script src="/free-tools/my-invoices.js?v=2"></script>
 </body>
 </html>
 `;
