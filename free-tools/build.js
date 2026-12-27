@@ -1,0 +1,207 @@
+/* Builds the English and Hindi GST invoice pages from one template:  node free-tools/build.js */
+const fs = require('fs');
+const path = require('path');
+const BASE = 'https://hisaabnow.com';
+const SLUG = '/free-tools/gst-invoice-generator';
+
+// key: [English, Hindi]
+const S = {
+  title: ['Free GST Invoice Generator: Create & Download PDF | HisaabNow', 'फ्री GST बिल जनरेटर: बिल बनाएं और PDF डाउनलोड करें | HisaabNow'],
+  desc: ['Create a GST invoice free, without signup. CGST, SGST and IGST calculated for you, live preview and PDF download. Verify your mobile only to save invoices.', 'बिना साइन-अप के फ्री GST बिल बनाएं। CGST, SGST, IGST का हिसाब अपने आप, लाइव प्रीव्यू और PDF डाउनलोड। बिल सेव करने के लिए ही मोबाइल वेरिफ़ाई करें।'],
+  badge: ['Free GST Invoice Generator', 'फ्री GST बिल जनरेटर'],
+  h1: ['Create Professional GST Invoices in Seconds', 'कुछ ही सेकंड में प्रोफ़ेशनल GST बिल बनाएं'],
+  lead: ['Generate GST invoices and download the PDF. Made for small businesses, shops and MSMEs.', 'GST बिल बनाएं और PDF डाउनलोड करें। छोटे व्यापार, दुकानों और MSME के लिए।'],
+  t1: ['GST calculation (CGST, SGST, IGST)', 'GST का हिसाब (CGST, SGST, IGST)'],
+  t2: ['Clean, professional invoice', 'साफ़-सुथरा प्रोफ़ेशनल बिल'],
+  t3: ['Live preview and PDF download', 'लाइव प्रीव्यू और PDF डाउनलोड'],
+  t4: ['No mandatory registration', 'रजिस्ट्रेशन ज़रूरी नहीं'],
+  cta: ['Create GST Invoice Free', 'फ्री GST बिल बनाएं'],
+  how: ['See How It Works', 'कैसे काम करता है'],
+  login: ['Login', 'लॉगिन'], start: ['Get Started Free', 'फ्री में शुरू करें'],
+  tools: ['Free Tools', 'फ्री टूल्स'], pricing: ['Pricing', 'प्लान और कीमत'], blog: ['Blog', 'ब्लॉग'],
+  f1: ['Fast & Easy', 'तेज़ और आसान'], f1d: ['Fill the form and watch the invoice build.', 'फ़ॉर्म भरें, बिल साथ-साथ बनता दिखे।'],
+  f2: ['GST Aware', 'GST के हिसाब से'], f2d: ['Tax split by place of supply, GSTIN check, amount in words.', 'सप्लाई की जगह से टैक्स, GSTIN जांच, राशि शब्दों में।'],
+  f3: ['Mobile Friendly', 'मोबाइल पर आसान'], f3d: ['Make a bill from your phone at the counter.', 'काउंटर पर फ़ोन से ही बिल बनाएं।'],
+  f4: ['Save & Reuse', 'सेव करें, दोबारा बनाएं'], f4d: ['Verify your mobile to keep invoices and copy them.', 'बिल सेव रखने और कॉपी करने के लिए मोबाइल वेरिफ़ाई करें।'],
+  howTitle: ['How it works', 'कैसे काम करता है'],
+  h1s: ['1. Fill your business, customer and items.', '1. अपना व्यापार, ग्राहक और सामान भरें।'],
+  h2s: ['2. Check the live preview.', '2. लाइव प्रीव्यू देखें।'],
+  h3s: ['3. Download the PDF, or verify your mobile and save it.', '3. PDF डाउनलोड करें, या मोबाइल वेरिफ़ाई करके सेव करें।'],
+  free: ['Free', 'फ्री'], pro: ['Pro', 'Pro'], biz: ['Business', 'Business'],
+  mo: ['/month', '/महीना'], yr: ['or ₹2,499 a year', 'या ₹2,499 सालाना'],
+  p1a: ['5 saved invoices a month', 'हर महीने 5 सेव बिल'], p1b: ['PDF download', 'PDF डाउनलोड'], p1c: ['HisaabNow branding on invoices', 'बिल पर HisaabNow ब्रांडिंग'],
+  p2a: ['Unlimited saved invoices', 'अनलिमिटेड सेव बिल'], p2b: ['No HisaabNow branding', 'HisaabNow ब्रांडिंग नहीं'], p2c: ['Your logo on invoices', 'बिल पर आपका लोगो'], p2d: ['Share PDF on WhatsApp', 'WhatsApp पर PDF भेजें'],
+  p3a: ['Team logins and multiple GSTIN', 'टीम लॉगिन और कई GSTIN'], p3b: ['GST reports and export', 'GST रिपोर्ट और एक्सपोर्ट'], soon: ['Coming soon', 'जल्द आ रहा है'],
+  upPro: ['Get Pro', 'Pro लें'], monthly: ['Pay ₹249 monthly', '₹249 महीना दें'], annual: ['Pay ₹2,499 yearly', '₹2,499 सालाना दें'],
+  moreTools: ['More free tools', 'और फ्री टूल्स'],
+  tool1: ['GST Calculator', 'GST कैलकुलेटर'], tool2: ['Profit Margin Calculator', 'प्रॉफ़िट मार्जिन कैलकुलेटर'], tool3: ['Discount Calculator', 'डिस्काउंट कैलकुलेटर'], tool4: ['All free tools', 'सभी फ्री टूल्स'],
+  faq: ['Common questions', 'आम सवाल'],
+  q1: ['Is it really free?', 'क्या यह सच में फ्री है?'], a1: ['Yes. Creating and downloading needs no account. The free plan saves 5 invoices a month.', 'हाँ। बिल बनाने और डाउनलोड करने के लिए अकाउंट नहीं चाहिए। फ्री प्लान में महीने के 5 बिल सेव होते हैं।'],
+  q2: ['I do not have a GSTIN. Can I use it?', 'मेरे पास GSTIN नहीं है, क्या इस्तेमाल कर सकते हैं?'], a2: ['Yes. Leave GSTIN blank: no tax is added and the document is titled Bill.', 'हाँ। GSTIN खाली छोड़ें: टैक्स नहीं जुड़ेगा और दस्तावेज़ पर Bill लिखा होगा।'],
+  q3: ['Does this file my GST return?', 'क्या इससे GST रिटर्न भरता है?'], a3: ['No. It makes invoices only and is not connected to the GST portal.', 'नहीं। यह सिर्फ़ बिल बनाता है, GST पोर्टल से जुड़ा नहीं है।'],
+  guide: ['Read the GST invoice format guide', 'GST बिल फ़ॉर्मेट गाइड पढ़ें'],
+  nInvoice: ['GST Invoice', 'GST बिल'], nList: ['Invoices', 'मेरे बिल'], nPlan: ['Upgrade to Pro', 'Pro लें'],
+  createT: ['Create GST Invoice', 'GST बिल बनाएं'], createS: ['Fill the details and preview in real time', 'जानकारी भरें, प्रीव्यू साथ-साथ देखें'],
+  newInv: ['New', 'नया बिल'], save: ['Save Invoice', 'बिल सेव करें'], savedBtn: ['Saved ✓', 'सेव हो गया ✓'], saving: ['Saving…', 'सेव हो रहा है…'], pdf: ['Download PDF', 'PDF डाउनलोड'], wa: ['WhatsApp (Pro)', 'WhatsApp (Pro)'],
+  prevBtn: ['Preview / Edit', 'प्रीव्यू / बदलें'],
+  biz_d: ['Business Details', 'आपका व्यापार'], cust_d: ['Customer Details', 'ग्राहक'], items_d: ['Items', 'सामान'], inv_d: ['Invoice Details', 'बिल की जानकारी'],
+  name: ['Business name', 'व्यापार का नाम'], cname: ['Customer name', 'ग्राहक का नाम'], phone: ['Phone', 'फ़ोन'], address: ['Address', 'पता'], gstin: ['GSTIN (leave blank if unregistered)', 'GSTIN (न हो तो खाली छोड़ें)'], cgstin: ['Customer GSTIN (optional)', 'ग्राहक का GSTIN (वैकल्पिक)'], stateL: ['State', 'राज्य'], upi: ['UPI ID (shows a payment QR)', 'UPI ID (पेमेंट QR दिखेगा)'], logoL: ['Your logo (under 300 KB)', 'आपका लोगो (300 KB से कम)'],
+  number: ['Invoice number (blank = automatic)', 'बिल नंबर (खाली = अपने आप)'], date: ['Invoice date', 'बिल की तारीख'], due: ['Due date', 'भुगतान की तारीख'], pos: ['Place of supply', 'सप्लाई की जगह'], incl: ['Rates include GST', 'रेट में GST शामिल है'], discL: ['Invoice discount', 'बिल पर छूट'], discType: ['Discount type', 'छूट का प्रकार'], notes: ['Notes', 'नोट'], terms: ['Terms', 'शर्तें'],
+  item: ['Item', 'सामान'], qty: ['Qty', 'मात्रा'], price: ['Rate', 'रेट'], hsn: ['HSN/SAC', 'HSN/SAC'], unit: ['Unit', 'इकाई'], itemDisc: ['Discount %', 'छूट %'], remove: ['Remove', 'हटाएं'], add: ['+ Add item', '+ सामान जोड़ें'],
+  selectState: ['Select state', 'राज्य चुनें'], yourBusiness: ['Your business', 'आपका व्यापार'], cashCustomer: ['Cash customer', 'नकद ग्राहक'], billTo: ['Bill to', 'ग्राहक'], amount: ['Amount', 'राशि'], discount: ['Discount', 'छूट'], taxable: ['Taxable value', 'टैक्स योग्य राशि'], roundOff: ['Round off', 'राउंड ऑफ़'], total: ['Total', 'कुल'],
+  loginT: ['Verify your mobile to save', 'सेव करने के लिए मोबाइल वेरिफ़ाई करें'], mobileL: ['Mobile number', 'मोबाइल नंबर'], sendOtp: ['Send OTP', 'OTP भेजें'], otpL: ['6-digit OTP', '6 अंकों का OTP'], verify: ['Verify', 'वेरिफ़ाई करें'], close: ['Close', 'बंद करें'], logout: ['Log out', 'लॉग आउट'],
+  otpNote: ['We use your number to keep your saved invoices.', 'आपके सेव बिल रखने के लिए नंबर इस्तेमाल होता है।'],
+  open: ['Open', 'खोलें'], duplicate: ['Duplicate', 'कॉपी करें'], noInvoices: ['No saved invoices yet.', 'अभी कोई बिल सेव नहीं है।'], loading: ['Loading…', 'लोड हो रहा है…'],
+  freePlan: ['Free: 5 saved invoices a month', 'फ्री: महीने के 5 सेव बिल'], usedMonth: ['free invoices used this month', 'फ्री बिल इस महीने इस्तेमाल'], proActive: ['Pro is active', 'Pro चालू है'],
+  needName: ['Enter your business name.', 'व्यापार का नाम लिखें।'], needItem: ['Add at least one item with a rate.', 'रेट के साथ कम से कम एक सामान जोड़ें।'], needDate: ['Enter the invoice date.', 'बिल की तारीख डालें।'], needPos: ['Select the place of supply.', 'सप्लाई की जगह चुनें।'],
+  gstin_format: ['GSTIN should be 15 characters.', 'GSTIN 15 अक्षरों का होता है।'], gstin_checksum: ['Check the GSTIN, it has a typo.', 'GSTIN जांचें, उसमें गलती है।'], gstin_state: ['Unknown state code in GSTIN.', 'GSTIN में राज्य कोड गलत है।'],
+  making: ['Making your PDF…', 'PDF बन रहा है…'], downloaded: ['PDF downloaded.', 'PDF डाउनलोड हो गया।'], pdfFail: ['Could not make the PDF. Check your internet and try again.', 'PDF नहीं बन पाया। इंटरनेट जांचकर दोबारा करें।'],
+  waText: ['Invoice', 'बिल'], attach: ['PDF downloaded. Attach it in WhatsApp.', 'PDF डाउनलोड हो गया, WhatsApp में जोड़ें।'],
+  saved: ['Invoice saved:', 'बिल सेव हुआ:'], cloudFail: ['Not saved: could not reach the server. Please try again.', 'सेव नहीं हुआ: सर्वर से जुड़ नहीं पाए। दोबारा कोशिश करें।'],
+  badMobile: ['Enter a 10-digit mobile number.', '10 अंकों का मोबाइल नंबर डालें।'], otpFail: ['Could not send the OTP. Try again in a minute.', 'OTP नहीं भेजा जा सका। एक मिनट बाद कोशिश करें।'], badOtp: ['That OTP did not match.', 'OTP सही नहीं है।'],
+  logoBig: ['The logo must be under 300 KB.', 'लोगो 300 KB से छोटा होना चाहिए।'], opening: ['Opening payment…', 'पेमेंट खुल रहा है…'], payOff: ['Online payment is not available yet. Please try later.', 'ऑनलाइन पेमेंट अभी उपलब्ध नहीं है। बाद में कोशिश करें।'],
+  pay_success: ['Payment received. Pro is active.', 'पेमेंट मिल गया। Pro चालू है।'], pay_failed: ['Payment did not go through.', 'पेमेंट पूरा नहीं हुआ।'], pay_pending: ['Payment is being checked. Refresh in a few minutes.', 'पेमेंट की जांच हो रही है। कुछ मिनट बाद रिफ़्रेश करें।'],
+};
+
+function page(l) {
+  const hi = l === 1;
+  const t = (k) => { if (!S[k]) throw new Error('missing string ' + k); return S[k][l]; };
+  const pre = hi ? '/hi' : '';
+  const url = BASE + pre + SLUG;
+  const input = (f, label, extra = '') => `<label>${t(label)}<input data-f="${f}" ${extra}></label>`;
+  const stateSel = (f, label) => `<label>${t(label)}<select data-f="${f}" data-states></select></label>`;
+  const li = (...k) => '<ul>' + k.map((x) => `<li>${t(x)}</li>`).join('') + '</ul>';
+  const faq = [1, 2, 3].map((n) => ({ '@type': 'Question', name: t('q' + n), acceptedAnswer: { '@type': 'Answer', text: t('a' + n) } }));
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: t('badge'), url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq },
+  ];
+  const js = Object.fromEntries(Object.keys(S).map((k) => [k, S[k][l]]));
+  return `<!doctype html>
+<html lang="${hi ? 'hi-IN' : 'en-IN'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${t('title').replace(/&/g, '&amp;')}</title>
+<meta name="description" content="${t('desc')}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="en-in" href="${BASE + SLUG}">
+<link rel="alternate" hreflang="hi-in" href="${BASE}/hi${SLUG}">
+<link rel="alternate" hreflang="x-default" href="${BASE + SLUG}">
+<meta property="og:title" content="${t('h1')}">
+<meta property="og:description" content="${t('desc')}">
+<meta property="og:url" content="${url}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/free-tools/gst.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="/hn-analytics.js" defer></script>
+</head>
+<body>
+
+<div id="landing">
+<header class="wrap top">
+  <a class="logo" href="${pre}/"><i>H</i>HisaabNow</a>
+  <nav><a href="${pre}/tools/">${t('tools')}</a><a href="#pricing">${t('pricing')}</a><a href="${pre}/blog/">${t('blog')}</a><a href="${hi ? BASE + SLUG : BASE + '/hi' + SLUG}">${hi ? 'English' : 'हिंदी'}</a></nav>
+  <div class="acts"><button class="btn2" data-act="login">${t('login')}</button><button class="btn" data-act="create">${t('start')}</button></div>
+</header>
+<main>
+<section class="wrap hero">
+  <div>
+    <span class="badge">${t('badge')}</span>
+    <h1>${t('h1')}</h1>
+    <p class="lead">${t('lead')}</p>
+    <ul class="ticks"><li>${t('t1')}</li><li>${t('t2')}</li><li>${t('t3')}</li><li>${t('t4')}</li></ul>
+    <div class="row"><button class="btn" data-act="create">${t('cta')} →</button><a class="btn2" href="#how">${t('how')}</a></div>
+  </div>
+  <div aria-hidden="true">
+    <div class="card sample">
+      <b>Tiwari Electronics</b><div class="muted">GSTIN 09ABCDE1234F1Z5</div>
+      <div class="l"><span>LED TV 32" × 1</span><span>₹14,000</span></div>
+      <div class="l"><span>Table Fan × 2</span><span>₹5,000</span></div>
+      <div class="l"><span>CGST 9% + SGST 9%</span><span>₹3,420</span></div>
+      <div class="t"><span>${t('total')}</span><span>₹22,420</span></div>
+    </div>
+  </div>
+</section>
+<section class="wrap grid">${[1, 2, 3, 4].map((n) => `<div class="card feat"><b>${t('f' + n)}</b><span>${t('f' + n + 'd')}</span></div>`).join('')}</section>
+<section class="wrap" id="how"><h2>${t('howTitle')}</h2><div class="grid">${['h1s', 'h2s', 'h3s'].map((k) => `<div class="card feat">${t(k)}</div>`).join('')}</div></section>
+<section class="wrap" id="pricing"><h2>${t('pricing')}</h2><div class="grid">
+  <div class="card plan"><b>${t('free')}</b><div class="price">₹0</div>${li('p1a', 'p1b', 'p1c')}<button class="btn2" data-act="create">${t('start')}</button></div>
+  <div class="card plan hot"><b>${t('pro')}</b><div class="price">₹249<small>${t('mo')}</small></div><span class="muted">${t('yr')}</span>${li('p2a', 'p2b', 'p2c', 'p2d')}<button class="btn" data-act="plans">${t('upPro')}</button></div>
+  <div class="card plan"><b>${t('biz')}</b><div class="price">₹399<small>${t('mo')}</small></div>${li('p3a', 'p3b')}<button class="btn2" disabled>${t('soon')}</button></div>
+</div></section>
+<section class="wrap tools"><h2>${t('moreTools')}</h2><div class="grid">
+  <a class="card" href="${pre}/tools/gst-calculator">${t('tool1')}</a><a class="card" href="${pre}/tools/profit-margin-calculator">${t('tool2')}</a><a class="card" href="/tools/discount-calculator">${t('tool3')}</a><a class="card" href="${pre}/tools/">${t('tool4')}</a>
+</div></section>
+<section class="wrap prose"><h2>${t('faq')}</h2>${[1, 2, 3].map((n) => `<h3>${t('q' + n)}</h3><p>${t('a' + n)}</p>`).join('')}<p><a class="link" href="${pre}/blog/gst-invoice-format">${t('guide')} →</a></p></section>
+</main>
+<footer><div class="wrap">© HisaabNow · <a href="${pre}/">hisaabnow.com</a></div></footer>
+</div>
+
+<div id="app" class="app" hidden>
+<aside class="side">
+  <a class="logo" href="${url}"><i>H</i>HisaabNow</a>
+  <button class="nav on" data-view="editor">${t('nInvoice')}</button>
+  <button class="nav" data-view="history">${t('nList')}</button>
+  <button class="link" data-act="logout" hidden>${t('logout')}</button>
+  <div class="upbox"><b>${t('nPlan')}</b><div id="usage"></div><div class="bar"><i id="usebar"></i></div><button class="btn" data-act="plans">${t('upPro')}</button></div>
+</aside>
+<div class="main">
+  <div class="mbar"><span id="who"></span></div>
+  <div class="pad" id="editor">
+    <div class="head"><div><h2>${t('createT')}</h2><div class="muted">${t('createS')}</div></div>
+      <div class="row"><button class="btn2" data-act="new">${t('newInv')}</button><button class="btn2" data-act="save">${t('save')}</button><button class="btn2" data-act="share">${t('wa')}</button><button class="btn" data-act="pdf">${t('pdf')}</button></div></div>
+    <div class="cols">
+      <div class="form">
+        <details class="card" open><summary>${t('biz_d')}</summary><div class="f">
+          ${input('seller.name', 'name', 'maxlength="120" autocomplete="organization"')}${input('seller.gstin', 'gstin', 'maxlength="15"')}${stateSel('seller.state', 'stateL')}${input('seller.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('seller.address', 'address', 'maxlength="300"')}${input('seller.upi', 'upi', 'maxlength="100"')}
+          <label id="logoRow" hidden>${t('logoL')}<input type="file" id="logo" accept="image/png,image/jpeg"></label>
+        </div><div class="err" id="err-seller"></div></details>
+        <details class="card" open><summary>${t('cust_d')}</summary><div class="f">
+          ${input('buyer.name', 'cname', 'maxlength="120"')}${input('buyer.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('buyer.gstin', 'cgstin', 'maxlength="15"')}${stateSel('buyer.state', 'stateL')}${input('buyer.address', 'address', 'maxlength="300"')}
+        </div><div class="err" id="err-buyer"></div></details>
+        <details class="card" open><summary>${t('items_d')}</summary><div id="items"></div><button type="button" class="link" data-act="add">${t('add')}</button>
+          <div><label class="muted"><input type="checkbox" data-f="inclusive">${t('incl')}</label></div></details>
+        <details class="card" open><summary>${t('inv_d')}</summary><div class="f">
+          ${input('number', 'number', 'maxlength="16"')}${input('date', 'date', 'type="date"')}${input('due', 'due', 'type="date"')}${stateSel('pos', 'pos')}${input('disc', 'discL', 'inputmode="decimal"')}
+          <label>${t('discType')}<select data-f="discType"><option value="pct">%</option><option value="amt">₹</option></select></label>
+          ${input('notes', 'notes', 'maxlength="500"')}${input('terms', 'terms', 'maxlength="200"')}
+        </div></details>
+      </div>
+      <div class="prev"><div class="paper" id="paper"></div></div>
+    </div>
+    <div class="mob"><button class="btn2" data-act="preview">${t('prevBtn')}</button><button class="btn2" data-act="save">${t('save')}</button><button class="btn" data-act="pdf">PDF</button><button class="btn2" data-act="share">WhatsApp</button></div>
+  </div>
+  <div class="pad" id="history" hidden><div class="head"><h2>${t('nList')}</h2></div><div class="list" id="list"></div></div>
+</div>
+</div>
+
+<div class="modal" id="login" hidden><div class="card">
+  <b>${t('loginT')}</b><p class="muted">${t('otpNote')}</p>
+  <div id="otpStep1"><label>${t('mobileL')}<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><p><button class="btn" id="sendOtp" data-act="send">${t('sendOtp')}</button></p></div>
+  <div id="otpStep2" hidden><label>${t('otpL')}<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><p><button class="btn" id="verifyOtp" data-act="verify">${t('verify')}</button></p></div>
+  <div class="err" id="otpErr" role="alert"></div><div id="recaptcha"></div>
+  <button class="link" data-act="close">${t('close')}</button>
+</div></div>
+<div class="modal" id="plansModal" hidden><div class="card">
+  <b>${t('nPlan')}</b>${li('p2a', 'p2b', 'p2c', 'p2d')}
+  <p class="row"><button class="btn" data-act="buy-monthly">${t('monthly')}</button><button class="btn2" data-act="buy-annual">${t('annual')}</button></p>
+  <button class="link" data-act="close">${t('close')}</button>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
+<script src="/free-tools/gst-core.js"></script>
+<script src="/free-tools/gst-app.js"></script>
+</body>
+</html>
+`;
+}
+
+const root = path.join(__dirname, '..');
+for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
+  fs.mkdirSync(path.join(root, dir), { recursive: true });
+  fs.writeFileSync(path.join(root, dir, 'gst-invoice-generator.html'), page(l));
+}
+console.log('built');
