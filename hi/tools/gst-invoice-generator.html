@@ -109,7 +109,7 @@
           "name": "क्या मेरा डेटा सेव या अपलोड होता है?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "कोई डेटा अपलोड नहीं होता। इनवॉइस आपके ब्राउज़र में बनता है। आपकी बिज़नेस डिटेल इसी डिवाइस पर याद रहती है ताकि दोबारा टाइप न करनी पड़े।"
+            "text": "PDF डाउनलोड आपके ब्राउज़र में ही होता है, कुछ अपलोड नहीं होता। अगर आप बिल सेव करते हैं, तो मोबाइल OTP से पुष्टि के बाद वह आपके अकाउंट में ऑनलाइन सेव होता है। आपकी बिज़नेस डिटेल इस डिवाइस पर भी याद रहती है।"
           }
         },
         {
@@ -130,6 +130,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tools/tools.css">
 <script src="/hn-analytics.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/free-tools/gst-embed.css?v=1">
+<link rel="stylesheet" href="/free-tools/gst-page.css?v=1">
 </head>
 <body>
 <nav class="nav"><div class="wrap nav-inner">
@@ -141,36 +144,52 @@
 </div></nav>
 <nav class="breadcrumb" aria-label="Breadcrumb"><div class="wrap"><a href="/hi/">होम</a><span class="sep">›</span><a href="/hi/tools/">फ्री टूल्स</a><span class="sep">›</span><span>फ्री GST इनवॉइस जनरेटर और बिल टेम्पलेट</span></div></nav>
 <main>
-<section class="hero"><div class="narrow"><div class="badge">फ्री · साइनअप नहीं · मोबाइल पर चलता है</div><h1>फ्री GST इनवॉइस जनरेटर और बिल टेम्पलेट</h1><p>अपनी दुकान, ग्राहक और आइटम भरें — प्रिंट या PDF के लिए तैयार GST इनवॉइस पाएं। यह GSTIN की गलती पकड़ता है और CGST/SGST या IGST अपने आप बांटता है। साइनअप नहीं।</p></div></section>
-<div class="narrow"><div class="cta" style="margin:20px 0 8px"><h2>फ्री GST इनवॉइस टेम्पलेट (Excel) डाउनलोड करें</h2><p>HSN, CGST/SGST/IGST फ़ॉर्मूले, राउंड ऑफ़ और शब्दों में रकम वाला .xlsx GST बिल फ़ॉर्मेट। ग्राहक का राज्य चुनें, यह अपने आप CGST+SGST और IGST के बीच बदल जाता है। Excel, Google Sheets और LibreOffice में चलता है।</p><p><a class="btn" href="/tools/gst-invoice-template-excel.xlsx" download>Excel टेम्पलेट डाउनलोड करें (.xlsx)</a></p><p class="privacy">स्प्रेडशीट नहीं चाहिए? नीचे का ऑनलाइन जनरेटर इस्तेमाल करें और PDF सेव करें।</p></div></div>
+<section class="hero"><div class="narrow"><div class="badge">फ्री · साइनअप नहीं · मोबाइल पर चलता है</div><h1>फ्री GST इनवॉइस जनरेटर और बिल टेम्पलेट</h1><p>अपनी दुकान, ग्राहक और आइटम भरें — PDF डाउनलोड के लिए तैयार GST इनवॉइस पाएं। यह GSTIN की गलती पकड़ता है और CGST/SGST या IGST अपने आप बांटता है। साइनअप नहीं।</p><div class="gst-acts"><a class="p" href="#app">फ्री GST बिल बनाएं →</a><a href="/tools/gst-invoice-template-excel.xlsx" download>Excel टेम्पलेट डाउनलोड करें (.xlsx)</a></div></div></section>
+<!--gstx:app-->
+<div class="gstx">
+<div id="app" class="app">
+<aside class="side">
+  <button class="nav on" data-view="editor">GST बिल</button>
+  <button class="nav" data-view="history">मेरे बिल</button>
+  <button class="link" data-act="logout" hidden>लॉग आउट</button>
+  <div class="upbox"><b>Pro लें</b><div id="usage"></div><div class="bar"><i id="usebar"></i></div><button class="btn" data-act="plans">Pro लें</button></div>
+</aside>
+<div class="main">
+  <div class="mbar"><span id="who"></span></div>
+  <div class="pad" id="editor">
+    <div class="head"><div><h2>GST बिल बनाएं</h2><div class="muted">जानकारी भरें, प्रीव्यू साथ-साथ देखें</div></div>
+      <div class="row"><button class="btn2" data-act="new">नया बिल</button><button class="btn2" data-act="save">बिल सेव करें</button><button class="btn2" data-act="share">WhatsApp (Pro)</button><button class="btn" data-act="pdf">PDF डाउनलोड</button></div></div>
+    <div class="cols">
+      <div class="form">
+        <details class="card" open><summary>आपका व्यापार</summary><div class="f">
+          <label>व्यापार का नाम<input data-f="seller.name" maxlength="120" autocomplete="organization"></label><label>GSTIN (न हो तो खाली छोड़ें)<input data-f="seller.gstin" maxlength="15"></label><label>राज्य<select data-f="seller.state" data-states></select></label><label>फ़ोन<input data-f="seller.phone" maxlength="15" inputmode="tel"></label><label>पता<input data-f="seller.address" maxlength="300"></label><label>UPI ID (पेमेंट QR दिखेगा)<input data-f="seller.upi" maxlength="100"></label>
+          <label id="logoRow" hidden>आपका लोगो (300 KB से कम)<input type="file" id="logo" accept="image/png,image/jpeg"></label>
+        </div><div class="err" id="err-seller"></div></details>
+        <details class="card" open><summary>ग्राहक</summary><div class="f">
+          <label>ग्राहक का नाम<input data-f="buyer.name" maxlength="120"></label><label>फ़ोन<input data-f="buyer.phone" maxlength="15" inputmode="tel"></label><label>ग्राहक का GSTIN (वैकल्पिक)<input data-f="buyer.gstin" maxlength="15"></label><label>राज्य<select data-f="buyer.state" data-states></select></label><label>पता<input data-f="buyer.address" maxlength="300"></label>
+        </div><div class="err" id="err-buyer"></div></details>
+        <details class="card" open><summary>सामान</summary><div class="err" id="gstOff" hidden>GSTIN खाली है, इसलिए GST बंद है। <button type="button" class="link" data-act="gstin">GSTIN जोड़ें</button></div><div id="items"></div><button type="button" class="link" data-act="add">+ सामान जोड़ें</button>
+          <div><label class="muted"><input type="checkbox" data-f="inclusive">रेट में GST शामिल है</label></div></details>
+        <details class="card" open><summary>बिल की जानकारी</summary><div class="f">
+          <label>बिल नंबर (खाली = अपने आप)<input data-f="number" maxlength="16"></label><label>बिल की तारीख<input data-f="date" type="date"></label><label>भुगतान की तारीख<input data-f="due" type="date"></label><label>सप्लाई की जगह<select data-f="pos" data-states></select></label><label>बिल पर छूट<input data-f="disc" inputmode="decimal"></label>
+          <label>छूट का प्रकार<select data-f="discType"><option value="pct">%</option><option value="amt">₹</option></select></label>
+          <label>नोट<input data-f="notes" maxlength="500"></label><label>शर्तें<input data-f="terms" maxlength="200"></label>
+        </div></details>
+      </div>
+      <div class="prev"><div class="paper" id="paper"></div></div>
+    </div>
+    <div class="mob"><button class="btn2" data-act="preview">प्रीव्यू / बदलें</button><button class="btn2" data-act="save">बिल सेव करें</button><button class="btn" data-act="pdf">PDF</button><button class="btn2" data-act="share">WhatsApp</button></div>
+  </div>
+  <div class="pad" id="history" hidden><div class="head"><b>मेरे बिल</b></div><div class="list" id="list"></div></div>
+</div>
+</div>
+</div>
+<!--/gstx:app-->
+<div class="narrow"><div class="cta" style="margin:20px 0 8px"><h2>फ्री GST इनवॉइस टेम्पलेट (Excel) डाउनलोड करें</h2><p>HSN, CGST/SGST/IGST फ़ॉर्मूले, राउंड ऑफ़ और शब्दों में रकम वाला .xlsx GST बिल फ़ॉर्मेट। ग्राहक का राज्य चुनें, यह अपने आप CGST+SGST और IGST के बीच बदल जाता है। Excel, Google Sheets और LibreOffice में चलता है।</p><p><a class="btn" href="/tools/gst-invoice-template-excel.xlsx" download>Excel टेम्पलेट डाउनलोड करें (.xlsx)</a></p><p class="privacy">स्प्रेडशीट नहीं चाहिए? ऊपर का ऑनलाइन जनरेटर इस्तेमाल करें और PDF डाउनलोड करें।</p></div></div>
 <div class="narrow">
-<div class="tool" id="inv-app">
-  <h2 style="font-size:18px;margin-bottom:10px;">आपका बिज़नेस</h2>
-  <div class="row two"><div><label for="s-name">बिज़नेस का नाम</label><input id="s-name" autocomplete="organization"></div><div><label for="s-phone">फ़ोन (ज़रूरी नहीं)</label><input id="s-phone" inputmode="tel"></div></div>
-  <div class="row"><div><label for="s-addr">पता</label><textarea id="s-addr" rows="2"></textarea></div></div>
-  <div class="row two"><div><label for="s-gstin">GSTIN (रजिस्टर्ड नहीं हैं तो खाली छोड़ें)</label><input id="s-gstin" maxlength="15" style="text-transform:uppercase"><div class="hint" id="s-gstin-msg"></div></div><div><label for="s-state">आपका राज्य</label><select id="s-state"></select></div></div>
-  <h2 style="font-size:18px;margin:18px 0 10px;">ग्राहक</h2>
-  <div class="row two"><div><label for="b-name">ग्राहक का नाम</label><input id="b-name"></div><div><label for="b-gstin">ग्राहक का GSTIN (अगर है)</label><input id="b-gstin" maxlength="15" style="text-transform:uppercase"><div class="hint" id="b-gstin-msg"></div></div></div>
-  <div class="row two"><div><label for="b-addr">ग्राहक का पता</label><textarea id="b-addr" rows="2"></textarea></div><div><label for="b-state">प्लेस ऑफ़ सप्लाई (ग्राहक का राज्य)</label><select id="b-state"></select><div class="hint" id="inv-supply"></div></div></div>
-  <h2 style="font-size:18px;margin:18px 0 10px;">इनवॉइस</h2>
-  <div class="row two"><div><label for="inv-no">इनवॉइस नंबर</label><input id="inv-no" maxlength="16" value="INV-001"></div><div><label for="inv-date">इनवॉइस की तारीख</label><input id="inv-date" type="date"></div></div>
-  <h2 style="font-size:18px;margin:18px 0 6px;">सामान / सेवाएं</h2>
-  <div class="items-wrap"><table class="items"><thead><tr><th style="width:30%">विवरण</th><th>HSN/SAC</th><th style="width:8%">मात्रा</th><th style="width:9%">यूनिट</th><th>रेट ₹ (GST से पहले)</th><th style="width:10%">GST</th><th>रकम</th><th></th></tr></thead><tbody id="inv-items"></tbody></table></div>
-  <div id="inv-gst-note" class="hint bad" style="display:none;margin:0 0 10px;font-size:14px;">GST नहीं जुड़ा क्योंकि ऊपर GSTIN खाली है — बिना GST रजिस्ट्रेशन के बिज़नेस GST नहीं ले सकता। इन आइटम पर GST जोड़ने के लिए अपना GSTIN डालें।</div>
-  <button type="button" class="btn ghost" id="inv-add">+ आइटम जोड़ें</button>
-  <div class="row" style="margin-top:14px;"><div><label for="inv-notes">नोट्स (ज़रूरी नहीं) — बैंक डिटेल, शर्तें</label><textarea id="inv-notes" rows="2"></textarea></div></div>
-  <div class="inv-sumbox"><div id="inv-sum"></div><div><button type="button" class="btn" id="inv-make">इनवॉइस बनाएं</button></div></div>
-  <ul id="inv-errors" style="display:none"></ul>
-  <p class="privacy">🔒 कुछ भी अपलोड नहीं होता। इनवॉइस आपके ब्राउज़र में बनता है; आपकी बिज़नेस डिटेल सिर्फ़ इसी फ़ोन/कंप्यूटर पर याद रहती है।</p>
-</div>
-<div id="inv-preview-wrap" style="display:none;margin-bottom:30px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="font-size:20px;">आपका इनवॉइस</h2><button type="button" class="btn" id="inv-print">प्रिंट / PDF सेव करें</button></div>
-  <div id="inv-preview"></div>
-  <p class="privacy">टिप: प्रिंट विंडो में "Save as PDF" चुनें — PDF बनेगी जिसे WhatsApp पर भेज सकते हैं। (इनवॉइस अंग्रेज़ी में बनता है।)</p>
-</div>
 <div class="content">
 <h2>GST बिल टेम्पलेट ढूंढ रहे हैं?</h2>
-<p>GST invoice template Excel में चाहिए? <a href="/tools/gst-invoice-template-excel.xlsx" download>हमारा फ्री टेम्पलेट डाउनलोड करें</a>: इसमें CGST, SGST और IGST के फ़ॉर्मूले, राउंड ऑफ़ और शब्दों में रकम पहले से हैं, आपको बस आइटम और रेट भरने हैं। साधारण Word या Excel वाले GST बिल टेम्पलेट में मुश्किल काम फिर भी आपको करना पड़ता है: CGST और SGST (या IGST) निकालना, राउंड ऑफ़ करना और रकम शब्दों में लिखना — और एक गलत फ़ॉर्मूला से पूरा बिल गलत। यह जनरेटर ऐसा GST बिल टेम्पलेट है जो खुद भरता है। दुकान की जानकारी एक बार डालें, आइटम के साथ HSN कोड और GST रेट डालें — यह टैक्स का बंटवारा, कुल रकम और शब्दों में रकम खुद निकालता है, फिर प्रिंट या PDF के लिए साफ़ A4 इनवॉइस देता है।</p>
+<p>GST invoice template Excel में चाहिए? <a href="/tools/gst-invoice-template-excel.xlsx" download>हमारा फ्री टेम्पलेट डाउनलोड करें</a>: इसमें CGST, SGST और IGST के फ़ॉर्मूले, राउंड ऑफ़ और शब्दों में रकम पहले से हैं, आपको बस आइटम और रेट भरने हैं। साधारण Word या Excel वाले GST बिल टेम्पलेट में मुश्किल काम फिर भी आपको करना पड़ता है: CGST और SGST (या IGST) निकालना, राउंड ऑफ़ करना और रकम शब्दों में लिखना — और एक गलत फ़ॉर्मूला से पूरा बिल गलत। यह जनरेटर ऐसा GST बिल टेम्पलेट है जो खुद भरता है। दुकान की जानकारी एक बार डालें, आइटम के साथ HSN कोड और GST रेट डालें — यह टैक्स का बंटवारा, कुल रकम और शब्दों में रकम खुद निकालता है, फिर PDF डाउनलोड के लिए साफ़ A4 इनवॉइस देता है।</p>
 <h2>GST इनवॉइस में क्या-क्या होना चाहिए</h2>
 <p>GST टैक्स इनवॉइस में ये जानकारी ज़रूरी है। यह जनरेटर सब अपने आप जोड़ देता है:</p>
 <ol>
@@ -191,14 +210,24 @@
 </ul>
 <p>जनरेटर सही हेडिंग अपने आप चुन लेता है।</p>
 <h2>इनवॉइस को PDF में कैसे सेव करें</h2>
-<p><strong>इनवॉइस बनाएं</strong> पर क्लिक करें, प्रीव्यू देखें, फिर <strong>प्रिंट / PDF सेव करें</strong>। प्रिंटर में "Save as PDF" चुनें। फिर वह PDF ग्राहक को WhatsApp या ईमेल पर भेज दें।</p>
+<p>जानकारी भरें, लाइव प्रीव्यू देखें, फिर <strong>PDF</strong> (कंप्यूटर पर <strong>PDF डाउनलोड</strong>) दबाएं। फ़ाइल आपके फ़ोन या कंप्यूटर में डाउनलोड हो जाती है, जिसे WhatsApp या ईमेल पर भेज सकते हैं।</p>
 <p>पहले टैक्स चेक करना है? <a href="/hi/tools/gst-calculator">GST कैलकुलेटर</a> इस्तेमाल करें।</p>
 <aside class="cta"><h2>रोज़ बिल बनाते हैं? HisaabNow से बनाइए</h2><p>HisaabNow सेकंडों में HSN कोड और CGST/SGST वाले GST बिल बनाता है, WhatsApp पर रसीद भेजता है और हर बिक्री पर असली मुनाफ़ा दिखाता है।</p><p style="margin-top:12px;"><a class="btn" href="https://app.hisaabnow.com/?utm_source=website&utm_medium=tools&utm_campaign=gst-invoice-generator-hi">HisaabNow फ्री में आज़माएं (7 दिन)</a></p>
 <p style="margin:14px 0 4px;font-weight:700;font-size:14px;">ये भी काम के हैं</p><div class="related"><a href="/hi/tools/gst-calculator">GST कैलकुलेटर</a><a href="/hi/tools/profit-margin-calculator">मुनाफ़ा (मार्जिन) कैलकुलेटर</a><a href="/hi/blog/gst-invoice-format">GST बिल फॉर्मेट गाइड</a><a href="/hi/grocery-billing-software">ग्रोसरी बिलिंग सॉफ्टवेयर</a></div></aside>
 <section class="hn-added" style="max-width:820px;margin:0 auto;padding:28px 20px;">
-<h2>GST इनवॉइस जनरेटर कैसे काम करता है?</h2><p>GST इनवॉइस जनरेटर का उपयोग करना बेहद आसान है। यह टूल आपको GST नियमों के अनुसार सही इनवॉइस बनाने में मदद करता है। उदाहरण के लिए, अगर आप दिल्ली में एक रजिस्टर्ड बिज़नेस हैं और मुंबई में ग्राहक को सामान भेज रहे हैं, तो आपको IGST लगाना होगा। जनरेटर में ग्राहक का राज्य चुनते ही यह अपने आप CGST/SGST और IGST के बीच सही बंटवारा कर देता है। HisaabNow के GST इनवॉइस जनरेटर में आपको बस अपने बिज़नेस की जानकारी, ग्राहक की जानकारी और आइटम के HSN कोड और GST रेट डालने होते हैं। यह जनरेटर सभी गणनाएं खुद करता है और आपको एक प्रिंट या PDF के लिए तैयार इनवॉइस देता है।</p>
+<h2>GST इनवॉइस जनरेटर कैसे काम करता है?</h2><p>GST इनवॉइस जनरेटर का उपयोग करना बेहद आसान है। यह टूल आपको GST नियमों के अनुसार सही इनवॉइस बनाने में मदद करता है। उदाहरण के लिए, अगर आप दिल्ली में एक रजिस्टर्ड बिज़नेस हैं और मुंबई में ग्राहक को सामान भेज रहे हैं, तो आपको IGST लगाना होगा। जनरेटर में ग्राहक का राज्य चुनते ही यह अपने आप CGST/SGST और IGST के बीच सही बंटवारा कर देता है। HisaabNow के GST इनवॉइस जनरेटर में आपको बस अपने बिज़नेस की जानकारी, ग्राहक की जानकारी और आइटम के HSN कोड और GST रेट डालने होते हैं। यह जनरेटर सभी गणनाएं खुद करता है और आपको एक PDF डाउनलोड के लिए तैयार इनवॉइस देता है।</p>
 </section>
-<section class="faq"><h2>अक्सर पूछे जाने वाले सवाल</h2><details><summary>क्या Excel में फ्री GST इनवॉइस टेम्पलेट है?</summary><p>हां। इस पेज से .xlsx टेम्पलेट डाउनलोड करें; यह आपके डाले आइटम से CGST/SGST या IGST, राउंड ऑफ़ और शब्दों में रकम खुद निकालता है। स्प्रेडशीट नहीं चाहिए तो ऑनलाइन जनरेटर से PDF बनाएं।</p></details><details><summary>क्या इस टूल से बना इनवॉइस मान्य है?</summary><p>इसमें GST टैक्स इनवॉइस के सभी ज़रूरी फ़ील्ड हैं। सही जानकारी भरना आपकी ज़िम्मेदारी है — आपका GSTIN, HSN कोड और हर आइटम का सही GST रेट।</p></details><details><summary>क्या मुझे ई-इनवॉइसिंग (IRN) चाहिए?</summary><p>जिन बिज़नेस का टर्नओवर ई-इनवॉइसिंग लिमिट (अभी ₹5 करोड़ — GST पोर्टल पर चेक करें) से ज़्यादा है, उन्हें B2B इनवॉइस ई-इनवॉइस पोर्टल पर IRN के साथ बनाने होते हैं। यह फ्री टूल IRN नहीं बनाता।</p></details><details><summary>क्या बिना GSTIN के बिल बना सकते हैं?</summary><p>हां। अगर आप GST में रजिस्टर्ड नहीं हैं तो GSTIN खाली छोड़ें। आप GST नहीं ले सकते, इसलिए टूल बिना टैक्स का सादा बिल बनाएगा।</p></details><details><summary>क्या मेरा डेटा सेव या अपलोड होता है?</summary><p>कोई डेटा अपलोड नहीं होता। इनवॉइस आपके ब्राउज़र में बनता है। आपकी बिज़नेस डिटेल इसी डिवाइस पर याद रहती है ताकि दोबारा टाइप न करनी पड़े।</p></details><details><summary>इनवॉइस नंबर कैसे रखें?</summary><p>हर वित्त वर्ष में हर इनवॉइस का अलग और क्रम से नंबर रखें, 16 अक्षर तक — जैसे INV-001, INV-002 या 2025-26/001।</p></details></section>
+</div></div>
+<!--gstx:pricing-->
+<div class="gstx">
+<section class="wrap" id="pricing"><h2>प्लान और कीमत</h2><div class="grid">
+  <div class="card plan"><b>फ्री</b><div class="price">₹0</div><ul><li>हर महीने 5 सेव बिल</li><li>PDF डाउनलोड</li><li>बिल पर HisaabNow ब्रांडिंग</li></ul><button class="btn2" data-act="create">फ्री में शुरू करें</button></div>
+  <div class="card plan hot"><b>Pro</b><div class="price">₹99<small>/महीना</small></div><span class="muted">या ₹950 सालाना (20% बचत)</span><ul><li>अनलिमिटेड सेव बिल</li><li>HisaabNow ब्रांडिंग नहीं</li><li>बिल पर आपका लोगो</li><li>WhatsApp पर PDF भेजें</li></ul><button class="btn" data-act="plans">Pro लें</button></div>
+  <div class="card plan biz"><b>Business</b><h3>आपके ब्रांड में आपका अपना बिलिंग ऐप</h3><span class="muted">ऐप पर आपकी दुकान का नाम और लोगो। फ़ोन में डाउनलोड करें और बिलिंग शुरू करें।</span><div class="appdemo"><i>TE</i><span><b>Tiwari Electronics</b><small>आपका ऐप · Android डाउनलोड</small></span></div><ul><li>आपके नाम और लोगो वाला ऐप</li><li>टीम लॉगिन और कई GSTIN</li><li>GST रिपोर्ट और एक्सपोर्ट</li><li>हमारी टीम सेट करके देगी</li></ul><div class="ask">कीमत पूछने पर</div><a class="btn wabtn" target="_blank" rel="noopener" href="https://wa.me/917838361200?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%87%20%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%82%E0%A4%A1%20%E0%A4%95%E0%A4%BE%20%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%97%20%E0%A4%90%E0%A4%AA%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%20(Business%20%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%A8)%E0%A5%A4%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%87%20%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A4%BE%20%E0%A4%A8%E0%A4%BE%E0%A4%AE%3A%20">WhatsApp पर पूछें</a></div>
+</div></section>
+</div>
+<!--/gstx:pricing-->
+<div class="narrow"><div class="content"><section class="faq"><h2>अक्सर पूछे जाने वाले सवाल</h2><details><summary>क्या Excel में फ्री GST इनवॉइस टेम्पलेट है?</summary><p>हां। इस पेज से .xlsx टेम्पलेट डाउनलोड करें; यह आपके डाले आइटम से CGST/SGST या IGST, राउंड ऑफ़ और शब्दों में रकम खुद निकालता है। स्प्रेडशीट नहीं चाहिए तो ऑनलाइन जनरेटर से PDF बनाएं।</p></details><details><summary>क्या इस टूल से बना इनवॉइस मान्य है?</summary><p>इसमें GST टैक्स इनवॉइस के सभी ज़रूरी फ़ील्ड हैं। सही जानकारी भरना आपकी ज़िम्मेदारी है — आपका GSTIN, HSN कोड और हर आइटम का सही GST रेट।</p></details><details><summary>क्या मुझे ई-इनवॉइसिंग (IRN) चाहिए?</summary><p>जिन बिज़नेस का टर्नओवर ई-इनवॉइसिंग लिमिट (अभी ₹5 करोड़ — GST पोर्टल पर चेक करें) से ज़्यादा है, उन्हें B2B इनवॉइस ई-इनवॉइस पोर्टल पर IRN के साथ बनाने होते हैं। यह फ्री टूल IRN नहीं बनाता।</p></details><details><summary>क्या बिना GSTIN के बिल बना सकते हैं?</summary><p>हां। अगर आप GST में रजिस्टर्ड नहीं हैं तो GSTIN खाली छोड़ें। आप GST नहीं ले सकते, इसलिए टूल बिना टैक्स का सादा बिल बनाएगा।</p></details><details><summary>क्या मेरा डेटा सेव या अपलोड होता है?</summary><p>PDF डाउनलोड आपके ब्राउज़र में ही होता है, कुछ अपलोड नहीं होता। अगर आप बिल सेव करते हैं, तो मोबाइल OTP से पुष्टि के बाद वह आपके अकाउंट में ऑनलाइन सेव होता है। आपकी बिज़नेस डिटेल इस डिवाइस पर भी याद रहती है।</p></details><details><summary>इनवॉइस नंबर कैसे रखें?</summary><p>हर वित्त वर्ष में हर इनवॉइस का अलग और क्रम से नंबर रखें, 16 अक्षर तक — जैसे INV-001, INV-002 या 2025-26/001।</p></details></section>
 </div>
 </div>
 </main>
@@ -216,5 +245,25 @@
 </div></footer>
 <script>window.HN_T={"selectState": "राज्य चुनें", "itemPh": "सामान या सेवा", "remove": "हटाएं", "taxableValue": "टैक्सेबल वैल्यू", "roundOff": "राउंड ऑफ़", "total": "कुल", "interState": "दूसरे राज्य की बिक्री → IGST", "intraState": "उसी राज्य की बिक्री → CGST + SGST", "noGstinNote": "GSTIN नहीं है? तो आप GST नहीं ले सकते — यह सादा बिल बनेगा।", "gstinFormat": "GSTIN 15 अक्षरों का होता है: 2 अंक राज्य कोड + 10 अक्षर PAN + 3 और", "gstinChecksum": "इस GSTIN में टाइपिंग की गलती है — आखिरी अक्षर मेल नहीं खाता", "gstinState": "GSTIN में राज्य कोड गलत है", "invNoLong": "इनवॉइस नंबर ज़्यादा से ज़्यादा 16 अक्षर का हो सकता है।", "needSeller": "अपने बिज़नेस का नाम डालें।", "needItem": "कम से कम एक आइटम डालें।", "needPos": "प्लेस ऑफ़ सप्लाई (ग्राहक का राज्य) चुनें।"};</script>
 <script src="/tools/tools.js" defer></script>
+<!--gstx:foot-->
+<div class="gstx">
+<div class="modal" id="login" hidden><div class="card">
+  <b>सेव करने के लिए मोबाइल वेरिफ़ाई करें</b><p class="muted">आपके सेव बिल रखने के लिए नंबर इस्तेमाल होता है।</p>
+  <div id="otpStep1"><label>मोबाइल नंबर<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><p><button class="btn" id="sendOtp" data-act="send">OTP भेजें</button></p></div>
+  <div id="otpStep2" hidden><label>6 अंकों का OTP<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><p><button class="btn" id="verifyOtp" data-act="verify">वेरिफ़ाई करें</button></p></div>
+  <div class="err" id="otpErr" role="alert"></div><div id="recaptcha"></div>
+  <button class="link" data-act="close">बंद करें</button>
+</div></div>
+<div class="modal" id="plansModal" hidden><div class="card">
+  <b>Pro लें</b><ul><li>अनलिमिटेड सेव बिल</li><li>HisaabNow ब्रांडिंग नहीं</li><li>बिल पर आपका लोगो</li><li>WhatsApp पर PDF भेजें</li></ul>
+  <p class="row"><button class="btn" data-act="buy-monthly">₹99 महीना दें</button><button class="btn2" data-act="buy-annual">₹950 सालाना दें (20% बचत)</button></p>
+  <button class="link" data-act="close">बंद करें</button>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script>window.HN_T={"title":"फ्री GST बिल जनरेटर: बिल बनाएं और PDF डाउनलोड करें | HisaabNow","desc":"बिना साइन-अप के फ्री GST बिल बनाएं। CGST, SGST, IGST का हिसाब अपने आप, लाइव प्रीव्यू और PDF डाउनलोड। बिल सेव करने के लिए ही मोबाइल वेरिफ़ाई करें।","badge":"फ्री GST बिल जनरेटर","h1":"कुछ ही सेकंड में प्रोफ़ेशनल GST बिल बनाएं","lead":"GST बिल बनाएं और PDF डाउनलोड करें। छोटे व्यापार, दुकानों और MSME के लिए।","t1":"GST का हिसाब (CGST, SGST, IGST)","t2":"साफ़-सुथरा प्रोफ़ेशनल बिल","t3":"लाइव प्रीव्यू और PDF डाउनलोड","t4":"रजिस्ट्रेशन ज़रूरी नहीं","cta":"फ्री GST बिल बनाएं","how":"कैसे काम करता है","login":"लॉगिन","start":"फ्री में शुरू करें","tools":"फ्री टूल्स","pricing":"प्लान और कीमत","blog":"ब्लॉग","f1":"तेज़ और आसान","f1d":"फ़ॉर्म भरें, बिल साथ-साथ बनता दिखे।","f2":"GST के हिसाब से","f2d":"सप्लाई की जगह से टैक्स, GSTIN जांच, राशि शब्दों में।","f3":"मोबाइल पर आसान","f3d":"काउंटर पर फ़ोन से ही बिल बनाएं।","f4":"सेव करें, दोबारा बनाएं","f4d":"बिल सेव रखने और कॉपी करने के लिए मोबाइल वेरिफ़ाई करें।","howTitle":"कैसे काम करता है","h1s":"1. अपना व्यापार, ग्राहक और सामान भरें।","h2s":"2. लाइव प्रीव्यू देखें।","h3s":"3. PDF डाउनलोड करें, या मोबाइल वेरिफ़ाई करके सेव करें।","free":"फ्री","pro":"Pro","biz":"Business","mo":"/महीना","yr":"या ₹950 सालाना (20% बचत)","p1a":"हर महीने 5 सेव बिल","p1b":"PDF डाउनलोड","p1c":"बिल पर HisaabNow ब्रांडिंग","p2a":"अनलिमिटेड सेव बिल","p2b":"HisaabNow ब्रांडिंग नहीं","p2c":"बिल पर आपका लोगो","p2d":"WhatsApp पर PDF भेजें","bizH":"आपके ब्रांड में आपका अपना बिलिंग ऐप","bizL":"ऐप पर आपकी दुकान का नाम और लोगो। फ़ोन में डाउनलोड करें और बिलिंग शुरू करें।","bizApp":"आपका ऐप · Android डाउनलोड","priceAsk":"कीमत पूछने पर","req":"WhatsApp पर पूछें","bizMsg":"नमस्ते, मुझे अपने ब्रांड का बिलिंग ऐप चाहिए (Business प्लान)। मेरे व्यापार का नाम: ","p3c":"आपके नाम और लोगो वाला ऐप","p3d":"हमारी टीम सेट करके देगी","p3a":"टीम लॉगिन और कई GSTIN","p3b":"GST रिपोर्ट और एक्सपोर्ट","soon":"जल्द आ रहा है","upPro":"Pro लें","monthly":"₹99 महीना दें","annual":"₹950 सालाना दें (20% बचत)","moreTools":"और फ्री टूल्स","tool1":"GST कैलकुलेटर","tool2":"प्रॉफ़िट मार्जिन कैलकुलेटर","tool3":"डिस्काउंट कैलकुलेटर","tool4":"सभी फ्री टूल्स","faq":"आम सवाल","q1":"क्या यह सच में फ्री है?","a1":"हाँ। बिल बनाने और डाउनलोड करने के लिए अकाउंट नहीं चाहिए। फ्री प्लान में महीने के 5 बिल सेव होते हैं।","q2":"मेरे पास GSTIN नहीं है, क्या इस्तेमाल कर सकते हैं?","a2":"हाँ। GSTIN खाली छोड़ें: टैक्स नहीं जुड़ेगा और दस्तावेज़ पर Bill लिखा होगा।","q3":"क्या इससे GST रिटर्न भरता है?","a3":"नहीं। यह सिर्फ़ बिल बनाता है, GST पोर्टल से जुड़ा नहीं है।","guide":"GST बिल फ़ॉर्मेट गाइड पढ़ें","nInvoice":"GST बिल","nList":"मेरे बिल","gstOff":"GSTIN खाली है, इसलिए GST बंद है।","addGstin":"GSTIN जोड़ें","done":"सेव और डाउनलोड हो गया। मेरे बिल में देखें।","nPlan":"Pro लें","createT":"GST बिल बनाएं","createS":"जानकारी भरें, प्रीव्यू साथ-साथ देखें","newInv":"नया बिल","save":"बिल सेव करें","savedBtn":"सेव हो गया ✓","saving":"सेव हो रहा है…","pdf":"PDF डाउनलोड","wa":"WhatsApp (Pro)","prevBtn":"प्रीव्यू / बदलें","biz_d":"आपका व्यापार","cust_d":"ग्राहक","items_d":"सामान","inv_d":"बिल की जानकारी","name":"व्यापार का नाम","cname":"ग्राहक का नाम","phone":"फ़ोन","address":"पता","gstin":"GSTIN (न हो तो खाली छोड़ें)","cgstin":"ग्राहक का GSTIN (वैकल्पिक)","stateL":"राज्य","upi":"UPI ID (पेमेंट QR दिखेगा)","logoL":"आपका लोगो (300 KB से कम)","number":"बिल नंबर (खाली = अपने आप)","date":"बिल की तारीख","due":"भुगतान की तारीख","pos":"सप्लाई की जगह","incl":"रेट में GST शामिल है","discL":"बिल पर छूट","discType":"छूट का प्रकार","notes":"नोट","terms":"शर्तें","item":"सामान","qty":"मात्रा","price":"रेट","hsn":"HSN/SAC","unit":"इकाई","itemDisc":"छूट %","remove":"हटाएं","add":"+ सामान जोड़ें","selectState":"राज्य चुनें","yourBusiness":"आपका व्यापार","cashCustomer":"नकद ग्राहक","billTo":"ग्राहक","amount":"राशि","discount":"छूट","taxable":"टैक्स योग्य राशि","roundOff":"राउंड ऑफ़","total":"कुल","loginT":"सेव करने के लिए मोबाइल वेरिफ़ाई करें","mobileL":"मोबाइल नंबर","sendOtp":"OTP भेजें","otpL":"6 अंकों का OTP","verify":"वेरिफ़ाई करें","close":"बंद करें","logout":"लॉग आउट","otpNote":"आपके सेव बिल रखने के लिए नंबर इस्तेमाल होता है।","open":"खोलें","duplicate":"कॉपी करें","noInvoices":"अभी कोई बिल सेव नहीं है।","loading":"लोड हो रहा है…","freePlan":"फ्री: महीने के 5 सेव बिल","usedMonth":"फ्री बिल इस महीने इस्तेमाल","proActive":"Pro चालू है","needName":"व्यापार का नाम लिखें।","needItem":"रेट के साथ कम से कम एक सामान जोड़ें।","needDate":"बिल की तारीख डालें।","needPos":"सप्लाई की जगह चुनें।","gstin_format":"GSTIN 15 अक्षरों का होता है।","gstin_checksum":"GSTIN जांचें, उसमें गलती है।","gstin_state":"GSTIN में राज्य कोड गलत है।","reverse":"रिवर्स चार्ज: नहीं","signFor":"वास्ते","signatory":"अधिकृत हस्ताक्षरकर्ता","making":"PDF बन रहा है…","downloaded":"PDF डाउनलोड हो गया।","pdfFail":"PDF नहीं बन पाया। इंटरनेट जांचकर दोबारा करें।","waText":"बिल","attach":"PDF डाउनलोड हो गया, WhatsApp में जोड़ें।","saved":"बिल सेव हुआ:","cloudFail":"सेव नहीं हुआ: सर्वर से जुड़ नहीं पाए। दोबारा कोशिश करें।","badMobile":"10 अंकों का मोबाइल नंबर डालें।","otpFail":"OTP नहीं भेजा जा सका। एक मिनट बाद कोशिश करें।","badOtp":"OTP सही नहीं है।","logoBig":"लोगो 300 KB से छोटा होना चाहिए।","opening":"पेमेंट खुल रहा है…","payOff":"ऑनलाइन पेमेंट अभी उपलब्ध नहीं है। बाद में कोशिश करें।","pay_success":"पेमेंट मिल गया। Pro चालू है।","pay_failed":"पेमेंट पूरा नहीं हुआ।","pay_pending":"पेमेंट की जांच हो रही है। कुछ मिनट बाद रिफ़्रेश करें।"};</script>
+<script src="/free-tools/gst-core.js"></script>
+<script src="/free-tools/gst-app.js?v=4"></script>
+<!--/gstx:foot-->
 </body>
 </html>

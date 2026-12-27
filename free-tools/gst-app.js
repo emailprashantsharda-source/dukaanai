@@ -73,8 +73,9 @@
       '<table><thead><tr><th>#</th><th>' + esc(t('item')) + '</th><th class="r">' + esc(t('qty')) + '</th><th class="r">' + esc(t('price')) + '</th>' + (r.registered ? '<th class="r">GST</th>' : '') + '<th class="r">' + esc(t('amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="tot">' + (r.discount ? line(t('discount'), r.discount) : '') + (r.registered ? line(t('taxable'), r.taxable) + (r.inter ? line('IGST', r.igst) : line('CGST', r.cgst) + line('SGST', r.sgst)) : '') +
       (r.roundOff ? line(t('roundOff'), r.roundOff) : '') + line(t('total'), r.grand, 'g') + '</div>' +
-      '<p>' + esc(C.amountInWords(r.grand)) + '</p>' + (data.notes ? '<p><b>' + esc(t('notes')) + ':</b> ' + esc(data.notes) + '</p>' : '') + (data.terms ? '<p><b>' + esc(t('terms')) + ':</b> ' + esc(data.terms) + '</p>' : '') +
+      '<p>' + esc(C.amountInWords(r.grand)) + '</p>' + (r.registered ? '<p>' + esc(t('reverse')) + '</p>' : '') + (data.notes ? '<p><b>' + esc(t('notes')) + ':</b> ' + esc(data.notes) + '</p>' : '') + (data.terms ? '<p><b>' + esc(t('terms')) + ':</b> ' + esc(data.terms) + '</p>' : '') +
       (s.upi && r.grand ? '<div class="two"><div class="qr" data-upi="upi://pay?pa=' + encodeURIComponent(s.upi) + '&pn=' + encodeURIComponent(s.name) + '&am=' + r.grand + '&cu=INR"></div><div class="r">UPI: ' + esc(s.upi) + '</div></div>' : '') +
+      '<div class="sign">' + esc(t('signFor')) + ' ' + esc(s.name || t('yourBusiness')) + '<div>' + esc(t('signatory')) + '</div></div>' +
       (paid() ? '' : '<div class="brand">Made with HisaabNow · hisaabnow.com</div>');
   }
   var scripts = {};
@@ -274,13 +275,17 @@
     });
   }
   function start(data) {
-    inv = data; state.saved = false; state.fresh = false; state.downloaded = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view('editor'); window.scrollTo(0, 0);
+    inv = data; state.saved = false; state.fresh = false; state.downloaded = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view('editor'); toTop();
   }
+  var embedded = !$('landing');
+  function toTop() { if (embedded) $('app').scrollIntoView(); else window.scrollTo(0, 0); }
+  function account() { firebase().then(function (f) { if (state.user) return refresh(f); }).catch(function () {}); }
   function openApp(scroll) {
-    $('landing').hidden = true; $('app').hidden = false;
-    if (scroll) window.scrollTo(0, 0);
-    firebase().then(function (f) { if (state.user) return refresh(f); }).catch(function () {});
+    if (!embedded) { $('landing').hidden = true; $('app').hidden = false; }
+    if (scroll) toTop();
+    account();
   }
+  if (embedded) $('app').addEventListener('focusin', account, { once: true });
 
   document.addEventListener('input', onInput);
   document.addEventListener('change', function (e) {
@@ -305,7 +310,7 @@
     else if (a === 'save') save();
     else if (a === 'pdf') download();
     else if (a === 'share') share();
-    else if (a === 'preview') { document.body.classList.toggle('showprev'); window.scrollTo(0, 0); }
+    else if (a === 'preview') { document.body.classList.toggle('showprev'); toTop(); }
     else if (a === 'plans') openPlans();
     else if (a === 'buy-monthly') buy('monthly');
     else if (a === 'buy-annual') buy('annual');

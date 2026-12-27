@@ -109,7 +109,7 @@
           "name": "Is my data saved or uploaded?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No data is uploaded. The invoice is created in your browser. Your own business details are remembered on this device so you don't have to type them again."
+            "text": "Downloading a PDF happens in your browser and nothing is uploaded. If you choose to save an invoice, you verify your mobile number with an OTP and the invoice is stored online in your account. Your business details are also remembered on this device."
           }
         },
         {
@@ -130,6 +130,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tools/tools.css">
 <script src="/hn-analytics.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/free-tools/gst-embed.css?v=1">
+<link rel="stylesheet" href="/free-tools/gst-page.css?v=1">
 </head>
 <body>
 <nav class="nav"><div class="wrap nav-inner">
@@ -141,36 +144,52 @@
 </div></nav>
 <nav class="breadcrumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a><span class="sep">›</span><a href="/tools/">Free tools</a><span class="sep">›</span><span>Free GST Invoice Template (Excel) &amp; Bill Generator</span></div></nav>
 <main>
-<section class="hero"><div class="narrow"><div class="badge">Free · No signup · Works on mobile</div><h1>Free GST Invoice Template (Excel) &amp; Bill Generator</h1><p>Fill in your shop, customer and items — get a GST invoice you can print or save as PDF. It checks GSTINs for typos and splits CGST/SGST or IGST for you. No signup.</p></div></section>
-<div class="narrow"><div class="cta" style="margin:20px 0 8px"><h2>Download the free GST invoice template (Excel)</h2><p>An .xlsx GST bill format with HSN, CGST/SGST/IGST formulas, round-off and amount in words. Pick the customer state and it switches between CGST+SGST and IGST. Works in Excel, Google Sheets and LibreOffice.</p><p><a class="btn" href="/tools/gst-invoice-template-excel.xlsx" download>Download Excel template (.xlsx)</a></p><p class="privacy">Prefer no spreadsheet? Use the online generator below and save a PDF.</p></div></div>
+<section class="hero"><div class="narrow"><div class="badge">Free · No signup · Works on mobile</div><h1>Free GST Invoice Template (Excel) &amp; Bill Generator</h1><p>Fill in your shop, customer and items — get a GST invoice you can download as a PDF. It checks GSTINs for typos and splits CGST/SGST or IGST for you. No signup.</p><div class="gst-acts"><a class="p" href="#app">Create GST Invoice Free →</a><a href="/tools/gst-invoice-template-excel.xlsx" download>Download Excel template (.xlsx)</a></div></div></section>
+<!--gstx:app-->
+<div class="gstx">
+<div id="app" class="app">
+<aside class="side">
+  <button class="nav on" data-view="editor">GST Invoice</button>
+  <button class="nav" data-view="history">My Invoices</button>
+  <button class="link" data-act="logout" hidden>Log out</button>
+  <div class="upbox"><b>Upgrade to Pro</b><div id="usage"></div><div class="bar"><i id="usebar"></i></div><button class="btn" data-act="plans">Get Pro</button></div>
+</aside>
+<div class="main">
+  <div class="mbar"><span id="who"></span></div>
+  <div class="pad" id="editor">
+    <div class="head"><div><h2>Create GST Invoice</h2><div class="muted">Fill the details and preview in real time</div></div>
+      <div class="row"><button class="btn2" data-act="new">New</button><button class="btn2" data-act="save">Save Invoice</button><button class="btn2" data-act="share">WhatsApp (Pro)</button><button class="btn" data-act="pdf">Download PDF</button></div></div>
+    <div class="cols">
+      <div class="form">
+        <details class="card" open><summary>Business Details</summary><div class="f">
+          <label>Business name<input data-f="seller.name" maxlength="120" autocomplete="organization"></label><label>GSTIN (leave blank if unregistered)<input data-f="seller.gstin" maxlength="15"></label><label>State<select data-f="seller.state" data-states></select></label><label>Phone<input data-f="seller.phone" maxlength="15" inputmode="tel"></label><label>Address<input data-f="seller.address" maxlength="300"></label><label>UPI ID (shows a payment QR)<input data-f="seller.upi" maxlength="100"></label>
+          <label id="logoRow" hidden>Your logo (under 300 KB)<input type="file" id="logo" accept="image/png,image/jpeg"></label>
+        </div><div class="err" id="err-seller"></div></details>
+        <details class="card" open><summary>Customer Details</summary><div class="f">
+          <label>Customer name<input data-f="buyer.name" maxlength="120"></label><label>Phone<input data-f="buyer.phone" maxlength="15" inputmode="tel"></label><label>Customer GSTIN (optional)<input data-f="buyer.gstin" maxlength="15"></label><label>State<select data-f="buyer.state" data-states></select></label><label>Address<input data-f="buyer.address" maxlength="300"></label>
+        </div><div class="err" id="err-buyer"></div></details>
+        <details class="card" open><summary>Items</summary><div class="err" id="gstOff" hidden>GST is off because your GSTIN is blank. <button type="button" class="link" data-act="gstin">Add GSTIN</button></div><div id="items"></div><button type="button" class="link" data-act="add">+ Add item</button>
+          <div><label class="muted"><input type="checkbox" data-f="inclusive">Rates include GST</label></div></details>
+        <details class="card" open><summary>Invoice Details</summary><div class="f">
+          <label>Invoice number (blank = automatic)<input data-f="number" maxlength="16"></label><label>Invoice date<input data-f="date" type="date"></label><label>Due date<input data-f="due" type="date"></label><label>Place of supply<select data-f="pos" data-states></select></label><label>Invoice discount<input data-f="disc" inputmode="decimal"></label>
+          <label>Discount type<select data-f="discType"><option value="pct">%</option><option value="amt">₹</option></select></label>
+          <label>Notes<input data-f="notes" maxlength="500"></label><label>Terms<input data-f="terms" maxlength="200"></label>
+        </div></details>
+      </div>
+      <div class="prev"><div class="paper" id="paper"></div></div>
+    </div>
+    <div class="mob"><button class="btn2" data-act="preview">Preview / Edit</button><button class="btn2" data-act="save">Save Invoice</button><button class="btn" data-act="pdf">PDF</button><button class="btn2" data-act="share">WhatsApp</button></div>
+  </div>
+  <div class="pad" id="history" hidden><div class="head"><b>My Invoices</b></div><div class="list" id="list"></div></div>
+</div>
+</div>
+</div>
+<!--/gstx:app-->
+<div class="narrow"><div class="cta" style="margin:20px 0 8px"><h2>Download the free GST invoice template (Excel)</h2><p>An .xlsx GST bill format with HSN, CGST/SGST/IGST formulas, round-off and amount in words. Pick the customer state and it switches between CGST+SGST and IGST. Works in Excel, Google Sheets and LibreOffice.</p><p><a class="btn" href="/tools/gst-invoice-template-excel.xlsx" download>Download Excel template (.xlsx)</a></p><p class="privacy">Prefer no spreadsheet? Use the online generator above and download a PDF.</p></div></div>
 <div class="narrow">
-<div class="tool" id="inv-app">
-  <h2 style="font-size:18px;margin-bottom:10px;">Your business</h2>
-  <div class="row two"><div><label for="s-name">Business name</label><input id="s-name" autocomplete="organization"></div><div><label for="s-phone">Phone (optional)</label><input id="s-phone" inputmode="tel"></div></div>
-  <div class="row"><div><label for="s-addr">Address</label><textarea id="s-addr" rows="2"></textarea></div></div>
-  <div class="row two"><div><label for="s-gstin">GSTIN (leave empty if not registered)</label><input id="s-gstin" maxlength="15" style="text-transform:uppercase"><div class="hint" id="s-gstin-msg"></div></div><div><label for="s-state">Your state</label><select id="s-state"></select></div></div>
-  <h2 style="font-size:18px;margin:18px 0 10px;">Customer</h2>
-  <div class="row two"><div><label for="b-name">Customer name</label><input id="b-name"></div><div><label for="b-gstin">Customer GSTIN (if they have one)</label><input id="b-gstin" maxlength="15" style="text-transform:uppercase"><div class="hint" id="b-gstin-msg"></div></div></div>
-  <div class="row two"><div><label for="b-addr">Customer address</label><textarea id="b-addr" rows="2"></textarea></div><div><label for="b-state">Place of supply (customer's state)</label><select id="b-state"></select><div class="hint" id="inv-supply"></div></div></div>
-  <h2 style="font-size:18px;margin:18px 0 10px;">Invoice</h2>
-  <div class="row two"><div><label for="inv-no">Invoice number</label><input id="inv-no" maxlength="16" value="INV-001"></div><div><label for="inv-date">Invoice date</label><input id="inv-date" type="date"></div></div>
-  <h2 style="font-size:18px;margin:18px 0 6px;">Items</h2>
-  <div class="items-wrap"><table class="items"><thead><tr><th style="width:30%">Description</th><th>HSN/SAC</th><th style="width:8%">Qty</th><th style="width:9%">Unit</th><th>Rate ₹ (before GST)</th><th style="width:10%">GST</th><th>Amount</th><th></th></tr></thead><tbody id="inv-items"></tbody></table></div>
-  <div id="inv-gst-note" class="hint bad" style="display:none;margin:0 0 10px;font-size:14px;">GST is not added because the GSTIN above is empty — a business without GST registration can't charge GST. Enter your GSTIN to add GST to these items.</div>
-  <button type="button" class="btn ghost" id="inv-add">+ Add item</button>
-  <div class="row" style="margin-top:14px;"><div><label for="inv-notes">Notes (optional) — bank details, terms</label><textarea id="inv-notes" rows="2"></textarea></div></div>
-  <div class="inv-sumbox"><div id="inv-sum"></div><div><button type="button" class="btn" id="inv-make">Create invoice</button></div></div>
-  <ul id="inv-errors" style="display:none"></ul>
-  <p class="privacy">🔒 Nothing is uploaded. Your invoice is made in your browser; your business details are remembered only on this device.</p>
-</div>
-<div id="inv-preview-wrap" style="display:none;margin-bottom:30px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="font-size:20px;">Your invoice</h2><button type="button" class="btn" id="inv-print">Print / Save as PDF</button></div>
-  <div id="inv-preview"></div>
-  <p class="privacy">Tip: in the print window choose "Save as PDF" to get a PDF you can send on WhatsApp.</p>
-</div>
 <div class="content">
 <h2>Looking for a GST bill template?</h2>
-<p>Want a GST invoice template in Excel? <a href="/tools/gst-invoice-template-excel.xlsx" download>Download ours free</a>: it already has the CGST, SGST and IGST formulas, round-off and amount in words, so you only type items and rates. If you would rather not use a spreadsheet, the generator below is a GST bill template that fills itself in. Type your shop details once, add items with their HSN code and GST rate, and it calculates the tax split, the total and the amount in words, then gives you a clean A4 invoice to print or save as PDF.</p>
+<p>Want a GST invoice template in Excel? <a href="/tools/gst-invoice-template-excel.xlsx" download>Download ours free</a>: it already has the CGST, SGST and IGST formulas, round-off and amount in words, so you only type items and rates. If you would rather not use a spreadsheet, the generator above is a GST bill template that fills itself in. Type your shop details once, add items with their HSN code and GST rate, and it calculates the tax split, the total and the amount in words, then gives you a clean A4 invoice to download as a PDF.</p>
 <h2>What a GST invoice must include</h2>
 <p>A GST tax invoice needs these details. This generator adds all of them for you:</p>
 <ol>
@@ -191,11 +210,21 @@
 </ul>
 <p>The generator picks the right heading automatically.</p>
 <h2>How to save the invoice as a PDF</h2>
-<p>Click <strong>Create invoice</strong>, check the preview, then <strong>Print / Save as PDF</strong>. On a phone or computer choose "Save as PDF" as the printer. You can then send the PDF to your customer on WhatsApp or email.</p>
+<p>Fill in the details, check the live preview, then tap <strong>PDF</strong> (<strong>Download PDF</strong> on a computer). The file downloads to your phone or computer, ready to send on WhatsApp or email.</p>
 <p>Want to check the tax first? Use the <a href="/tools/gst-calculator">GST calculator</a>.</p>
 <aside class="cta"><h2>Making bills every day? Let HisaabNow do it</h2><p>HisaabNow creates GST bills with HSN codes and CGST/SGST splits in seconds, sends receipts on WhatsApp, and shows your real profit on every sale.</p><p style="margin-top:12px;"><a class="btn" href="https://app.hisaabnow.com/?utm_source=website&utm_medium=tools&utm_campaign=gst-invoice-generator">Try HisaabNow free for 7 days</a></p>
 <p style="margin:14px 0 4px;font-weight:700;font-size:14px;">Also useful</p><div class="related"><a href="/tools/invoice-format-in-excel">Invoice format in Excel and Word</a><a href="/tools/gst-calculator">GST calculator</a><a href="/tools/profit-margin-calculator">Profit margin calculator</a><a href="/blog/gst-invoice-format">GST invoice format guide</a><a href="/grocery-billing-software">Grocery billing software</a></div></aside>
-<section class="faq"><h2>Frequently asked questions</h2><details><summary>Is there a free GST invoice template in Excel?</summary><p>Yes. Download the .xlsx template on this page. It calculates CGST/SGST or IGST, round-off and the amount in words from the items you enter. Or use the online generator below to get a PDF without a spreadsheet.</p></details><details><summary>Is an invoice made with this tool valid?</summary><p>It includes all the fields a GST tax invoice needs. You are responsible for entering correct details — your GSTIN, HSN codes and the right GST rate for each item.</p></details><details><summary>Do I need e-invoicing (IRN)?</summary><p>Businesses above the e-invoicing turnover limit (currently ₹5 crore — check the GST portal) must generate B2B invoices on the e-invoice portal with an IRN. This free tool does not generate IRNs.</p></details><details><summary>Can I make a bill without a GSTIN?</summary><p>Yes. If you are not registered under GST, leave the GSTIN empty. You cannot charge GST, so the tool makes a plain bill without tax.</p></details><details><summary>Is my data saved or uploaded?</summary><p>No data is uploaded. The invoice is created in your browser. Your own business details are remembered on this device so you don&#x27;t have to type them again.</p></details><details><summary>How should I number my invoices?</summary><p>Use a unique, consecutive number for each invoice in a financial year, up to 16 characters — for example INV-001, INV-002, or 2025-26/001.</p></details></section>
+</div></div>
+<!--gstx:pricing-->
+<div class="gstx">
+<section class="wrap" id="pricing"><h2>Pricing</h2><div class="grid">
+  <div class="card plan"><b>Free</b><div class="price">₹0</div><ul><li>5 saved invoices a month</li><li>PDF download</li><li>HisaabNow branding on invoices</li></ul><button class="btn2" data-act="create">Get Started Free</button></div>
+  <div class="card plan hot"><b>Pro</b><div class="price">₹99<small>/month</small></div><span class="muted">or ₹950 a year (save 20%)</span><ul><li>Unlimited saved invoices</li><li>No HisaabNow branding</li><li>Your logo on invoices</li><li>Share PDF on WhatsApp</li></ul><button class="btn" data-act="plans">Get Pro</button></div>
+  <div class="card plan biz"><b>Business</b><h3>Your own billing app, in your brand</h3><span class="muted">Your shop’s name and logo on the app. Download it on your phone and start billing.</span><div class="appdemo"><i>TE</i><span><b>Tiwari Electronics</b><small>Your app · Android download</small></span></div><ul><li>App with your name and logo</li><li>Team logins and multiple GSTIN</li><li>GST reports and export</li><li>Set up for you by our team</li></ul><div class="ask">Price on request</div><a class="btn wabtn" target="_blank" rel="noopener" href="https://wa.me/917838361200?text=Hi%2C%20I%20want%20my%20own%20branded%20billing%20app%20(Business%20plan).%20My%20business%20name%20is%3A%20">Request on WhatsApp</a></div>
+</div></section>
+</div>
+<!--/gstx:pricing-->
+<div class="narrow"><div class="content"><section class="faq"><h2>Frequently asked questions</h2><details><summary>Is there a free GST invoice template in Excel?</summary><p>Yes. Download the .xlsx template on this page. It calculates CGST/SGST or IGST, round-off and the amount in words from the items you enter. Or use the online generator above to get a PDF without a spreadsheet.</p></details><details><summary>Is an invoice made with this tool valid?</summary><p>It includes all the fields a GST tax invoice needs. You are responsible for entering correct details — your GSTIN, HSN codes and the right GST rate for each item.</p></details><details><summary>Do I need e-invoicing (IRN)?</summary><p>Businesses above the e-invoicing turnover limit (currently ₹5 crore — check the GST portal) must generate B2B invoices on the e-invoice portal with an IRN. This free tool does not generate IRNs.</p></details><details><summary>Can I make a bill without a GSTIN?</summary><p>Yes. If you are not registered under GST, leave the GSTIN empty. You cannot charge GST, so the tool makes a plain bill without tax.</p></details><details><summary>Is my data saved or uploaded?</summary><p>Downloading a PDF happens in your browser and nothing is uploaded. If you choose to save an invoice, you verify your mobile number with an OTP and the invoice is stored online in your account. Your business details are also remembered on this device.</p></details><details><summary>How should I number my invoices?</summary><p>Use a unique, consecutive number for each invoice in a financial year, up to 16 characters — for example INV-001, INV-002, or 2025-26/001.</p></details></section>
 </div>
 </div>
 </main>
@@ -213,5 +242,25 @@
 </div></footer>
 <script>window.HN_T={};</script>
 <script src="/tools/tools.js" defer></script>
+<!--gstx:foot-->
+<div class="gstx">
+<div class="modal" id="login" hidden><div class="card">
+  <b>Verify your mobile to save</b><p class="muted">We use your number to keep your saved invoices.</p>
+  <div id="otpStep1"><label>Mobile number<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><p><button class="btn" id="sendOtp" data-act="send">Send OTP</button></p></div>
+  <div id="otpStep2" hidden><label>6-digit OTP<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><p><button class="btn" id="verifyOtp" data-act="verify">Verify</button></p></div>
+  <div class="err" id="otpErr" role="alert"></div><div id="recaptcha"></div>
+  <button class="link" data-act="close">Close</button>
+</div></div>
+<div class="modal" id="plansModal" hidden><div class="card">
+  <b>Upgrade to Pro</b><ul><li>Unlimited saved invoices</li><li>No HisaabNow branding</li><li>Your logo on invoices</li><li>Share PDF on WhatsApp</li></ul>
+  <p class="row"><button class="btn" data-act="buy-monthly">Pay ₹99 monthly</button><button class="btn2" data-act="buy-annual">Pay ₹950 yearly (save 20%)</button></p>
+  <button class="link" data-act="close">Close</button>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script>window.HN_T={"title":"Free GST Invoice Generator: Create & Download PDF | HisaabNow","desc":"Create a GST invoice free, without signup. CGST, SGST and IGST calculated for you, live preview and PDF download. Verify your mobile only to save invoices.","badge":"Free GST Invoice Generator","h1":"Create Professional GST Invoices in Seconds","lead":"Generate GST invoices and download the PDF. Made for small businesses, shops and MSMEs.","t1":"GST calculation (CGST, SGST, IGST)","t2":"Clean, professional invoice","t3":"Live preview and PDF download","t4":"No mandatory registration","cta":"Create GST Invoice Free","how":"See How It Works","login":"Login","start":"Get Started Free","tools":"Free Tools","pricing":"Pricing","blog":"Blog","f1":"Fast & Easy","f1d":"Fill the form and watch the invoice build.","f2":"GST Aware","f2d":"Tax split by place of supply, GSTIN check, amount in words.","f3":"Mobile Friendly","f3d":"Make a bill from your phone at the counter.","f4":"Save & Reuse","f4d":"Verify your mobile to keep invoices and copy them.","howTitle":"How it works","h1s":"1. Fill your business, customer and items.","h2s":"2. Check the live preview.","h3s":"3. Download the PDF, or verify your mobile and save it.","free":"Free","pro":"Pro","biz":"Business","mo":"/month","yr":"or ₹950 a year (save 20%)","p1a":"5 saved invoices a month","p1b":"PDF download","p1c":"HisaabNow branding on invoices","p2a":"Unlimited saved invoices","p2b":"No HisaabNow branding","p2c":"Your logo on invoices","p2d":"Share PDF on WhatsApp","bizH":"Your own billing app, in your brand","bizL":"Your shop’s name and logo on the app. Download it on your phone and start billing.","bizApp":"Your app · Android download","priceAsk":"Price on request","req":"Request on WhatsApp","bizMsg":"Hi, I want my own branded billing app (Business plan). My business name is: ","p3c":"App with your name and logo","p3d":"Set up for you by our team","p3a":"Team logins and multiple GSTIN","p3b":"GST reports and export","soon":"Coming soon","upPro":"Get Pro","monthly":"Pay ₹99 monthly","annual":"Pay ₹950 yearly (save 20%)","moreTools":"More free tools","tool1":"GST Calculator","tool2":"Profit Margin Calculator","tool3":"Discount Calculator","tool4":"All free tools","faq":"Common questions","q1":"Is it really free?","a1":"Yes. Creating and downloading needs no account. The free plan saves 5 invoices a month.","q2":"I do not have a GSTIN. Can I use it?","a2":"Yes. Leave GSTIN blank: no tax is added and the document is titled Bill.","q3":"Does this file my GST return?","a3":"No. It makes invoices only and is not connected to the GST portal.","guide":"Read the GST invoice format guide","nInvoice":"GST Invoice","nList":"My Invoices","gstOff":"GST is off because your GSTIN is blank.","addGstin":"Add GSTIN","done":"saved and downloaded. Find it in My Invoices.","nPlan":"Upgrade to Pro","createT":"Create GST Invoice","createS":"Fill the details and preview in real time","newInv":"New","save":"Save Invoice","savedBtn":"Saved ✓","saving":"Saving…","pdf":"Download PDF","wa":"WhatsApp (Pro)","prevBtn":"Preview / Edit","biz_d":"Business Details","cust_d":"Customer Details","items_d":"Items","inv_d":"Invoice Details","name":"Business name","cname":"Customer name","phone":"Phone","address":"Address","gstin":"GSTIN (leave blank if unregistered)","cgstin":"Customer GSTIN (optional)","stateL":"State","upi":"UPI ID (shows a payment QR)","logoL":"Your logo (under 300 KB)","number":"Invoice number (blank = automatic)","date":"Invoice date","due":"Due date","pos":"Place of supply","incl":"Rates include GST","discL":"Invoice discount","discType":"Discount type","notes":"Notes","terms":"Terms","item":"Item","qty":"Qty","price":"Rate","hsn":"HSN/SAC","unit":"Unit","itemDisc":"Discount %","remove":"Remove","add":"+ Add item","selectState":"Select state","yourBusiness":"Your business","cashCustomer":"Cash customer","billTo":"Bill to","amount":"Amount","discount":"Discount","taxable":"Taxable value","roundOff":"Round off","total":"Total","loginT":"Verify your mobile to save","mobileL":"Mobile number","sendOtp":"Send OTP","otpL":"6-digit OTP","verify":"Verify","close":"Close","logout":"Log out","otpNote":"We use your number to keep your saved invoices.","open":"Open","duplicate":"Duplicate","noInvoices":"No saved invoices yet.","loading":"Loading…","freePlan":"Free: 5 saved invoices a month","usedMonth":"free invoices used this month","proActive":"Pro is active","needName":"Enter your business name.","needItem":"Add at least one item with a rate.","needDate":"Enter the invoice date.","needPos":"Select the place of supply.","gstin_format":"GSTIN should be 15 characters.","gstin_checksum":"Check the GSTIN, it has a typo.","gstin_state":"Unknown state code in GSTIN.","reverse":"Reverse charge: No","signFor":"For","signatory":"Authorised signatory","making":"Making your PDF…","downloaded":"PDF downloaded.","pdfFail":"Could not make the PDF. Check your internet and try again.","waText":"Invoice","attach":"PDF downloaded. Attach it in WhatsApp.","saved":"Invoice saved:","cloudFail":"Not saved: could not reach the server. Please try again.","badMobile":"Enter a 10-digit mobile number.","otpFail":"Could not send the OTP. Try again in a minute.","badOtp":"That OTP did not match.","logoBig":"The logo must be under 300 KB.","opening":"Opening payment…","payOff":"Online payment is not available yet. Please try later.","pay_success":"Payment received. Pro is active.","pay_failed":"Payment did not go through.","pay_pending":"Payment is being checked. Refresh in a few minutes."};</script>
+<script src="/free-tools/gst-core.js"></script>
+<script src="/free-tools/gst-app.js?v=4"></script>
+<!--/gstx:foot-->
 </body>
 </html>
