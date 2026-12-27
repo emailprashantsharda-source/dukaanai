@@ -1,4 +1,4 @@
-/* Builds the English and Hindi GST invoice pages from one template:  node free-tools/build.js */
+/* Builds the English and Hindi invoice landing pages:  node free-tools/build.js && node free-tools/embed.js && node free-tools/banner.js */
 const fs = require('fs');
 const path = require('path');
 const BASE = 'https://hisaabnow.com';
@@ -70,20 +70,22 @@ const S = {
   pay_success: ['Payment received. Pro is active.', 'पेमेंट मिल गया। Pro चालू है।'], pay_failed: ['Payment did not go through.', 'पेमेंट पूरा नहीं हुआ।'], pay_pending: ['Payment is being checked. Refresh in a few minutes.', 'पेमेंट की जांच हो रही है। कुछ मिनट बाद रिफ़्रेश करें।'],
 };
 
-function page(l) {
+function page(l, o = {}) {
   const hi = l === 1;
-  const t = (k) => { if (!S[k]) throw new Error('missing string ' + k); return S[k][l]; };
+  const all = { ...S, ...o.s };
+  const slug = o.slug || SLUG;
+  const t = (k) => { if (!all[k]) throw new Error('missing string ' + k); return all[k][l]; };
   const pre = hi ? '/hi' : '';
-  const url = BASE + pre + SLUG;
+  const url = BASE + pre + slug;
   const input = (f, label, extra = '') => `<label>${t(label)}<input data-f="${f}" ${extra}></label>`;
   const stateSel = (f, label) => `<label>${t(label)}<select data-f="${f}" data-states></select></label>`;
   const li = (...k) => '<ul>' + k.map((x) => `<li>${t(x)}</li>`).join('') + '</ul>';
   const faq = [1, 2, 3].map((n) => ({ '@type': 'Question', name: t('q' + n), acceptedAnswer: { '@type': 'Answer', text: t('a' + n) } }));
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: t('badge'), url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: o.slug ? t('h1') : t('badge'), url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq },
   ];
-  const js = Object.fromEntries(Object.keys(S).map((k) => [k, S[k][l]]));
+  const js = Object.fromEntries(Object.keys(all).map((k) => [k, all[k][l]]));
   return `<!doctype html>
 <html lang="${hi ? 'hi-IN' : 'en-IN'}">
 <head>
@@ -92,9 +94,9 @@ function page(l) {
 <title>${t('title').replace(/&/g, '&amp;')}</title>
 <meta name="description" content="${t('desc')}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en-in" href="${BASE + SLUG}">
-<link rel="alternate" hreflang="hi-in" href="${BASE}/hi${SLUG}">
-<link rel="alternate" hreflang="x-default" href="${BASE + SLUG}">
+<link rel="alternate" hreflang="en-in" href="${BASE + slug}">
+<link rel="alternate" hreflang="hi-in" href="${BASE}/hi${slug}">
+<link rel="alternate" hreflang="x-default" href="${BASE + slug}">
 <meta property="og:title" content="${t('h1')}">
 <meta property="og:description" content="${t('desc')}">
 <meta property="og:url" content="${url}">
@@ -109,7 +111,7 @@ function page(l) {
 <div id="landing">
 <header class="wrap top">
   <a class="logo" href="${pre}/"><i>H</i>HisaabNow</a>
-  <nav><a href="${pre}/tools/">${t('tools')}</a><a href="#pricing">${t('pricing')}</a><a href="${pre}/blog/">${t('blog')}</a><a href="${hi ? BASE + SLUG : BASE + '/hi' + SLUG}">${hi ? 'English' : 'हिंदी'}</a></nav>
+  <nav><a href="${pre}/tools/">${t('tools')}</a><a href="#pricing">${t('pricing')}</a><a href="${pre}/blog/">${t('blog')}</a><a href="${hi ? BASE + slug : BASE + '/hi' + slug}">${hi ? 'English' : 'हिंदी'}</a></nav>
   <div class="acts"><button class="btn2" data-act="login">${t('nList')}</button><button class="btn" data-act="create">${t('start')}</button></div>
 </header>
 <main>
@@ -122,12 +124,13 @@ function page(l) {
     <div class="row"><button class="btn" data-act="create">${t('cta')} →</button><a class="btn2" href="#how">${t('how')}</a></div>
   </div>
   <div aria-hidden="true">
-    <div class="card sample">
+    <div class="card sample">${o.sample ? o.sample(t('total')) : `
       <b>Tiwari Electronics</b><div class="muted">GSTIN 09ABCDE1234F1Z5</div>
       <div class="l"><span>LED TV 32" × 1</span><span>₹14,000</span></div>
       <div class="l"><span>Table Fan × 2</span><span>₹5,000</span></div>
       <div class="l"><span>CGST 9% + SGST 9%</span><span>₹3,420</span></div>
       <div class="t"><span>${t('total')}</span><span>₹22,420</span></div>
+`}
     </div>
   </div>
 </section>
@@ -141,7 +144,7 @@ function page(l) {
 <section class="wrap tools"><h2>${t('moreTools')}</h2><div class="grid">
   <a class="card" href="${pre}/tools/gst-calculator">${t('tool1')}</a><a class="card" href="${pre}/tools/profit-margin-calculator">${t('tool2')}</a><a class="card" href="/tools/discount-calculator">${t('tool3')}</a><a class="card" href="${pre}/tools/">${t('tool4')}</a>
 </div></section>
-<section class="wrap prose"><h2>${t('faq')}</h2>${[1, 2, 3].map((n) => `<h3>${t('q' + n)}</h3><p>${t('a' + n)}</p>`).join('')}<p><a class="link" href="${pre}/blog/gst-invoice-format">${t('guide')} →</a></p></section>
+<section class="wrap prose"><h2>${t('faq')}</h2>${[1, 2, 3].map((n) => `<h3>${t('q' + n)}</h3><p>${t('a' + n)}</p>`).join('')}<p><a class="link" href="${pre}/blog/gst-invoice-format">${t('guide')} →</a></p>${o.slug ? `<p><a class="link" href="${pre}/tools/gst-invoice-generator">${t('gstPage')} →</a></p>` : ''}</section>
 </main>
 <footer><div class="wrap">© HisaabNow · <a href="${pre}/">hisaabnow.com</a></div></footer>
 </div>
@@ -223,5 +226,9 @@ for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
 <body><a href="${to}">${BASE + to}</a></body>
 </html>
 `);
+}
+const invoice = require('./invoice');
+for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
+  fs.writeFileSync(path.join(root, dir, 'invoice-generator.html'), page(l, invoice));
 }
 module.exports = { page };
