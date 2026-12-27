@@ -41,5 +41,12 @@
   // The masthead button. Inside the installed app there is nothing to install, so it goes away.
   [].forEach.call(document.querySelectorAll('[data-install]'), function (b) { b.hidden = installed; b.addEventListener('click', function () { open(true); }); });
   window.addEventListener('appinstalled', function () { [].forEach.call(document.querySelectorAll('[data-install]'), function (b) { b.hidden = true; }); });
+  // Sent here by an Install button on another page: show the popup once the browser's prompt is in,
+  // or after a short wait show the manual steps.
+  if (/[?&]install=1/.test(location.search) && !installed) {
+    var shown = false, show = function () { if (!shown) { shown = true; open(true); } };
+    document.addEventListener('hn-install', function () { if (prompt) { shown = false; show(); } });
+    if (ios) show(); else setTimeout(show, 2500);
+  }
   window.HNInstall = { can: can, open: open, auto: auto };
 })();
