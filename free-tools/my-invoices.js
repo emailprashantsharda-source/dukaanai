@@ -261,7 +261,7 @@
       '</tbody></table><div class="tot">' + (reg ? ln(t('taxable'), c.taxable) + (inter ? ln('IGST', c.igst) : ln('CGST', c.cgst) + ln('SGST', c.sgst)) : '') + (c.roundOff ? ln(t('roundOff'), c.roundOff) : '') + '<div class="g"><span>' + esc(t('creditTotal')) + '</span><span>' + P.inr(c.total) + '</span></div></div>' +
       '<p>' + esc(C.amountInWords(c.total)) + '</p>' + (c.reason ? '<p>' + esc(t('reason')) + ': ' + esc(c.reason) + '</p>' : '') + '<div class="sign">' + esc(t('signFor')) + ' ' + esc(i.seller.name) + '<div>' + esc(t('signatory')) + '</div></div>';
   }
-  function pdf(v) { toast(t('making')); P.pdf(data(v), opts(v)).then(function (p) { p.save(fileName(v.number)); toast(t('downloaded')); }).catch(function () { toast(t('pdfFail')); }); }
+  function pdf(v) { toast(t('making')); P.pdf(data(v), opts(v)).then(function (p) { p.save(fileName(v.number)); toast(t('downloaded')); call('ftCountPdf').catch(function () {}); }).catch(function () { toast(t('pdfFail')); }); }
   function share(v) {
     if (!S.data.pro) { toast(t('sharePro')); S.id = null; S.tab = 'account'; return render(); }
     toast(t('making'));

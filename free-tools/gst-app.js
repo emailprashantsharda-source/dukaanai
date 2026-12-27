@@ -191,7 +191,16 @@
   function download() {
     if (!ready()) return;
     toast(t('making'));
-    makePdf().then(function (pdf) { pdf.save(fileName()); state.downloaded = true; state.pdfNumber = inv.number || 'INV-000001'; toast(t('downloaded')); clearIfDone(); offerSave(); }).catch(function () { toast(t('pdfFail')); });
+    makePdf().then(function (pdf) { pdf.save(fileName()); state.downloaded = true; state.pdfNumber = inv.number || 'INV-000001'; toast(t('downloaded')); clearIfDone(); offerSave(); countPdf(); }).catch(function () { toast(t('pdfFail')); });
+  }
+  // Downloads for Admin > GST Invoice: against the mobile number when signed in, otherwise
+  // only as a total for the page that brought the visitor.
+  function countPdf() {
+    firebase().then(function (f) {
+      if (state.user) return f.call('ftCountPdf');
+      var src = ''; try { src = JSON.parse(localStorage.getItem('hn_inv_src')).k; } catch (e) {}
+      if (window.gtag) window.gtag('event', 'inv_pdf_' + (src || 'other'));
+    }).catch(function () {});
   }
   // After a download, offer to save it: only when logged out, once per visit, never blocking the PDF.
   function offerSave() {
