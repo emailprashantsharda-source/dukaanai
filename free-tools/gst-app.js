@@ -17,6 +17,7 @@
   function today() { var d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); }
   function toast(msg) { var el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { el.hidden = true; }, 5000); }
 
+  var pendingMobile = '', PROMPTED = 'hn_gst_saveprompt';
   var state = { user: null, pro: false, used: null, saved: false, invoices: [] };
   function blankItem() { return { desc: '', hsn: '', qty: '1', unit: '', price: '', gst: 18, disc: '' }; }
   function blank() {
@@ -157,7 +158,23 @@
   function download() {
     if (!ready()) return;
     toast(t('making'));
-    makePdf().then(function (pdf) { pdf.save(fileName()); state.downloaded = true; toast(t('downloaded')); clearIfDone(); }).catch(function () { toast(t('pdfFail')); });
+    makePdf().then(function (pdf) { pdf.save(fileName()); state.downloaded = true; state.pdfNumber = inv.number || 'INV-000001'; toast(t('downloaded')); clearIfDone(); offerSave(); }).catch(function () { toast(t('pdfFail')); });
+  }
+  // After a download, offer to save it: only when logged out, once per visit, never blocking the PDF.
+  function offerSave() {
+    var box = $('savePrompt'); if (!box) return;
+    try { if (sessionStorage.getItem(PROMPTED)) return; } catch (e) {}
+    firebase().then(function () {
+      if (state.user || state.saved) return;
+      try { sessionStorage.setItem(PROMPTED, '1'); } catch (e) {}
+      $('toast').hidden = true; $('spErr').textContent = ''; box.hidden = false;
+    }).catch(function () {});
+  }
+  function hidePrompt() { var box = $('savePrompt'); if (box) box.hidden = true; }
+  function promptSave() {
+    var num = $('spMobile').value.replace(/\D/g, '').slice(-10);
+    if (!/^[6-9]\d{9}$/.test(num)) { $('spErr').textContent = t('badMobile'); return; }
+    hidePrompt(); pendingMobile = num; save();
   }
   function share() {
     if (!ready()) return;
@@ -201,6 +218,7 @@
       if (state.user) return then(f);
       afterLogin = then; confirmation = null;
       $('otpStep1').hidden = false; $('otpStep2').hidden = true; $('otpErr').textContent = ''; $('login').hidden = false; $('mobile').focus();
+      if (pendingMobile) { $('mobile').value = pendingMobile; pendingMobile = ''; sendOtp(); }
     }).catch(function () { toast(t('cloudFail')); });
   }
   function sendOtp() {
@@ -235,6 +253,8 @@
         inv.number = d.number; document.querySelector('[data-f="number"]').value = d.number;
         state.saved = true; state.used = d.used; state.limit = d.limit; state.pro = d.pro; store(DRAFT, inv); preview();
         toast(t('saved') + ' ' + d.number);
+        // The server numbers invoices; if it differs from the PDF already downloaded, keep the form open.
+        if (state.downloaded && d.number !== state.pdfNumber) { state.downloaded = false; toast(t('saved') + ' ' + d.number + '. ' + t('spAgain')); return; }
         state.fresh = true; clearIfDone();
       }).catch(function (e) { if (String(e.code).indexOf('resource-exhausted') >= 0) openPlans(); toast(why(e)); })
         .finally(function () { setSaving(false); });
@@ -275,7 +295,7 @@
     });
   }
   function start(data) {
-    inv = data; state.saved = false; state.fresh = false; state.downloaded = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view('editor'); toTop();
+    hidePrompt(); inv = data; state.saved = false; state.fresh = false; state.downloaded = false; fill(); store(DRAFT, inv); preview(); paintPlan(); view('editor'); toTop();
   }
   var embedded = !$('landing');
   function toTop() { if (embedded) $('app').scrollIntoView(); else window.scrollTo(0, 0); }
@@ -315,6 +335,8 @@
     else if (a === 'buy-monthly') buy('monthly');
     else if (a === 'buy-annual') buy('annual');
     else if (a === 'send') sendOtp();
+    else if (a === 'sp-save') promptSave();
+    else if (a === 'sp-close') hidePrompt();
     else if (a === 'verify') verifyOtp();
     else if (a === 'close') { $('login').hidden = true; $('plansModal').hidden = true; }
     else if (a === 'logout') firebase().then(function (f) { f.sdk.signOut(f.auth); view('editor'); });

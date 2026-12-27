@@ -140,3 +140,17 @@ input[type=checkbox]{display:inline;width:18px;height:18px;min-height:0;margin:0
 
 .paper .sign{margin-top:18px;text-align:right;font-weight:600}
 .paper .sign div{margin-top:34px;font-weight:400;color:#625E85}
+
+/* save prompt after PDF download: bottom sheet on phone, corner card on desktop */
+.saveprompt{position:fixed;right:24px;bottom:24px;width:380px;box-sizing:border-box;z-index:25;background:#fff;border:1px solid #D9CCF8;border-radius:18px;box-shadow:0 -8px 40px rgba(23,18,63,.22);color:#17123F;padding:20px;text-align:left}
+.saveprompt[hidden]{display:none}
+.saveprompt .sp-top{display:flex;justify-content:space-between;align-items:center;color:#0B7A43;font-size:14px;font-weight:700}
+.saveprompt .sp-x{border:0;background:none;font-size:24px;line-height:1;color:#6b6890;cursor:pointer;padding:4px 8px}
+.saveprompt h3{font-size:21px;margin:8px 0 4px}
+.saveprompt p{font-size:14px;color:#4a4670;margin:0 0 14px}
+.saveprompt .sp-num{display:flex;gap:8px;align-items:center;border:1px solid #D9CCF8;border-radius:12px;padding:0 13px;margin-bottom:10px}
+.saveprompt input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:13px 0;background:none}
+.saveprompt .sp-go{width:100%;background:#5B25C9;color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+.saveprompt .sp-later{display:block;margin:10px auto 0;border:0;background:none;color:#5B25C9;font:inherit;font-size:14px;cursor:pointer}
+.saveprompt #spErr{color:#B3261E;font-size:13px;margin:-4px 0 8px}
+@media(max-width:600px){.saveprompt{left:0;right:0;bottom:0;width:auto;border-radius:22px 22px 0 0}}
