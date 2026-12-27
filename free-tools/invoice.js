@@ -1,7 +1,7 @@
 /* Wording for the "free invoice generator" page (any business, GST optional).
    build.js renders it from the same landing template as the GST generator. [English, Hindi] */
 const s = {
-  title: ['Free Invoice Generator: Make a Bill & Download PDF | HisaabNow', 'फ्री इनवॉइस जनरेटर: बिल बनाएं और PDF डाउनलोड करें | HisaabNow'],
+  title: ['Free Invoice Generator & Bill Generator (PDF) | HisaabNow', 'फ्री इनवॉइस जनरेटर: बिल बनाएं और PDF डाउनलोड करें | HisaabNow'],
   desc: ['Free invoice generator for any business. Make an invoice or bill on your phone and download the PDF. No signup. Add GST only if you are registered.', 'किसी भी कारोबार के लिए फ्री इनवॉइस जनरेटर। फ़ोन पर बिल बनाएं और PDF डाउनलोड करें। साइन-अप नहीं। GST तभी जोड़ें जब आप रजिस्टर्ड हों।'],
   badge: ['Free · No signup · Works on phone', 'फ्री · साइनअप नहीं · फ़ोन पर चलता है'],
   h1: ['Free Invoice Generator', 'फ्री इनवॉइस जनरेटर'],

@@ -47,7 +47,7 @@ const S = {
   nInvoice: ['GST Invoice', 'GST बिल'], nList: ['My Invoices', 'मेरे बिल'],
   gstOff: ['GST is off because your GSTIN is blank.', 'GSTIN खाली है, इसलिए GST बंद है।'], addGstin: ['Add GSTIN', 'GSTIN जोड़ें'],
   done: ['saved and downloaded. Find it in My Invoices.', 'सेव और डाउनलोड हो गया। मेरे बिल में देखें।'], nPlan: ['Upgrade to Pro', 'Pro लें'],
-  createT: ['Create GST Invoice', 'GST बिल बनाएं'], createS: ['Fill the details and preview in real time', 'जानकारी भरें, प्रीव्यू साथ-साथ देखें'],
+  print: ['Print', 'प्रिंट'], createT: ['GST Invoice Generator', 'GST बिल बनाएं'], createS: ['Fill the details and preview in real time', 'जानकारी भरें, प्रीव्यू साथ-साथ देखें'],
   newInv: ['New', 'नया बिल'], save: ['Save Invoice', 'बिल सेव करें'], savedBtn: ['Saved ✓', 'सेव हो गया ✓'], saving: ['Saving…', 'सेव हो रहा है…'], pdf: ['Download PDF', 'PDF डाउनलोड'], wa: ['WhatsApp (Pro)', 'WhatsApp (Pro)'],
   prevBtn: ['Preview / Edit', 'प्रीव्यू / बदलें'],
   biz_d: ['Business Details', 'आपका व्यापार'], cust_d: ['Customer Details', 'ग्राहक'], items_d: ['Items', 'सामान'], inv_d: ['Invoice Details', 'बिल की जानकारी'],
@@ -176,7 +176,7 @@ function page(l, o = {}) {
   <div class="mbar"><span id="who"></span></div>
   <div class="pad" id="editor">
     <div class="head"><div><h2>${t('createT')}</h2><div class="muted">${t('createS')}</div></div>
-      <div class="row"><button class="btn2" data-act="new">${t('newInv')}</button><button class="btn2" data-act="save">${t('save')}</button><button class="btn2" data-act="share">${t('wa')}</button><button class="btn" data-act="pdf">${t('pdf')}</button></div></div>
+      <div class="row"><button class="btn2" data-act="new">${t('newInv')}</button><button class="btn2" data-act="save">${t('save')}</button><button class="btn2" data-act="share">${t('wa')}</button><button class="btn" data-act="pdf">${t('pdf')}</button><button class="btn2" data-act="print">${t('print')}</button></div></div>
     <div class="cols">
       <div class="form">
         <details class="card" open><summary>${t('biz_d')}</summary><div class="f">
@@ -197,7 +197,7 @@ function page(l, o = {}) {
       </div>
       <div class="prev"><div class="paper" id="paper"></div></div>
     </div>
-    <div class="mob"><button class="btn2" data-act="preview">${t('prevBtn')}</button><button class="btn2" data-act="save">${t('save')}</button><button class="btn" data-act="pdf">PDF</button><button class="btn2" data-act="share">WhatsApp</button></div>
+    <div class="mob"><button class="btn2" data-act="preview">${t('prevBtn')}</button><button class="btn2" data-act="save">${t('save')}</button><button class="btn" data-act="pdf">PDF</button><button class="btn2" data-act="print">${t('print')}</button><button class="btn2" data-act="share">WhatsApp</button></div>
   </div>
   <div class="pad" id="history" hidden><div class="head"><h2>${t('nList')}</h2></div><div class="list" id="list"></div></div>
 </div>
@@ -221,7 +221,7 @@ function page(l, o = {}) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-app.js?v=7"></script>
+<script src="/free-tools/gst-app.js?v=8"></script>
 </body>
 </html>
 `;

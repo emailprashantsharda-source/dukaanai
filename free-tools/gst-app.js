@@ -148,6 +148,18 @@
         return pdf;
       }).finally(function () { box.remove(); });
   }
+  // Print only the invoice: a full-width copy is shown to the printer and everything else is hidden.
+  function printInvoice() {
+    if (!ready()) return;
+    var old = $('printCopy'); if (old) old.remove();
+    var wrap = document.createElement('div'); wrap.id = 'printCopy'; wrap.className = 'gstx';
+    wrap.innerHTML = '<div class="paper">' + paperHtml(inv, true) + '</div>';
+    var css = document.createElement('style');
+    css.textContent = '#printCopy{position:fixed;left:-10000px;top:0;width:720px}@media print{@page{size:A4;margin:12mm}body.gst-printing{background:#fff!important}body.gst-printing #printCopy,body.gst-printing #printCopy *{visibility:visible!important}body.gst-printing>*:not(#printCopy){display:none!important}body.gst-printing>#printCopy{position:static;width:auto;margin:0;padding:0;max-width:none}body.gst-printing #printCopy .paper{border:0;border-radius:0;padding:0;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
+    wrap.appendChild(css); document.body.appendChild(wrap); document.body.classList.add('gst-printing');
+    drawQr(wrap).catch(function () {}).then(function () { window.print(); });
+  }
+  window.addEventListener('afterprint', function () { document.body.classList.remove('gst-printing'); var c = document.getElementById('printCopy'); if (c) c.remove(); });
   function fileName() { return (inv.number || 'INV-000001').replace(/[^A-Za-z0-9-]/g, '-') + '.pdf'; }
   function clearIfDone() {
     if (!state.fresh || !state.downloaded) return;
@@ -344,6 +356,7 @@
     else if (a === 'save') save();
     else if (a === 'pdf') download();
     else if (a === 'share') share();
+    else if (a === 'print') printInvoice();
     else if (a === 'preview') { document.body.classList.toggle('showprev'); toTop(); }
     else if (a === 'plans') openPlans();
     else if (a === 'buy-monthly') buy('monthly');
