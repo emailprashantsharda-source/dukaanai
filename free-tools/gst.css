@@ -125,3 +125,15 @@ input[type=checkbox]{display:inline;width:18px;height:18px;min-height:0;margin:0
   .head .row{display:flex}
   .head .row>:not([data-act=new]){display:none}
 }
+
+.plan.biz h3{margin:0;font-size:22px;line-height:1.25}
+.appdemo{display:flex;gap:12px;align-items:center;background:#F1ECFE;border:1px solid #D9CCF8;border-radius:14px;padding:12px}
+.appdemo i{flex:none;width:52px;height:52px;border-radius:13px;background:#5B25C9;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:20px}
+.appdemo b,.appdemo small{display:block}
+.appdemo small{font-size:13px;color:#4A4670}
+.plan .ask{font-weight:800;font-size:18px}
+.plan .wabtn{background:#0B7A43;border-color:#0B7A43;color:#fff;text-decoration:none;justify-content:center;text-align:center}
+.plan.biz{border:2px solid #5B25C9}
+.plan.biz ul{list-style:none;padding-left:0}
+.plan.biz li{display:flex;gap:10px;align-items:center}
+.plan.biz li::before{content:'✓';flex:none;width:20px;height:20px;border-radius:50%;background:#F1ECFE;border:1px solid #D9CCF8;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
