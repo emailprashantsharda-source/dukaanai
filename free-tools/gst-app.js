@@ -283,6 +283,9 @@
     $('verifyOtp').disabled = true; $('otpErr').textContent = '';
     confirmation.confirm($('otp').value.trim()).then(function (res) {
       state.user = res.user; $('login').hidden = true;
+      // Counted once per mobile number, with the page that brought the person here.
+      var src = ''; try { src = JSON.parse(localStorage.getItem('hn_inv_src')).k; } catch (e) {}
+      firebase().then(function (f) { return f.call('ftSignup', { source: src }); }).catch(function () {});
       return firebase().then(function (f) { paintPlan(); return refresh(f).catch(function () {}).then(function () { if (afterLogin) return afterLogin(f); }); });
     }).catch(function () { $('otpErr').textContent = t('badOtp'); }).finally(function () { $('verifyOtp').disabled = false; });
   }
