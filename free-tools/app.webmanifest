@@ -1,0 +1,30 @@
+{
+  "name": "HisaabNow Invoice",
+  "short_name": "Invoice",
+  "description": "Create a GST invoice free, without signup. CGST, SGST and IGST calculated for you, live preview and PDF download. Verify your mobile only to save invoices.",
+  "lang": "en-IN",
+  "id": "/free-tools/",
+  "scope": "/free-tools/",
+  "start_url": "/free-tools/my-invoices?app=1",
+  "display": "standalone",
+  "background_color": "#F8F7FD",
+  "theme_color": "#5B25C9",
+  "icons": [
+    {
+      "src": "/free-tools/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/free-tools/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/free-tools/app-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
