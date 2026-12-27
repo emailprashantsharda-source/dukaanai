@@ -68,7 +68,7 @@
 <p class="hn-err" role="alert">Please enter a valid 10-digit mobile number.</p>
 <p class="hn-ok" role="status">Thanks! Our team will contact you on this number.</p>
 <p class="hnb-fine"><a href="/legal/privacy.html">Privacy</a></p></div></details>
-<script>(function(a){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(/Android/.test(u)){a.href='https://play.google.com/store/apps/details?id=com.hisaabnow.app';a.textContent='⬇ Download from Google Play'}else a.textContent='⬇ '+(ios?'Install on iPhone':'Download for Computer')})(document.querySelector('.hnb-dl'))</script>
+<script>(function(a){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(/Android/.test(u)){a.href='https://play.google.com/store/apps/details?id=com.hisaabnow.app';a.textContent='⬇ Download from Google Play'}else if(ios)a.textContent='⬇ Install on iPhone';else a.remove()})(document.querySelector('.hnb-dl'))</script>
 </section>
 <!--/hnb-->
 </main>
