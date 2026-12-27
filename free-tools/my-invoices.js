@@ -307,7 +307,11 @@
   function verifyOtp() {
     if (!confirmation) return;
     $('verifyOtp').disabled = true; $('otpErr').textContent = '';
-    confirmation.confirm($('otp').value.trim()).catch(function () { $('otpErr').textContent = t('badOtp'); }).then(function () { $('verifyOtp').disabled = false; });
+    confirmation.confirm($('otp').value.trim()).then(function () {
+      // Counted once per mobile number, with the page that brought the person here.
+      var src = ''; try { src = JSON.parse(localStorage.getItem('hn_inv_src')).k; } catch (e) {}
+      return call('ftSignup', { source: src }).catch(function () {});
+    }).catch(function () { $('otpErr').textContent = t('badOtp'); }).then(function () { $('verifyOtp').disabled = false; });
   }
 
   function top() { window.scrollTo(0, 0); }

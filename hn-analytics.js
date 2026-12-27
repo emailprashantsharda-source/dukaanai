@@ -67,6 +67,31 @@
     return el.closest('nav') ? 'nav' : el.closest('footer') ? 'footer' : el.closest('.hero, header') ? 'hero' : el.closest('.cta, aside') ? 'cta_box' : 'body';
   }
 
+  // GST invoice app: remember which of the three invoice pages (blog, generator, free generator)
+  // brought the visitor first, and count install taps and installs. Read by Admin > GST Invoice.
+  var INV = { 'blog/gst-invoice-format': 'blog', 'tools/gst-invoice-generator': 'gen', 'free-tools/invoice-generator': 'free' };
+  var invPage = INV[path.replace(/^\/(hi\/)?|\/$/g, '')];
+  function invSource() {
+    try {
+      var v = JSON.parse(localStorage.getItem('hn_inv_src') || 'null');
+      if (v && v.k && Date.now() - v.t < 30 * 86400000) return v.k;
+    } catch (e) {}
+    return '';
+  }
+  if (invPage && !invSource()) {
+    try { localStorage.setItem('hn_inv_src', JSON.stringify({ k: invPage + (lang === 'hi' ? '_hi' : '_en'), t: Date.now() })); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    if (invPage && e.target.closest && e.target.closest('[data-install], a[href*="install=1"]')) track('inv_tap', {});
+  }, true);
+  window.addEventListener('appinstalled', function () { track('inv_install_' + (invSource() || 'other'), {}); });
+  // iPhones don't report an install, so count the first time the app is opened from the Home Screen.
+  if (navigator.standalone === true && /^\/(hi\/)?free-tools\//.test(path)) {
+    try {
+      if (!localStorage.getItem('hn_inv_ios')) { localStorage.setItem('hn_inv_ios', '1'); track('inv_ios_open', {}); }
+    } catch (e) {}
+  }
+
   function init() {
     // 2. Tag app links with their source page (keeps any UTM already present).
     document.querySelectorAll('a[href*="app.hisaabnow.com"]').forEach(function (a) {
