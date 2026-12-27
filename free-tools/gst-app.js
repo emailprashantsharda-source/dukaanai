@@ -31,7 +31,7 @@
   // ── form ────────────────────────────────────────────────────────────────
   function get(path) { return path.split('.').reduce(function (o, k) { return o[k]; }, inv); }
   function set(path, v) { var p = path.split('.'), o = inv; while (p.length > 1) o = o[p.shift()]; o[p[0]] = v; }
-  function stateOptions(sel) { return '<option value="">' + esc(t('selectState')) + '</option>' + Object.keys(C.STATES).map(function (c) { return '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + c + ' – ' + C.STATES[c] + '</option>'; }).join(''); }
+  function stateOptions(sel) { return '<option value="">' + esc(t('selectState')) + '</option>' + Object.keys(C.STATES).sort().map(function (c) { return '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + c + ' – ' + C.STATES[c] + '</option>'; }).join(''); }
   function fill() {
     document.querySelectorAll('[data-f]').forEach(function (el) {
       var v = get(el.getAttribute('data-f'));

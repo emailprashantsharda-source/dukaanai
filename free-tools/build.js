@@ -193,7 +193,7 @@ function page(l) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-app.js"></script>
+<script src="/free-tools/gst-app.js?v=2"></script>
 </body>
 </html>
 `;
