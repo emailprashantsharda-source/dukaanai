@@ -31,6 +31,10 @@ const S = {
   mo: ['/month', '/महीना'], yr: ['or ₹950 a year (save 20%)', 'या ₹950 सालाना (20% बचत)'],
   p1a: ['5 saved invoices a month', 'हर महीने 5 सेव बिल'], p1b: ['PDF download', 'PDF डाउनलोड'], p1c: ['HisaabNow branding on invoices', 'बिल पर HisaabNow ब्रांडिंग'],
   p2a: ['Unlimited saved invoices', 'अनलिमिटेड सेव बिल'], p2b: ['No HisaabNow branding', 'HisaabNow ब्रांडिंग नहीं'], p2c: ['Your logo on invoices', 'बिल पर आपका लोगो'], p2d: ['Share PDF on WhatsApp', 'WhatsApp पर PDF भेजें'],
+  bizH: ['Your own billing app, in your brand', 'आपके ब्रांड में आपका अपना बिलिंग ऐप'], bizL: ['Your shop’s name and logo on the app. Download it on your phone and start billing.', 'ऐप पर आपकी दुकान का नाम और लोगो। फ़ोन में डाउनलोड करें और बिलिंग शुरू करें।'],
+  bizApp: ['Your app · Android download', 'आपका ऐप · Android डाउनलोड'], priceAsk: ['Price on request', 'कीमत पूछने पर'], req: ['Request on WhatsApp', 'WhatsApp पर पूछें'],
+  bizMsg: ['Hi, I want my own branded billing app (Business plan). My business name is: ', 'नमस्ते, मुझे अपने ब्रांड का बिलिंग ऐप चाहिए (Business प्लान)। मेरे व्यापार का नाम: '],
+  p3c: ['App with your name and logo', 'आपके नाम और लोगो वाला ऐप'], p3d: ['Set up for you by our team', 'हमारी टीम सेट करके देगी'],
   p3a: ['Team logins and multiple GSTIN', 'टीम लॉगिन और कई GSTIN'], p3b: ['GST reports and export', 'GST रिपोर्ट और एक्सपोर्ट'], soon: ['Coming soon', 'जल्द आ रहा है'],
   upPro: ['Get Pro', 'Pro लें'], monthly: ['Pay ₹99 monthly', '₹99 महीना दें'], annual: ['Pay ₹950 yearly (save 20%)', '₹950 सालाना दें (20% बचत)'],
   moreTools: ['More free tools', 'और फ्री टूल्स'],
@@ -95,7 +99,7 @@ function page(l) {
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=3">
+<link rel="stylesheet" href="/free-tools/gst.css?v=4">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/hn-analytics.js" defer></script>
 </head>
@@ -131,7 +135,7 @@ function page(l) {
 <section class="wrap" id="pricing"><h2>${t('pricing')}</h2><div class="grid">
   <div class="card plan"><b>${t('free')}</b><div class="price">₹0</div>${li('p1a', 'p1b', 'p1c')}<button class="btn2" data-act="create">${t('start')}</button></div>
   <div class="card plan hot"><b>${t('pro')}</b><div class="price">₹99<small>${t('mo')}</small></div><span class="muted">${t('yr')}</span>${li('p2a', 'p2b', 'p2c', 'p2d')}<button class="btn" data-act="plans">${t('upPro')}</button></div>
-  <div class="card plan"><b>${t('biz')}</b><div class="price">₹399<small>${t('mo')}</small></div>${li('p3a', 'p3b')}<button class="btn2" disabled>${t('soon')}</button></div>
+  <div class="card plan biz"><b>${t('biz')}</b><h3>${t('bizH')}</h3><span class="muted">${t('bizL')}</span><div class="appdemo"><i>TE</i><span><b>Tiwari Electronics</b><small>${t('bizApp')}</small></span></div>${li('p3c', 'p3a', 'p3b', 'p3d')}<div class="ask">${t('priceAsk')}</div><a class="btn wabtn" target="_blank" rel="noopener" href="https://wa.me/917838361200?text=${encodeURIComponent(t('bizMsg'))}">${t('req')}</a></div>
 </div></section>
 <section class="wrap tools"><h2>${t('moreTools')}</h2><div class="grid">
   <a class="card" href="${pre}/tools/gst-calculator">${t('tool1')}</a><a class="card" href="${pre}/tools/profit-margin-calculator">${t('tool2')}</a><a class="card" href="/tools/discount-calculator">${t('tool3')}</a><a class="card" href="${pre}/tools/">${t('tool4')}</a>
