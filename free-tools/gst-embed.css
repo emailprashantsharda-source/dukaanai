@@ -157,6 +157,13 @@ body.showprev .gstx .form{display:none}
 .gstx .logolock{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px dashed #B9A4F0;border-radius:12px;padding:14px;background:#F8F7FD;color:#17123F;font:inherit;font-weight:700;cursor:pointer}
 .gstx .logolock[hidden]{display:none}
 .gstx .logolock i{font-style:normal;background:#5B25C9;color:#fff;border-radius:99px;font-size:12px;padding:4px 10px}
+@media (max-width:600px){.gstx header.top{gap:8px;padding:12px 14px 16px}
+.gstx header.top .logo{gap:7px;font-size:17px}
+.gstx header.top .logo i{width:28px;height:28px;font-size:16px}
+.gstx header.top .acts{gap:6px;margin-left:auto}
+.gstx header.top .btn,.gstx header.top .btn2{min-height:40px;padding:0 13px;font-size:13px;white-space:nowrap}
+.gstx header.top .btn2{border:0;background:none;color:#5B25C9;padding:0 4px}
+}
 
 .gstx{background:none;max-width:1200px;margin:0 auto}
 .gstx .app{display:block;min-height:0}
