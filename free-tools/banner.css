@@ -1,0 +1,20 @@
+.hnb{box-sizing:border-box;max-width:1160px;width:calc(100% - 28px);margin:36px auto;background:#fff;border:2px solid #5B25C9;border-radius:22px;padding:24px 18px;text-align:center;color:#17123F;overflow:hidden}
+.hnb *{box-sizing:border-box}
+.hnb .hnb-head{margin:0 0 10px;font-size:25px;font-weight:800;line-height:1.25;color:#17123F}
+.hnb .hnb-sub{margin:0 0 18px;font-size:15px;line-height:1.5;color:#4A4670}
+.hnb .hnb-row{display:flex;gap:10px;overflow-x:auto;margin:0 -18px 18px;padding:0 18px}
+.hnb figure{margin:0;flex:0 0 138px;height:230px;position:relative;border-radius:16px;overflow:hidden}
+.hnb figure img{display:block;width:100%;height:100%;margin:0;border:0;border-radius:0;object-fit:cover}
+.hnb figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:26px 8px 10px;background:linear-gradient(transparent,rgba(23,18,63,.9));color:#fff;font-weight:700;font-size:13px;text-align:center}
+.hnb .hnb-acts{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hnb a.hnb-btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1.5px solid #5B25C9;border-radius:999px;background:#fff;color:#17123F;font-weight:700;font-size:15px;text-decoration:none}
+.hnb a.hnb-btn.hnb-fill{background:#5B25C9;color:#fff}
+.hnb .hnb-call{margin:14px 0 0;padding:0;border:0;background:none}
+.hnb .hnb-call summary{cursor:pointer;color:#5B25C9;font-weight:700;font-size:14.5px;min-height:32px}
+.hnb .hn-form{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0}
+.hnb .hn-form input{flex:0 1 260px;min-width:0;min-height:48px;padding:0 14px;font:inherit;font-size:16px;border:1.5px solid #D3CFE6;border-radius:12px;background:#fff}
+.hnb .hn-form button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#5B25C9;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.hnb .hn-err{display:none;margin:8px 0 0;color:#B3261E;font-size:13.5px}
+.hnb .hn-ok{display:none;margin:12px 0 0;padding:12px;border-radius:12px;background:#E6F4EA;color:#14532D;font-weight:600}
+.hnb .hnb-fine{margin:8px 0 0;font-size:12.5px}
+@media(min-width:800px){.hnb{padding:34px}.hnb .hnb-head{font-size:32px}.hnb .hnb-row{margin:0 0 24px;padding:0}.hnb figure{flex:1 1 0;height:300px}.hnb .hnb-acts{flex-direction:row}}
