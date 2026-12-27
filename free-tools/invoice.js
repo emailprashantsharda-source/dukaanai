@@ -12,13 +12,6 @@ const s = {
   a2: ['Yes. Leave the GSTIN blank and no tax is added. If you are GST-registered, enter your GSTIN and the tax is calculated for you.', 'हाँ। GSTIN खाली छोड़ें, कोई टैक्स नहीं जुड़ेगा। GST में रजिस्टर्ड हैं तो GSTIN डालें, टैक्स अपने आप निकलेगा।'],
   q2: ['Can I make an invoice without GST?', 'क्या GST के बिना इनवॉइस बना सकते हैं?'],
   nInvoice: ['Invoice', 'इनवॉइस'], createT: ['Create Invoice', 'इनवॉइस बनाएं'],
-  spDone: ['✓ PDF downloaded', '✓ PDF डाउनलोड हो गया'],
-  spTitle: ['Save this invoice?', 'यह बिल सेव करें?'],
-  spSub: ['Find it again, copy it for the next bill. 5 saved invoices a month free.', 'बाद में फिर देखें, अगले बिल के लिए कॉपी करें। महीने के 5 सेव बिल फ्री।'],
-  spMobile: ['Mobile number', 'मोबाइल नंबर'],
-  spSave: ['Verify & save', 'वेरिफ़ाई करके सेव करें'],
-  spLater: ['Not now', 'अभी नहीं'],
-  spAgain: ['Download the PDF again to get this number on it.', 'PDF पर यह नंबर पाने के लिए दोबारा डाउनलोड करें।'],
   billTitle: ['Invoice', 'इनवॉइस'],
   gstPage: ['Need a GST tax invoice or Excel format?', 'GST टैक्स इनवॉइस या Excel फ़ॉर्मेट चाहिए?'],
 };

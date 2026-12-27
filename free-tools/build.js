@@ -58,6 +58,21 @@ const S = {
   loginT: ['Verify your mobile to save', 'सेव करने के लिए मोबाइल वेरिफ़ाई करें'], mobileL: ['Mobile number', 'मोबाइल नंबर'], sendOtp: ['Send OTP', 'OTP भेजें'], otpL: ['6-digit OTP', '6 अंकों का OTP'], verify: ['Verify', 'वेरिफ़ाई करें'], close: ['Close', 'बंद करें'], logout: ['Log out', 'लॉग आउट'],
   otpNote: ['We use your number to keep your saved invoices.', 'आपके सेव बिल रखने के लिए नंबर इस्तेमाल होता है।'],
   open: ['Open', 'खोलें'], duplicate: ['Duplicate', 'कॉपी करें'], noInvoices: ['No saved invoices yet.', 'अभी कोई बिल सेव नहीं है।'], loading: ['Loading…', 'लोड हो रहा है…'],
+  spDone: ['✓ PDF downloaded', '✓ PDF डाउनलोड हो गया'],
+  spTitle: ['Save this invoice?', 'यह बिल सेव करें?'],
+  spSub: ['Find it again, copy it for the next bill. 5 saved invoices a month free.', 'बाद में फिर देखें, अगले बिल के लिए कॉपी करें। महीने के 5 सेव बिल फ्री।'],
+  spMobile: ['Mobile number', 'मोबाइल नंबर'],
+  spSave: ['Verify & save', 'वेरिफ़ाई करके सेव करें'],
+  spLater: ['Not now', 'अभी नहीं'],
+  spAgain: ['Download the PDF again to get this number on it.', 'PDF पर यह नंबर पाने के लिए दोबारा डाउनलोड करें।'],
+  svSaved: ['saved', 'सेव हो गया'],
+  svLeft: ['{n} of {m} free saves left this month', 'इस महीने {m} में से {n} फ्री सेव बाकी'],
+  svPro: ['Unlimited saves, your logo, no HisaabNow branding, WhatsApp share.', 'अनलिमिटेड सेव, आपका लोगो, HisaabNow ब्रांडिंग नहीं, WhatsApp शेयर।'],
+  svNext: ['Make next invoice', 'अगला बिल बनाएं'],
+  svPdf: ['Download PDF', 'PDF डाउनलोड'],
+  svSee: ['See Pro plans', 'Pro प्लान देखें'],
+  logoAdd: ['+ Add your logo', '+ अपना लोगो जोड़ें'],
+  proPrice: ['Pro · ₹99/month', 'Pro · ₹99/महीना'],
   freePlan: ['Free: 5 saved invoices a month', 'फ्री: महीने के 5 सेव बिल'], usedMonth: ['free invoices used this month', 'फ्री बिल इस महीने इस्तेमाल'], proActive: ['Pro is active', 'Pro चालू है'],
   needName: ['Enter your business name.', 'व्यापार का नाम लिखें।'], needItem: ['Add at least one item with a rate.', 'रेट के साथ कम से कम एक सामान जोड़ें।'], needDate: ['Enter the invoice date.', 'बिल की तारीख डालें।'], needPos: ['Select the place of supply.', 'सप्लाई की जगह चुनें।'],
   gstin_format: ['GSTIN should be 15 characters.', 'GSTIN 15 अक्षरों का होता है।'], gstin_checksum: ['Check the GSTIN, it has a typo.', 'GSTIN जांचें, उसमें गलती है।'], gstin_state: ['Unknown state code in GSTIN.', 'GSTIN में राज्य कोड गलत है।'],
@@ -102,7 +117,7 @@ function page(l, o = {}) {
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=6">
+<link rel="stylesheet" href="/free-tools/gst.css?v=7">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/hn-analytics.js" defer></script>
 </head>
@@ -167,6 +182,7 @@ function page(l, o = {}) {
         <details class="card" open><summary>${t('biz_d')}</summary><div class="f">
           ${input('seller.name', 'name', 'maxlength="120" autocomplete="organization"')}${input('seller.gstin', 'gstin', 'maxlength="15"')}${stateSel('seller.state', 'stateL')}${input('seller.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('seller.address', 'address', 'maxlength="300"')}${input('seller.upi', 'upi', 'maxlength="100"')}
           <label id="logoRow" hidden>${t('logoL')}<input type="file" id="logo" accept="image/png,image/jpeg"></label>
+          <button type="button" id="logoLock" class="logolock" data-act="plans"><span>${t('logoAdd')}</span><i>PRO</i></button>
         </div><div class="err" id="err-seller"></div></details>
         <details class="card" open><summary>${t('cust_d')}</summary><div class="f">
           ${input('buyer.name', 'cname', 'maxlength="120"')}${input('buyer.phone', 'phone', 'maxlength="15" inputmode="tel"')}${input('buyer.gstin', 'cgstin', 'maxlength="15"')}${stateSel('buyer.state', 'stateL')}${input('buyer.address', 'address', 'maxlength="300"')}
@@ -200,11 +216,12 @@ function page(l, o = {}) {
   <button class="link" data-act="close">${t('close')}</button>
 </div></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="saveprompt" id="savePrompt" role="dialog" aria-label="${t('spTitle')}" hidden><div class="sp-top"><span>${t('spDone')}</span><button type="button" class="sp-x" data-act="sp-close" aria-label="${t('spLater')}">×</button></div><h3>${t('spTitle')}</h3><p>${t('spSub')}</p><label class="sp-num"><b>+91</b><input id="spMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="${t('spMobile')}"></label><div id="spErr"></div><button type="button" class="sp-go" data-act="sp-save">${t('spSave')}</button><button type="button" class="sp-later" data-act="sp-close">${t('spLater')}</button></div>
+<div class="saveprompt" id="savedPrompt" role="dialog" hidden><div class="sp-top"><span id="svTitle"></span><button type="button" class="sp-x" data-act="sp-close" aria-label="${t('close')}">×</button></div><h3 id="svLeftText"></h3><div class="sv-bar"><i id="svBar"></i></div><p id="svAgain" hidden>${t('spAgain')}</p><div class="sv-pro"><b>${t('proPrice')}</b><br>${t('svPro')}</div><button type="button" class="sp-go" id="svNext" data-act="sv-next">${t('svNext')}</button><button type="button" class="sp-later" data-act="plans"><b>${t('svSee')}</b></button></div>
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-${o.slug ? `<div class="saveprompt" id="savePrompt" role="dialog" aria-label="${t('spTitle')}" hidden><div class="sp-top"><span>${t('spDone')}</span><button type="button" class="sp-x" data-act="sp-close" aria-label="${t('spLater')}">×</button></div><h3>${t('spTitle')}</h3><p>${t('spSub')}</p><label class="sp-num"><b>+91</b><input id="spMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="${t('spMobile')}"></label><div id="spErr"></div><button type="button" class="sp-go" data-act="sp-save">${t('spSave')}</button><button type="button" class="sp-later" data-act="sp-close">${t('spLater')}</button></div>` : ''}
-<script src="/free-tools/gst-app.js?v=6"></script>
+<script src="/free-tools/gst-app.js?v=7"></script>
 </body>
 </html>
 `;
