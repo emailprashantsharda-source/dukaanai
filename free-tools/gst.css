@@ -154,3 +154,11 @@ input[type=checkbox]{display:inline;width:18px;height:18px;min-height:0;margin:0
 .saveprompt .sp-later{display:block;margin:10px auto 0;border:0;background:none;color:#5B25C9;font:inherit;font-size:14px;cursor:pointer}
 .saveprompt #spErr{color:#B3261E;font-size:13px;margin:-4px 0 8px}
 @media(max-width:600px){.saveprompt{left:0;right:0;bottom:0;width:auto;border-radius:22px 22px 0 0}}
+
+/* after-save card and locked logo, free users */
+.saveprompt .sv-bar{height:8px;border-radius:9px;background:#F1ECFE;margin:0 0 14px}
+.saveprompt .sv-bar i{display:block;height:8px;border-radius:9px;background:#5B25C9}
+.saveprompt .sv-pro{background:#F1ECFE;border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.logolock{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px dashed #B9A4F0;border-radius:12px;padding:14px;background:#F8F7FD;color:#17123F;font:inherit;font-weight:700;cursor:pointer}
+.logolock[hidden]{display:none}
+.logolock i{font-style:normal;background:#5B25C9;color:#fff;border-radius:99px;font-size:12px;padding:4px 10px}

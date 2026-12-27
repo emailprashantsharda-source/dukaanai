@@ -90,7 +90,7 @@ for (const [l, dir] of [[0, 'tools'], [1, 'hi/tools']]) {
     s = s.replace('<section class="faq">', () => `</div></div>\n${mark('pricing', '')}\n<div class="narrow"><div class="content"><section class="faq">`);
     s = s.replace('</body>', () => `${mark('foot', '')}\n</body>`);
     s = s.replace('</head>', () => `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst-embed.css?v=2">
+<link rel="stylesheet" href="/free-tools/gst-embed.css?v=3">
 <link rel="stylesheet" href="/free-tools/gst-page.css?v=1">
 </head>`);
   }

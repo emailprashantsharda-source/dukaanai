@@ -143,6 +143,12 @@ body.showprev .gstx .form{display:none}
 .gstx .saveprompt #spErr{color:#B3261E;font-size:13px;margin:-4px 0 8px}
 @media(max-width:600px){.gstx .saveprompt{left:0;right:0;bottom:0;width:auto;border-radius:22px 22px 0 0}
 }
+.gstx .saveprompt .sv-bar{height:8px;border-radius:9px;background:#F1ECFE;margin:0 0 14px}
+.gstx .saveprompt .sv-bar i{display:block;height:8px;border-radius:9px;background:#5B25C9}
+.gstx .saveprompt .sv-pro{background:#F1ECFE;border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.gstx .logolock{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px dashed #B9A4F0;border-radius:12px;padding:14px;background:#F8F7FD;color:#17123F;font:inherit;font-weight:700;cursor:pointer}
+.gstx .logolock[hidden]{display:none}
+.gstx .logolock i{font-style:normal;background:#5B25C9;color:#fff;border-radius:99px;font-size:12px;padding:4px 10px}
 
 .gstx{background:none;max-width:1200px;margin:0 auto}
 .gstx .app{display:block;min-height:0}

@@ -170,7 +170,20 @@
       $('toast').hidden = true; $('spErr').textContent = ''; box.hidden = false;
     }).catch(function () {});
   }
-  function hidePrompt() { var box = $('savePrompt'); if (box) box.hidden = true; }
+  function hidePrompt() { ['savePrompt', 'savedPrompt'].forEach(function (id) { var box = $(id); if (box) box.hidden = true; }); }
+  // After a save, free users see what is left this month and what Pro adds.
+  function showSaved(number, again) {
+    var box = $('savedPrompt'); if (!box || state.pro) return false;
+    var lim = state.limit || 5, used = state.used || 0;
+    hidePrompt(); $('toast').hidden = true;
+    $('svTitle').textContent = '✓ ' + number + ' ' + t('svSaved');
+    $('svLeftText').textContent = t('svLeft').replace('{n}', Math.max(0, lim - used)).replace('{m}', lim);
+    $('svBar').style.width = Math.min(100, used / lim * 100) + '%';
+    $('svAgain').hidden = !again;
+    // If this invoice has not been downloaded yet, the main button must not clear it.
+    $('svNext').textContent = state.saved ? t('svPdf') : t('svNext');
+    box.hidden = false; return true;
+  }
   function promptSave() {
     var num = $('spMobile').value.replace(/\D/g, '').slice(-10);
     if (!/^[6-9]\d{9}$/.test(num)) { $('spErr').textContent = t('badMobile'); return; }
@@ -254,8 +267,8 @@
         state.saved = true; state.used = d.used; state.limit = d.limit; state.pro = d.pro; store(DRAFT, inv); preview();
         toast(t('saved') + ' ' + d.number);
         // The server numbers invoices; if it differs from the PDF already downloaded, keep the form open.
-        if (state.downloaded && d.number !== state.pdfNumber) { state.downloaded = false; toast(t('saved') + ' ' + d.number + '. ' + t('spAgain')); return; }
-        state.fresh = true; clearIfDone();
+        if (state.downloaded && d.number !== state.pdfNumber) { state.downloaded = false; toast(t('saved') + ' ' + d.number + '. ' + t('spAgain')); showSaved(d.number, true); return; }
+        state.fresh = true; clearIfDone(); showSaved(d.number);
       }).catch(function (e) { if (String(e.code).indexOf('resource-exhausted') >= 0) openPlans(); toast(why(e)); })
         .finally(function () { setSaving(false); });
     });
@@ -269,6 +282,7 @@
     $('who').textContent = state.user ? state.user.phoneNumber : '';
     document.querySelectorAll('[data-act="logout"]').forEach(function (b) { b.hidden = !state.user; });
     $('logoRow').hidden = !state.pro;
+    if ($('logoLock')) $('logoLock').hidden = state.pro;
   }
   function renderList() {
     $('list').innerHTML = state.invoices.length ? state.invoices.map(function (v, i) {
@@ -282,7 +296,7 @@
     document.body.classList.remove('showprev');
   }
   function openHistory() { needLogin(function (f) { view('history'); $('list').textContent = t('loading'); return refresh(f).catch(function (e) { $('list').textContent = why(e); }); }); }
-  function openPlans() { $('plansModal').hidden = false; }
+  function openPlans() { hidePrompt(); $('plansModal').hidden = false; }
   function buy(cycle) {
     $('plansModal').hidden = true;
     needLogin(function (f) {
@@ -337,6 +351,7 @@
     else if (a === 'send') sendOtp();
     else if (a === 'sp-save') promptSave();
     else if (a === 'sp-close') hidePrompt();
+    else if (a === 'sv-next') { hidePrompt(); if (state.saved) download(); }
     else if (a === 'verify') verifyOtp();
     else if (a === 'close') { $('login').hidden = true; $('plansModal').hidden = true; }
     else if (a === 'logout') firebase().then(function (f) { f.sdk.signOut(f.auth); view('editor'); });
