@@ -48,7 +48,7 @@ const S = {
   pay_d: ['Payment details on invoice', 'बिल पर भुगतान की जानकारी'], bankName: ['Bank account name', 'खाताधारक का नाम'], accNo: ['Account number', 'खाता नंबर'], ifsc: ['IFSC', 'IFSC'], bankT: ['Bank details', 'बैंक की जानकारी'],
   payTerms: ['Payment terms', 'भुगतान की शर्त'], ptNone: ['Not set', 'तय नहीं'], pt0: ['Due on receipt', 'बिल मिलते ही'], ptDays: ['Due in {n} days', '{n} दिन में'], refL: ['Reference / PO number', 'रेफ़रेंस / PO नंबर'], refT: ['Ref', 'रेफ़रेंस'],
   useNew: ['+ Use “{x}” as new customer', '+ “{x}” को नया ग्राहक रखें'], due_amt: ['Due', 'बाकी'], noDues: ['No dues', 'कुछ बाकी नहीं'],
-  appSub: ['Free · takes very little space', 'फ्री · बहुत कम जगह लेता है'], appWhy: ['Make bills from your home screen, like an app.', 'होम स्क्रीन से ऐप की तरह बिल बनाएं।'], appInstall: ['Install app', 'ऐप इंस्टॉल करें'], appLater: ['Not now', 'अभी नहीं'], appGot: ['Got it', 'समझ गया'],
+  navInstall: ['Install app', 'ऐप इंस्टॉल करें'], appMenu: ['Open your browser menu and choose “Install app” or “Add to Home screen”.', 'ब्राउज़र मेन्यू खोलें और “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें।'], appSub: ['Free · takes very little space', 'फ्री · बहुत कम जगह लेता है'], appWhy: ['Make bills from your home screen, like an app.', 'होम स्क्रीन से ऐप की तरह बिल बनाएं।'], appInstall: ['Install app', 'ऐप इंस्टॉल करें'], appLater: ['Not now', 'अभी नहीं'], appGot: ['Got it', 'समझ गया'],
   ios1: ['Tap the Share button in Safari', 'Safari में Share बटन दबाएं'], ios2: ['Choose “Add to Home Screen”', '“Add to Home Screen” चुनें'], ios3: ['Tap “Add”', '“Add” दबाएं'],
   gstOff: ['GST is off because your GSTIN is blank.', 'GSTIN खाली है, इसलिए GST बंद है।'], addGstin: ['Add GSTIN', 'GSTIN जोड़ें'],
   done: ['saved and downloaded. Find it in My Invoices.', 'सेव और डाउनलोड हो गया। मेरे बिल में देखें।'], nPlan: ['Upgrade to Pro', 'Pro लें'],
@@ -134,7 +134,7 @@ ${APP(l)}
 <header class="wrap top">
   <a class="logo" href="${pre}/"><i>H</i>HisaabNow</a>
   <nav><a href="${pre}/tools/">${t('tools')}</a><a href="#pricing">${t('pricing')}</a><a href="${pre}/blog/">${t('blog')}</a><a href="${hi ? BASE + slug : BASE + '/hi' + slug}">${hi ? 'English' : 'हिंदी'}</a></nav>
-  <div class="acts"><button class="btn2" data-act="login">${t('nList')}</button><button class="btn" data-act="create">${t('start')}</button></div>
+  <div class="acts"><button class="btn2" data-act="login">${t('nList')}</button><button class="btn" type="button" data-install>${t('navInstall')}</button></div>
 </header>
 <main>
 <section class="wrap hero">
@@ -232,7 +232,7 @@ ${APP(l)}
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
 <script src="/free-tools/gst-paper.js?v=2"></script>
-<script src="/free-tools/pwa.js?v=1"></script>
+<script src="/free-tools/pwa.js?v=2"></script>
 <script src="/free-tools/gst-app.js?v=11"></script>
 </body>
 </html>
@@ -305,7 +305,7 @@ ${APP(l)}
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
 <script src="/free-tools/gst-paper.js?v=2"></script>
-<script src="/free-tools/pwa.js?v=1"></script>
+<script src="/free-tools/pwa.js?v=2"></script>
 <script src="/free-tools/my-invoices.js?v=3"></script>
 </body>
 </html>
