@@ -28,11 +28,11 @@ const S = {
   h2s: ['2. Check the live preview.', '2. लाइव प्रीव्यू देखें।'],
   h3s: ['3. Download the PDF, or verify your mobile and save it.', '3. PDF डाउनलोड करें, या मोबाइल वेरिफ़ाई करके सेव करें।'],
   free: ['Free', 'फ्री'], pro: ['Pro', 'Pro'], biz: ['Business', 'Business'],
-  mo: ['/month', '/महीना'], yr: ['or ₹2,499 a year', 'या ₹2,499 सालाना'],
+  mo: ['/month', '/महीना'], yr: ['or ₹950 a year (save 20%)', 'या ₹950 सालाना (20% बचत)'],
   p1a: ['5 saved invoices a month', 'हर महीने 5 सेव बिल'], p1b: ['PDF download', 'PDF डाउनलोड'], p1c: ['HisaabNow branding on invoices', 'बिल पर HisaabNow ब्रांडिंग'],
   p2a: ['Unlimited saved invoices', 'अनलिमिटेड सेव बिल'], p2b: ['No HisaabNow branding', 'HisaabNow ब्रांडिंग नहीं'], p2c: ['Your logo on invoices', 'बिल पर आपका लोगो'], p2d: ['Share PDF on WhatsApp', 'WhatsApp पर PDF भेजें'],
   p3a: ['Team logins and multiple GSTIN', 'टीम लॉगिन और कई GSTIN'], p3b: ['GST reports and export', 'GST रिपोर्ट और एक्सपोर्ट'], soon: ['Coming soon', 'जल्द आ रहा है'],
-  upPro: ['Get Pro', 'Pro लें'], monthly: ['Pay ₹99 monthly', '₹99 महीना दें'], annual: ['Pay ₹2,499 yearly', '₹2,499 सालाना दें'],
+  upPro: ['Get Pro', 'Pro लें'], monthly: ['Pay ₹99 monthly', '₹99 महीना दें'], annual: ['Pay ₹950 yearly (save 20%)', '₹950 सालाना दें (20% बचत)'],
   moreTools: ['More free tools', 'और फ्री टूल्स'],
   tool1: ['GST Calculator', 'GST कैलकुलेटर'], tool2: ['Profit Margin Calculator', 'प्रॉफ़िट मार्जिन कैलकुलेटर'], tool3: ['Discount Calculator', 'डिस्काउंट कैलकुलेटर'], tool4: ['All free tools', 'सभी फ्री टूल्स'],
   faq: ['Common questions', 'आम सवाल'],
@@ -130,7 +130,7 @@ function page(l) {
 <section class="wrap" id="how"><h2>${t('howTitle')}</h2><div class="grid">${['h1s', 'h2s', 'h3s'].map((k) => `<div class="card feat">${t(k)}</div>`).join('')}</div></section>
 <section class="wrap" id="pricing"><h2>${t('pricing')}</h2><div class="grid">
   <div class="card plan"><b>${t('free')}</b><div class="price">₹0</div>${li('p1a', 'p1b', 'p1c')}<button class="btn2" data-act="create">${t('start')}</button></div>
-  <div class="card plan hot"><b>${t('pro')}</b><div class="price">₹99<small>${t('mo')}</small></div>${li('p2a', 'p2b', 'p2c', 'p2d')}<button class="btn" data-act="plans">${t('upPro')}</button></div>
+  <div class="card plan hot"><b>${t('pro')}</b><div class="price">₹99<small>${t('mo')}</small></div><span class="muted">${t('yr')}</span>${li('p2a', 'p2b', 'p2c', 'p2d')}<button class="btn" data-act="plans">${t('upPro')}</button></div>
   <div class="card plan"><b>${t('biz')}</b><div class="price">₹399<small>${t('mo')}</small></div>${li('p3a', 'p3b')}<button class="btn2" disabled>${t('soon')}</button></div>
 </div></section>
 <section class="wrap tools"><h2>${t('moreTools')}</h2><div class="grid">
@@ -188,7 +188,7 @@ function page(l) {
 </div></div>
 <div class="modal" id="plansModal" hidden><div class="card">
   <b>${t('nPlan')}</b>${li('p2a', 'p2b', 'p2c', 'p2d')}
-  <p class="row"><button class="btn" data-act="buy-monthly">${t('monthly')}</button></p>
+  <p class="row"><button class="btn" data-act="buy-monthly">${t('monthly')}</button><button class="btn2" data-act="buy-annual">${t('annual')}</button></p>
   <button class="link" data-act="close">${t('close')}</button>
 </div></div>
 <div class="toast" id="toast" role="status" hidden></div>
