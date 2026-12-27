@@ -96,5 +96,15 @@ for (const [l, dir] of [[0, 'tools'], [1, 'hi/tools']]) {
   }
   for (const [name, html] of Object.entries(blocks)) s = put(s, name, html);
   fs.writeFileSync(file, s);
+
+  // the any-business invoice page (written by invoice.js): same app, plainer wording
+  const inv = path.join(root, l ? 'hi/free-tools' : 'free-tools', 'invoice-generator.html');
+  const w = require('./invoice').T[l].app;
+  const own = { ...blocks,
+    app: blocks.app.replace(/(<div class="head"><div><h2>)[^<]*/, `$1${w.createT}`).replace(/(data-view="editor">)[^<]*/, `$1${w.nInvoice}`),
+    foot: blocks.foot.replace('window.HN_T={', () => `window.HN_T={"billTitle":${JSON.stringify(w.billTitle)},`).replace(/("createT":)"[^"]*"/, `$1${JSON.stringify(w.createT)}`) };
+  let p = fs.readFileSync(inv, 'utf8');
+  for (const [name, html] of Object.entries(own)) p = put(p, name, html);
+  fs.writeFileSync(inv, p);
 }
 console.log('embedded');

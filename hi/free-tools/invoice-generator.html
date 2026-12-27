@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>फ्री इनवॉइस जनरेटर: बिल बनाएं और PDF डाउनलोड करें | HisaabNow</title>
+<meta name="description" content="किसी भी कारोबार के लिए फ्री इनवॉइस जनरेटर। फ़ोन पर बिल बनाएं और PDF डाउनलोड करें। साइन-अप नहीं। GST तभी जोड़ें जब आप रजिस्टर्ड हों।">
+<link rel="canonical" href="https://hisaabnow.com/hi/free-tools/invoice-generator">
+<link rel="alternate" hreflang="en-in" href="https://hisaabnow.com/free-tools/invoice-generator">
+<link rel="alternate" hreflang="hi-in" href="https://hisaabnow.com/hi/free-tools/invoice-generator">
+<link rel="alternate" hreflang="x-default" href="https://hisaabnow.com/free-tools/invoice-generator">
+<meta property="og:title" content="फ्री इनवॉइस जनरेटर">
+<meta property="og:description" content="किसी भी कारोबार के लिए फ्री इनवॉइस जनरेटर। फ़ोन पर बिल बनाएं और PDF डाउनलोड करें। साइन-अप नहीं। GST तभी जोड़ें जब आप रजिस्टर्ड हों।">
+<meta property="og:url" content="https://hisaabnow.com/hi/free-tools/invoice-generator">
+<meta property="og:image" content="https://hisaabnow.com/og-image.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/free-tools/gst-embed.css?v=2">
+<link rel="stylesheet" href="/free-tools/invoice.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"फ्री इनवॉइस जनरेटर","url":"https://hisaabnow.com/hi/free-tools/invoice-generator","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"hi-IN","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"क्या यह इनवॉइस जनरेटर फ्री है?","acceptedAnswer":{"@type":"Answer","text":"हाँ। बिना अकाउंट के इनवॉइस बनाएं और PDF डाउनलोड करें। फ्री प्लान में महीने के 5 बिल सेव होते हैं।"}},{"@type":"Question","name":"क्या GST के बिना इनवॉइस बना सकते हैं?","acceptedAnswer":{"@type":"Answer","text":"हाँ। GSTIN खाली छोड़ें, कोई टैक्स नहीं जुड़ेगा। GST में रजिस्टर्ड हैं तो GSTIN डालें, टैक्स अपने आप निकलेगा।"}}]}]</script>
+<script src="/hn-analytics.js" defer></script>
+<link rel="stylesheet" href="/free-tools/banner.css?v=1">
+<script src="/hn-blog-cta.js" defer></script>
+</head>
+<body>
+<div class="gstx">
+<header class="wrap top"><a class="logo" href="/hi/"><i>H</i>HisaabNow</a><div class="acts"><a class="link" href="/free-tools/invoice-generator">English</a><button class="btn2" data-act="login">लॉग इन</button></div></header>
+</div>
+<main>
+<div class="gstx"><section class="wrap intro"><span class="badge">फ्री · साइनअप नहीं · फ़ोन पर चलता है</span><h1>फ्री इनवॉइस जनरेटर</h1><p class="lead">किसी भी कारोबार के लिए इनवॉइस या बिल बनाएं और PDF डाउनलोड करें। GST तभी जोड़ें जब आप रजिस्टर्ड हों।</p></section></div>
+<div class="simple" id="simple">
+<!--gstx:app-->
+<div class="gstx">
+<div id="app" class="app">
+<aside class="side">
+  <button class="nav on" data-view="editor">इनवॉइस</button>
+  <button class="nav" data-view="history">मेरे बिल</button>
+  <button class="link" data-act="logout" hidden>लॉग आउट</button>
+  <div class="upbox"><b>Pro लें</b><div id="usage"></div><div class="bar"><i id="usebar"></i></div><button class="btn" data-act="plans">Pro लें</button></div>
+</aside>
+<div class="main">
+  <div class="mbar"><span id="who"></span></div>
+  <div class="pad" id="editor">
+    <div class="head"><div><h2>इनवॉइस बनाएं</h2><div class="muted">जानकारी भरें, प्रीव्यू साथ-साथ देखें</div></div>
+      <div class="row"><button class="btn2" data-act="new">नया बिल</button><button class="btn2" data-act="save">बिल सेव करें</button><button class="btn2" data-act="share">WhatsApp (Pro)</button><button class="btn" data-act="pdf">PDF डाउनलोड</button></div></div>
+    <div class="cols">
+      <div class="form">
+        <details class="card" open><summary>आपका व्यापार</summary><div class="f">
+          <label>व्यापार का नाम<input data-f="seller.name" maxlength="120" autocomplete="organization"></label><label>GSTIN (न हो तो खाली छोड़ें)<input data-f="seller.gstin" maxlength="15"></label><label>राज्य<select data-f="seller.state" data-states></select></label><label>फ़ोन<input data-f="seller.phone" maxlength="15" inputmode="tel"></label><label>पता<input data-f="seller.address" maxlength="300"></label><label>UPI ID (पेमेंट QR दिखेगा)<input data-f="seller.upi" maxlength="100"></label>
+          <label id="logoRow" hidden>आपका लोगो (300 KB से कम)<input type="file" id="logo" accept="image/png,image/jpeg"></label>
+        </div><div class="err" id="err-seller"></div></details>
+        <details class="card" open><summary>ग्राहक</summary><div class="f">
+          <label>ग्राहक का नाम<input data-f="buyer.name" maxlength="120"></label><label>फ़ोन<input data-f="buyer.phone" maxlength="15" inputmode="tel"></label><label>ग्राहक का GSTIN (वैकल्पिक)<input data-f="buyer.gstin" maxlength="15"></label><label>राज्य<select data-f="buyer.state" data-states></select></label><label>पता<input data-f="buyer.address" maxlength="300"></label>
+        </div><div class="err" id="err-buyer"></div></details>
+        <details class="card" open><summary>सामान</summary><div class="err" id="gstOff" hidden>GSTIN खाली है, इसलिए GST बंद है। <button type="button" class="link" data-act="gstin">GSTIN जोड़ें</button></div><div id="items"></div><button type="button" class="link" data-act="add">+ सामान जोड़ें</button>
+          <div><label class="muted"><input type="checkbox" data-f="inclusive">रेट में GST शामिल है</label></div></details>
+        <details class="card" open><summary>बिल की जानकारी</summary><div class="f">
+          <label>बिल नंबर (खाली = अपने आप)<input data-f="number" maxlength="16"></label><label>बिल की तारीख<input data-f="date" type="date"></label><label>भुगतान की तारीख<input data-f="due" type="date"></label><label>सप्लाई की जगह<select data-f="pos" data-states></select></label><label>बिल पर छूट<input data-f="disc" inputmode="decimal"></label>
+          <label>छूट का प्रकार<select data-f="discType"><option value="pct">%</option><option value="amt">₹</option></select></label>
+          <label>नोट<input data-f="notes" maxlength="500"></label><label>शर्तें<input data-f="terms" maxlength="200"></label>
+        </div></details>
+      </div>
+      <div class="prev"><div class="paper" id="paper"></div></div>
+    </div>
+    <div class="mob"><button class="btn2" data-act="preview">प्रीव्यू / बदलें</button><button class="btn2" data-act="save">बिल सेव करें</button><button class="btn" data-act="pdf">PDF</button><button class="btn2" data-act="share">WhatsApp</button></div>
+  </div>
+  <div class="pad" id="history" hidden><div class="head"><b>मेरे बिल</b></div><div class="list" id="list"></div></div>
+</div>
+</div>
+</div>
+<!--/gstx:app-->
+<div class="gstx under"><button type="button" class="link" id="moreBtn">+ और विकल्प (पता, UPI, भुगतान तारीख, छूट)</button><button type="button" class="btn" data-act="pdf">PDF डाउनलोड</button><p class="muted">हर महीने 5 सेव बिल फ्री</p></div>
+</div>
+<div class="gstx"><section class="wrap info">
+<h2>बिल का सारा काम एक जगह</h2><div class="card pro"><b>Pro · ₹99/महीना या ₹950/साल</b><p>अनलिमिटेड सेव बिल, आपका लोगो, HisaabNow ब्रांडिंग नहीं और WhatsApp शेयर।</p><button class="btn" data-act="plans">Pro लें</button></div>
+<h2>किसके काम का है</h2><p>फ्रीलांसर, दुकानदार, सर्विस देने वाले और छोटे कारोबार।</p><p><a class="link" href="/hi/tools/gst-invoice-generator">GST टैक्स इनवॉइस या Excel फ़ॉर्मेट चाहिए? →</a></p>
+<h2>अक्सर पूछे जाने वाले सवाल</h2><details class="card"><summary>क्या यह इनवॉइस जनरेटर फ्री है?</summary><p>हाँ। बिना अकाउंट के इनवॉइस बनाएं और PDF डाउनलोड करें। फ्री प्लान में महीने के 5 बिल सेव होते हैं।</p></details><details class="card"><summary>क्या GST के बिना इनवॉइस बना सकते हैं?</summary><p>हाँ। GSTIN खाली छोड़ें, कोई टैक्स नहीं जुड़ेगा। GST में रजिस्टर्ड हैं तो GSTIN डालें, टैक्स अपने आप निकलेगा।</p></details>
+</section></div>
+<!--hnb-->
+<section class="hnb" data-hn-block="banner">
+<p class="hnb-head">क्या आप अपनी दुकान चलाने वाले छोटे कारोबारी हैं?</p>
+<p class="hnb-sub">HisaabNow से जल्दी बिल बनाएं, स्टॉक संभालें और असली मुनाफ़ा देखें। हिंदी या अंग्रेज़ी में।</p>
+<div class="hnb-row"><figure><img src="/assets/banner/grocery.webp" alt="किराना / ग्रोसरी" width="360" height="600" loading="lazy" decoding="async"><figcaption>किराना / ग्रोसरी</figcaption></figure><figure><img src="/assets/banner/restaurant.webp" alt="रेस्टोरेंट" width="360" height="600" loading="lazy" decoding="async"><figcaption>रेस्टोरेंट</figcaption></figure><figure><img src="/assets/banner/cafe.webp" alt="कैफ़े" width="360" height="600" loading="lazy" decoding="async"><figcaption>कैफ़े</figcaption></figure><figure><img src="/assets/banner/sweet.webp" alt="मिठाई की दुकान" width="360" height="600" loading="lazy" decoding="async"><figcaption>मिठाई की दुकान</figcaption></figure><figure><img src="/assets/banner/salon.webp" alt="सैलून" width="360" height="600" loading="lazy" decoding="async"><figcaption>सैलून</figcaption></figure></div>
+<div class="hnb-acts"><a class="hnb-btn hnb-fill" href="https://app.hisaabnow.com/?utm_source=website&amp;utm_medium=banner&amp;utm_campaign=free-invoice-generator-hi" data-hn-cta="banner_trial">7 दिन का फ्री ट्रायल शुरू करें →</a><a class="hnb-btn" href="https://wa.me/917838361200?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8%20%E0%A4%B9%E0%A5%88%20%E0%A4%94%E0%A4%B0%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20HisaabNow%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener" data-hn-cta="banner_whatsapp">WhatsApp पर बात करें</a></div>
+<details class="hnb-call"><summary>कॉल-बैक चाहिए?</summary><div>
+<form class="hn-form" data-kind="callback" data-slug="free-invoice-generator" data-cat="other" data-lang="hi" novalidate><input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="आपका मोबाइल नंबर" aria-label="आपका मोबाइल नंबर" required><button type="submit">कॉल करें</button></form>
+<p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+<p class="hn-ok" role="status">धन्यवाद! हमारी टीम इसी नंबर पर आपसे संपर्क करेगी।</p>
+<p class="hnb-fine"><a href="/legal/privacy.html">प्राइवेसी</a></p></div></details>
+</section>
+<!--/hnb-->
+</main>
+<div class="gstx"><footer><div class="wrap">© HisaabNow · <a href="/hi/tools/">फ्री टूल्स</a> · <a href="/legal/privacy.html">प्राइवेसी</a></div></footer></div>
+<!--gstx:foot-->
+<div class="gstx">
+<div class="modal" id="login" hidden><div class="card">
+  <b>सेव करने के लिए मोबाइल वेरिफ़ाई करें</b><p class="muted">आपके सेव बिल रखने के लिए नंबर इस्तेमाल होता है।</p>
+  <div id="otpStep1"><label>मोबाइल नंबर<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><p><button class="btn" id="sendOtp" data-act="send">OTP भेजें</button></p></div>
+  <div id="otpStep2" hidden><label>6 अंकों का OTP<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><p><button class="btn" id="verifyOtp" data-act="verify">वेरिफ़ाई करें</button></p></div>
+  <div class="err" id="otpErr" role="alert"></div><div id="recaptcha"></div>
+  <button class="link" data-act="close">बंद करें</button>
+</div></div>
+<div class="modal" id="plansModal" hidden><div class="card">
+  <b>Pro लें</b><ul><li>अनलिमिटेड सेव बिल</li><li>HisaabNow ब्रांडिंग नहीं</li><li>बिल पर आपका लोगो</li><li>WhatsApp पर PDF भेजें</li></ul>
+  <p class="row"><button class="btn" data-act="buy-monthly">₹99 महीना दें</button><button class="btn2" data-act="buy-annual">₹950 सालाना दें (20% बचत)</button></p>
+  <button class="link" data-act="close">बंद करें</button>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script>window.HN_T={"billTitle":"इनवॉइस","title":"फ्री GST बिल जनरेटर: बिल बनाएं और PDF डाउनलोड करें | HisaabNow","desc":"बिना साइन-अप के फ्री GST बिल बनाएं। CGST, SGST, IGST का हिसाब अपने आप, लाइव प्रीव्यू और PDF डाउनलोड। बिल सेव करने के लिए ही मोबाइल वेरिफ़ाई करें।","badge":"फ्री GST बिल जनरेटर","h1":"कुछ ही सेकंड में प्रोफ़ेशनल GST बिल बनाएं","lead":"GST बिल बनाएं और PDF डाउनलोड करें। छोटे व्यापार, दुकानों और MSME के लिए।","t1":"GST का हिसाब (CGST, SGST, IGST)","t2":"साफ़-सुथरा प्रोफ़ेशनल बिल","t3":"लाइव प्रीव्यू और PDF डाउनलोड","t4":"रजिस्ट्रेशन ज़रूरी नहीं","cta":"फ्री GST बिल बनाएं","how":"कैसे काम करता है","login":"लॉगिन","start":"फ्री में शुरू करें","tools":"फ्री टूल्स","pricing":"प्लान और कीमत","blog":"ब्लॉग","f1":"तेज़ और आसान","f1d":"फ़ॉर्म भरें, बिल साथ-साथ बनता दिखे।","f2":"GST के हिसाब से","f2d":"सप्लाई की जगह से टैक्स, GSTIN जांच, राशि शब्दों में।","f3":"मोबाइल पर आसान","f3d":"काउंटर पर फ़ोन से ही बिल बनाएं।","f4":"सेव करें, दोबारा बनाएं","f4d":"बिल सेव रखने और कॉपी करने के लिए मोबाइल वेरिफ़ाई करें।","howTitle":"कैसे काम करता है","h1s":"1. अपना व्यापार, ग्राहक और सामान भरें।","h2s":"2. लाइव प्रीव्यू देखें।","h3s":"3. PDF डाउनलोड करें, या मोबाइल वेरिफ़ाई करके सेव करें।","free":"फ्री","pro":"Pro","biz":"Business","mo":"/महीना","yr":"या ₹950 सालाना (20% बचत)","p1a":"हर महीने 5 सेव बिल","p1b":"PDF डाउनलोड","p1c":"बिल पर HisaabNow ब्रांडिंग","p2a":"अनलिमिटेड सेव बिल","p2b":"HisaabNow ब्रांडिंग नहीं","p2c":"बिल पर आपका लोगो","p2d":"WhatsApp पर PDF भेजें","bizH":"आपके ब्रांड में आपका अपना बिलिंग ऐप","bizL":"ऐप पर आपकी दुकान का नाम और लोगो। फ़ोन में डाउनलोड करें और बिलिंग शुरू करें।","bizApp":"आपका ऐप · Android डाउनलोड","priceAsk":"कीमत पूछने पर","req":"WhatsApp पर पूछें","bizMsg":"नमस्ते, मुझे अपने ब्रांड का बिलिंग ऐप चाहिए (Business प्लान)। मेरे व्यापार का नाम: ","p3c":"आपके नाम और लोगो वाला ऐप","p3d":"हमारी टीम सेट करके देगी","p3a":"टीम लॉगिन और कई GSTIN","p3b":"GST रिपोर्ट और एक्सपोर्ट","soon":"जल्द आ रहा है","upPro":"Pro लें","monthly":"₹99 महीना दें","annual":"₹950 सालाना दें (20% बचत)","moreTools":"और फ्री टूल्स","tool1":"GST कैलकुलेटर","tool2":"प्रॉफ़िट मार्जिन कैलकुलेटर","tool3":"डिस्काउंट कैलकुलेटर","tool4":"सभी फ्री टूल्स","faq":"आम सवाल","q1":"क्या यह सच में फ्री है?","a1":"हाँ। बिल बनाने और डाउनलोड करने के लिए अकाउंट नहीं चाहिए। फ्री प्लान में महीने के 5 बिल सेव होते हैं।","q2":"मेरे पास GSTIN नहीं है, क्या इस्तेमाल कर सकते हैं?","a2":"हाँ। GSTIN खाली छोड़ें: टैक्स नहीं जुड़ेगा और दस्तावेज़ पर Bill लिखा होगा।","q3":"क्या इससे GST रिटर्न भरता है?","a3":"नहीं। यह सिर्फ़ बिल बनाता है, GST पोर्टल से जुड़ा नहीं है।","guide":"GST बिल फ़ॉर्मेट गाइड पढ़ें","nInvoice":"GST बिल","nList":"मेरे बिल","gstOff":"GSTIN खाली है, इसलिए GST बंद है।","addGstin":"GSTIN जोड़ें","done":"सेव और डाउनलोड हो गया। मेरे बिल में देखें।","nPlan":"Pro लें","createT":"इनवॉइस बनाएं","createS":"जानकारी भरें, प्रीव्यू साथ-साथ देखें","newInv":"नया बिल","save":"बिल सेव करें","savedBtn":"सेव हो गया ✓","saving":"सेव हो रहा है…","pdf":"PDF डाउनलोड","wa":"WhatsApp (Pro)","prevBtn":"प्रीव्यू / बदलें","biz_d":"आपका व्यापार","cust_d":"ग्राहक","items_d":"सामान","inv_d":"बिल की जानकारी","name":"व्यापार का नाम","cname":"ग्राहक का नाम","phone":"फ़ोन","address":"पता","gstin":"GSTIN (न हो तो खाली छोड़ें)","cgstin":"ग्राहक का GSTIN (वैकल्पिक)","stateL":"राज्य","upi":"UPI ID (पेमेंट QR दिखेगा)","logoL":"आपका लोगो (300 KB से कम)","number":"बिल नंबर (खाली = अपने आप)","date":"बिल की तारीख","due":"भुगतान की तारीख","pos":"सप्लाई की जगह","incl":"रेट में GST शामिल है","discL":"बिल पर छूट","discType":"छूट का प्रकार","notes":"नोट","terms":"शर्तें","item":"सामान","qty":"मात्रा","price":"रेट","hsn":"HSN/SAC","unit":"इकाई","itemDisc":"छूट %","remove":"हटाएं","add":"+ सामान जोड़ें","selectState":"राज्य चुनें","yourBusiness":"आपका व्यापार","cashCustomer":"नकद ग्राहक","billTo":"ग्राहक","amount":"राशि","discount":"छूट","taxable":"टैक्स योग्य राशि","roundOff":"राउंड ऑफ़","total":"कुल","loginT":"सेव करने के लिए मोबाइल वेरिफ़ाई करें","mobileL":"मोबाइल नंबर","sendOtp":"OTP भेजें","otpL":"6 अंकों का OTP","verify":"वेरिफ़ाई करें","close":"बंद करें","logout":"लॉग आउट","otpNote":"आपके सेव बिल रखने के लिए नंबर इस्तेमाल होता है।","open":"खोलें","duplicate":"कॉपी करें","noInvoices":"अभी कोई बिल सेव नहीं है।","loading":"लोड हो रहा है…","freePlan":"फ्री: महीने के 5 सेव बिल","usedMonth":"फ्री बिल इस महीने इस्तेमाल","proActive":"Pro चालू है","needName":"व्यापार का नाम लिखें।","needItem":"रेट के साथ कम से कम एक सामान जोड़ें।","needDate":"बिल की तारीख डालें।","needPos":"सप्लाई की जगह चुनें।","gstin_format":"GSTIN 15 अक्षरों का होता है।","gstin_checksum":"GSTIN जांचें, उसमें गलती है।","gstin_state":"GSTIN में राज्य कोड गलत है।","reverse":"रिवर्स चार्ज: नहीं","signFor":"वास्ते","signatory":"अधिकृत हस्ताक्षरकर्ता","making":"PDF बन रहा है…","downloaded":"PDF डाउनलोड हो गया।","pdfFail":"PDF नहीं बन पाया। इंटरनेट जांचकर दोबारा करें।","waText":"बिल","attach":"PDF डाउनलोड हो गया, WhatsApp में जोड़ें।","saved":"बिल सेव हुआ:","cloudFail":"सेव नहीं हुआ: सर्वर से जुड़ नहीं पाए। दोबारा कोशिश करें।","badMobile":"10 अंकों का मोबाइल नंबर डालें।","otpFail":"OTP नहीं भेजा जा सका। एक मिनट बाद कोशिश करें।","badOtp":"OTP सही नहीं है।","logoBig":"लोगो 300 KB से छोटा होना चाहिए।","opening":"पेमेंट खुल रहा है…","payOff":"ऑनलाइन पेमेंट अभी उपलब्ध नहीं है। बाद में कोशिश करें।","pay_success":"पेमेंट मिल गया। Pro चालू है।","pay_failed":"पेमेंट पूरा नहीं हुआ।","pay_pending":"पेमेंट की जांच हो रही है। कुछ मिनट बाद रिफ़्रेश करें।"};</script>
+<script src="/free-tools/gst-core.js"></script>
+<script src="/free-tools/gst-app.js?v=5"></script>
+<!--/gstx:foot-->
+<script>
+(function () {
+  var box = document.getElementById('simple'), more = document.getElementById('moreBtn');
+  function v(f) { var e = box.querySelector('[data-f="' + f + '"]'); return e && e.value.trim(); }
+  function sync() { box.classList.toggle('reg', !!v('seller.gstin')); }
+  if (['seller.address', 'seller.upi', 'buyer.phone', 'buyer.address', 'due', 'disc', 'notes', 'terms'].some(v)) box.classList.add('more');
+  more.hidden = box.classList.contains('more');
+  more.addEventListener('click', function () { box.classList.add('more'); more.hidden = true; });
+  box.addEventListener('input', sync); box.addEventListener('click', function () { setTimeout(sync); }); sync();
+})();
+</script>
+</body>
+</html>
