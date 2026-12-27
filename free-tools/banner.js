@@ -27,6 +27,8 @@ const IMG = ['grocery', 'restaurant', 'cafe', 'sweet', 'salon'];
 const PAGES = [
   ['tools/gst-invoice-generator.html', 'en', 'gst-invoice-generator'],
   ['hi/tools/gst-invoice-generator.html', 'hi', 'gst-invoice-generator'],
+  ['free-tools/invoice-generator.html', 'en', 'free-invoice-generator'],
+  ['hi/free-tools/invoice-generator.html', 'hi', 'free-invoice-generator'],
   ['blog/gst-invoice-format.html', 'en', 'gst-invoice-format'],
   ['hi/blog/gst-invoice-format.html', 'hi', 'gst-invoice-format'],
 ];

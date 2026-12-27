@@ -200,16 +200,28 @@ function page(l) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-app.js?v=4"></script>
+<script src="/free-tools/gst-app.js?v=5"></script>
 </body>
 </html>
 `;
 }
 
 const root = path.join(__dirname, '..');
+// The page moved to /free-tools/invoice-generator; page() is still the template embed.js cuts the app from.
 for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
+  const to = (l ? '/hi' : '') + '/free-tools/invoice-generator';
   fs.mkdirSync(path.join(root, dir), { recursive: true });
-  fs.writeFileSync(path.join(root, dir, 'gst-invoice-generator.html'), page(l));
+  fs.writeFileSync(path.join(root, dir, 'gst-invoice-generator.html'), `<!doctype html>
+<html lang="${l ? 'hi-IN' : 'en-IN'}">
+<head>
+<meta charset="utf-8">
+<title>${S.badge[l]}</title>
+<link rel="canonical" href="${BASE + to}">
+<script>location.replace('${to}' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url=${to}"></noscript>
+</head>
+<body><a href="${to}">${BASE + to}</a></body>
+</html>
+`);
 }
-console.log('built');
 module.exports = { page };

@@ -66,7 +66,7 @@
     function line(label, v, cls) { return '<div class="' + (cls || '') + '"><span>' + esc(label) + '</span><span>' + inr(v) + '</span></div>'; }
     function who(p) { return esc(p.address) + (p.phone ? '<br>' + esc(t('phone')) + ': ' + esc(p.phone) : '') + (p.gstin ? '<br>GSTIN: ' + esc(p.gstin.toUpperCase()) : ''); }
     return (forFile && !state.user ? '<div class="wm">HisaabNow</div>' : '') +
-      '<div class="two"><div>' + (logo ? '<img class="logoimg" alt="" src="' + logo + '">' : '') + '<h4>' + esc(s.name || t('yourBusiness')) + '</h4>' + who(s) + '</div><div class="r"><h4>' + esc(r.title) + '</h4>' +
+      '<div class="two"><div>' + (logo ? '<img class="logoimg" alt="" src="' + logo + '">' : '') + '<h4>' + esc(s.name || t('yourBusiness')) + '</h4>' + who(s) + '</div><div class="r"><h4>' + esc(r.title === 'Bill' && T.billTitle || r.title) + '</h4>' +
       '# ' + esc(data.number || 'INV-000001') + '<br>' + esc(data.date) + (data.due ? '<br>' + esc(t('due')) + ': ' + esc(data.due) : '') + '</div></div>' +
       '<div class="two"><div><b>' + esc(t('billTo')) + '</b><br>' + esc(b.name || t('cashCustomer')) + '<br>' + who(b) + '</div>' +
       (r.registered && C.STATES[data.pos] ? '<div class="r"><b>' + esc(t('pos')) + '</b><br>' + data.pos + ' – ' + C.STATES[data.pos] + '</div>' : '') + '</div>' +
