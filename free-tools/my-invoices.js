@@ -91,12 +91,24 @@
   function line(label, value, cls) { return '<div class="ln ' + (cls || '') + '"><span>' + esc(label) + '</span><b>' + value + '</b></div>'; }
   function act(name, label, cls) { return '<button type="button" class="' + (cls || 'btn2') + '" data-act="' + name + '">' + esc(label) + '</button>'; }
   function back() { return '<button type="button" class="link" data-act="back">‹ ' + esc(t('back')) + '</button>'; }
+  function reminderText(v) {
+    var s = v.inv.seller, d = v.inv.due;
+    var text = t(!d ? 'remOpen' : d < today() ? 'remWas' : 'remIs').replace('{c}', who(v)).replace('{a}', money(balance(v))).replace('{n}', v.number).replace('{s}', s.name).replace('{d}', d ? nice(d) : '');
+    var pay = [s.upi && t('payUpi').replace('{x}', s.upi), s.accNo && s.ifsc && t('payBank').replace('{a}', s.accNo).replace('{i}', s.ifsc)].filter(Boolean);
+    return text + '\n\n' + pay.concat(t('thanks')).join('\n');
+  }
+  function reminder(v) {
+    var btn = '<button type="button" class="btn wide" data-act="remind">' + esc(t('remind')) + ' <span class="probadge onbtn">PRO</span></button>';
+    if (!S.data.pro) return btn;
+    return btn + '<div class="card pad-c rem"><small>' + esc(t('remPreview')) + '</small><p>' + esc(reminderText(v)).replace(/\n/g, '<br>') + '</p><small>' + esc(t('remNote')) + '</small></div>';
+  }
   function detail(v) {
     var s = status(v), bal = balance(v), live = v.status === 'final';
     var h = back() + '<div class="title"><h1>' + esc(num(v)) + ' · ' + esc(who(v)) + '</h1>' + badge(v) + '</div>';
     h += '<div class="card pad-c">' + line(t('invAmount'), money(v.totals.grand)) + (v.credits.length ? line(t('credited'), money(credited(v))) : '') +
       (live ? line(t('received'), money(paid(v))) + line(bal < 0 ? t('refund') : t('balance') + (v.inv.due && bal > 0 ? ' · ' + t('due') + ' ' + nice(v.inv.due) : ''), money(Math.abs(bal)), bal > 0 ? 'owed' : '') : '') + '</div>';
     if (live && bal > 0) {
+      h += reminder(v);
       if (!S.data.pro) h += proCard(t('payPro'));
       else h += '<h2>' + esc(t('recordPay')) + '</h2><div class="pair"><label>' + esc(t('amount')) + '<input id="pAmt" inputmode="decimal" value="' + bal + '"></label><label>' + esc(t('payDate')) + '<input id="pDate" type="date" value="' + today() + '"></label></div>' +
         '<div class="chips">' + ['cash', 'upi', 'bank', 'card', 'other'].map(function (m) { return chip(t('m_' + m), S.method === m, 'data-method="' + m + '"'); }).join('') + '</div>' +
@@ -321,6 +333,11 @@
     if (a === 'credit') { S.screen = 'credit'; S.qty = {}; S.reason = ''; S.cnKey = uid(); render(); return top(); }
     if (a === 'pdf') return pdf(v);
     if (a === 'share') return share(v);
+    if (a === 'remind') {
+      if (!S.data.pro) { S.id = null; S.tab = 'account'; render(); return top(); }
+      var mob = String(v.inv.buyer.phone || '').replace(/\D/g, '').slice(-10);
+      return window.open('https://wa.me/' + (mob.length === 10 ? '91' + mob : '') + '?text=' + encodeURIComponent(reminderText(v)), '_blank', 'noopener');
+    }
     if (a === 'dup') return toEditor(v, false);
     if (a === 'edit') return toEditor(v, true);
     if (a === 'delete') { if (window.confirm(t('askDelete'))) change('ftDeleteDraft', { id: v.id }, function () { S.id = null; render(); }); return; }

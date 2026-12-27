@@ -68,3 +68,7 @@ button.ln.as:last-child{border:0}
   .c-num{grid-area:num;font-weight:400;color:#4A4670;font-size:12.5px}
   .c-date,.c-recd,.c-bal{display:none}
 }
+
+.probadge.onbtn{background:#fff;color:#5B25C9}
+.rem p{margin:8px 0;line-height:1.5;font-size:14px}
+.rem small{color:#6B6788}
