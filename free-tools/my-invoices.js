@@ -184,7 +184,7 @@
     var d = S.data;
     return '<div class="title"><h1>' + esc(t('account')) + '</h1></div><div class="card pad-c">' + line(t('mobileL'), esc(S.phone)) +
       line(t('plan'), d.pro ? 'Pro · ' + esc(t('till')) + ' ' + esc(nice(d.expiry.slice(0, 10))) : esc(t('free'))) + (d.pro ? '' : line(t('usedMonth'), d.used + ' / ' + d.limit)) + '</div>' +
-      (d.pro ? '' : proCard(t('svPro'))) + act('logout', t('logout'), 'btn2 wide');
+      (d.pro ? '' : proCard(t('svPro'))) + (window.HNInstall && window.HNInstall.can() ? act('install', t('appInstall'), 'btn wide') : '') + act('logout', t('logout'), 'btn2 wide');
   }
 
   function render() {
@@ -197,9 +197,14 @@
     document.body.classList.toggle('detail', !!v);
   }
 
+  var fromApp = /[?&]app=1\b/.test(location.search);
+  function startNew() { location.replace(location.pathname.replace(/my-invoices(\.html)?$/, 'invoice-generator') + '#create'); }
+  document.addEventListener('hn-install', function () { if (S.data && S.tab === 'account') render(); });
+
   // ── server ──────────────────────────────────────────────────────────────
   var cloud, auth, sdk, call, verifier, confirmation;
   function connect() {
+    if (fromApp && !navigator.onLine) return startNew();
     cloud = cloud || Promise.all([import(P.SDK + 'firebase-app.js'), import(P.SDK + 'firebase-auth.js'), import(P.SDK + 'firebase-functions.js'), import(P.SDK + 'firebase-app-check.js')]).then(function (m) {
       var app = m[0].initializeApp(P.CONFIG);
       m[3].initializeAppCheck(app, { provider: new m[3].ReCaptchaV3Provider(P.APPCHECK_KEY), isTokenAutoRefreshEnabled: true });
@@ -208,6 +213,7 @@
       call = function (name, data) { return m[2].httpsCallable(fns, name)(data).then(function (r) { return r.data; }); };
       sdk.onAuthStateChanged(auth, function (u) {
         if (u && u.phoneNumber) { S.phone = u.phoneNumber; $('login').hidden = true; load(); }
+        else if (fromApp) startNew(); // the installed app opens on a new bill until you sign in
         else { S.data = null; S.id = null; $('view').innerHTML = ''; $('login').hidden = false; }
       });
     }).catch(function () { cloud = null; fail(); });
@@ -323,6 +329,7 @@
       var c = v.credits[el.getAttribute('data-cnpdf')]; toast(t('making'));
       return P.pdf(null, { body: creditHtml(v, c) }).then(function (p) { p.save(fileName(c.number)); toast(t('downloaded')); }).catch(function () { toast(t('pdfFail')); });
     }
+    if (a === 'install') return window.HNInstall.open();
     if (a === 'logout') return sdk.signOut(auth);
     if (a === 'buy-monthly') return buy('monthly');
     if (a === 'buy-annual') return buy('annual');

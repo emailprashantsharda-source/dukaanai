@@ -301,7 +301,7 @@
         toast(t('saved') + ' ' + d.number);
         // The server numbers invoices; if it differs from the PDF already downloaded, keep the form open.
         if (state.downloaded && d.number !== state.pdfNumber) { state.downloaded = false; toast(t('saved') + ' ' + d.number + '. ' + t('spAgain')); showSaved(d.number, true); return; }
-        state.fresh = true; clearIfDone(); showSaved(d.number);
+        state.fresh = true; clearIfDone(); if (!showSaved(d.number) && window.HNInstall) window.HNInstall.auto();
       }).catch(function (e) { if (String(e.code).indexOf('resource-exhausted') >= 0) openPlans(); toast(why(e)); })
         .finally(function () { setSaving(false); });
     });
@@ -382,8 +382,8 @@
     else if (a === 'buy-annual') buy('annual');
     else if (a === 'send') sendOtp();
     else if (a === 'sp-save') promptSave();
-    else if (a === 'sp-close') hidePrompt();
-    else if (a === 'sv-next') { hidePrompt(); if (state.saved) download(); }
+    else if (a === 'sp-close') { var saved = $('savedPrompt') && !$('savedPrompt').hidden; hidePrompt(); if (saved && window.HNInstall) window.HNInstall.auto(); }
+    else if (a === 'sv-next') { hidePrompt(); if (state.saved) download(); if (window.HNInstall) window.HNInstall.auto(); }
     else if (a === 'verify') verifyOtp();
     else if (a === 'close') { $('login').hidden = true; $('plansModal').hidden = true; }
     else if (a === 'logout') firebase().then(function (f) { f.sdk.signOut(f.auth); view(); });

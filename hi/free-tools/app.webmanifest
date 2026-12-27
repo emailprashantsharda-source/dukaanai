@@ -1,0 +1,30 @@
+{
+  "name": "HisaabNow Invoice",
+  "short_name": "Invoice",
+  "description": "बिना साइन-अप के फ्री GST बिल बनाएं। CGST, SGST, IGST का हिसाब अपने आप, लाइव प्रीव्यू और PDF डाउनलोड। बिल सेव करने के लिए ही मोबाइल वेरिफ़ाई करें।",
+  "lang": "hi-IN",
+  "id": "/hi/free-tools/",
+  "scope": "/hi/free-tools/",
+  "start_url": "/hi/free-tools/my-invoices?app=1",
+  "display": "standalone",
+  "background_color": "#F8F7FD",
+  "theme_color": "#5B25C9",
+  "icons": [
+    {
+      "src": "/free-tools/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/free-tools/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/free-tools/app-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
