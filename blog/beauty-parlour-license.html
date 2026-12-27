@@ -215,6 +215,88 @@ article.post{padding-top:40px;padding-bottom:24px}
   .hn-salon-cta{padding:18px}
 }
 
+
+/* Full article redesign — preserve the complete editorial content */
+:root{--ink:#21113f;--purple:#5924c7;--purple-dark:#321064;--lav:#f4edff;--gold:#ffc928;--gold-soft:#fff5d9;--green:#16853a}
+body{background:#fff;color:#21113f;font-size:16px;line-height:1.68}
+.nav{background:rgba(255,255,255,.94);border-bottom:1px solid #eee7f7}
+.nav-inner{padding:12px 0}.brand{font-size:21px;color:#160d2d}.brand-logo{background:linear-gradient(145deg,#ffc928,#f2a900)}
+.nav-cta{background:var(--gold);border:0;color:#1b1230;padding:11px 20px}
+.breadcrumb{background:#fff;border-bottom:1px solid #f0ebf6;color:#716783}
+.license-hero{background:radial-gradient(circle at 74% 20%,#eadcff 0,transparent 34%),linear-gradient(115deg,#f8f3ff 0%,#fff9e9 100%);border-bottom:1px solid #eee5fb}
+.license-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,.75fr);gap:42px;align-items:center;padding-top:42px;padding-bottom:42px}
+.hero-kicker{display:inline-flex;padding:6px 13px;border-radius:999px;background:#e9ddff;color:#4c1ba7;font-size:12px;font-weight:800;letter-spacing:.05em}
+.license-hero h1{font-size:clamp(32px,4vw,48px);line-height:1.09;letter-spacing:-.045em;margin:17px 0 14px;max-width:720px;color:#1b1034}
+.hero-summary{font-size:18px;line-height:1.5;color:#554a68;max-width:640px}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:#665b78;font-weight:600}
+.hero-trial-card{background:#fff;border:1px solid #e7d8ff;border-radius:22px;padding:25px;box-shadow:0 14px 36px rgba(66,29,123,.12)}
+.trial-eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;color:#6026c8}
+.hero-trial-card h2{font-size:25px;line-height:1.18;margin:7px 0 9px;color:#251144}
+.hero-trial-card p{font-size:14px;color:#655b70;line-height:1.5;margin:0 0 12px}
+.hero-trial-card ul{list-style:none;margin:0 0 17px;padding:0;display:grid;gap:5px;font-size:13.5px;font-weight:650;color:#35244c}
+.hero-trial-card li::first-letter{color:var(--green)}
+.hero-trial-btn,.sidebar-trial-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:#21113f!important;border-radius:999px;padding:13px 17px;text-decoration:none!important;font-weight:800;font-size:15px}
+.hero-trial-card small,.sidebar-product small{display:block;text-align:center;margin-top:9px;color:#7a7184;font-size:11.5px}
+.article-layout{display:grid;grid-template-columns:minmax(0,760px) minmax(240px,300px);gap:42px;align-items:start;padding-top:34px}
+.post{max-width:none;width:100%;padding:0 0 28px}
+.article-intro{padding:0 0 5px}
+.post .byline{font-size:13px;color:#7b718b;margin-bottom:13px}
+.post .lead{font-size:18px;line-height:1.65;color:#4e465d;margin-bottom:17px}
+.post .callout{background:var(--gold-soft);border:1px solid #f4df9b;border-radius:14px;padding:17px 19px;margin:0 0 25px;color:#30233f}
+.post h2{color:#24113f;font-size:26px;margin:34px 0 12px;scroll-margin-top:90px}
+.post h3{color:#32145f}
+.post table{font-size:14px;border-radius:12px;overflow:hidden}
+.post th{background:#eee4ff;color:#35145f}
+.post td,.post th{border-color:#e5dcef;padding:10px 11px}
+.post tr:nth-child(even) td{background:#fcfaff}
+.post li{padding-left:2px}
+.post a{color:#5420b7;text-decoration-color:#d3baff}
+.article-sidebar{position:sticky;top:86px;display:grid;gap:15px;padding-bottom:30px}
+.sidebar-card{background:#fff;border:1px solid #e9e1f2;border-radius:16px;padding:18px;box-shadow:0 5px 18px rgba(40,20,75,.04)}
+.sidebar-product{background:linear-gradient(145deg,#f5edff,#fff 75%);border-color:#e2d1ff}
+.sidebar-label{font-size:10px;letter-spacing:.09em;font-weight:800;color:#642ac1}
+.sidebar-product h2{font-size:22px;line-height:1.2;margin:7px 0;color:#24113f}
+.sidebar-product p,.sidebar-prompt p{font-size:13px;color:#61576e;line-height:1.5;margin:0 0 12px}
+.sidebar-feature-list{display:grid;gap:8px;font-size:12px;font-weight:650;margin:14px 0;color:#332349}
+.sidebar-feature-list span::first-letter{color:#16853a}
+.sidebar-trial-btn{font-size:13px;padding:11px}
+.article-toc h3{font-size:15px;margin:0 0 9px;color:#291449}
+.article-toc a{display:block;text-decoration:none;color:#5b5269;font-size:12.5px;padding:5px 0;border-bottom:1px solid #f1edf5}
+.article-toc a:last-child{border:0}
+.sidebar-prompt{background:#fff9e8;border-color:#f4e3ae}
+.sidebar-prompt strong{font-size:14px}.sidebar-prompt a{font-size:12px;font-weight:800;color:#5522b5;text-decoration:none}
+.hn-magnet{background:#f6f0ff;border:1px solid #e3d4ff;border-radius:16px}
+.hn-magnet .hn-badge{background:#e8dcff;color:#5420aa}
+.hn-magnet h3{color:#281344}
+.hn-magnet .hn-form button{background:var(--purple);color:#fff}
+.hn-inline-cta{background:#fff7df;border-left-color:#ffc928}
+.hn-inline-cta .hn-btn-fill{background:#5420b7;border-color:#5420b7}
+.hn-inline-cta .hn-btn-line{border-color:#5420b7;color:#5420b7}
+.hn-salon-cta{background:linear-gradient(135deg,#f4edff,#fff9e8);border-color:#e5d6ff;padding:26px}
+.hn-salon-cta h2{color:#25113f}
+.hn-salon-cta .hn-form button{background:#ffc928;color:#21113f}
+.faq{scroll-margin-top:90px}.faq details{border-color:#e8e0f0}.faq summary{color:#271440}
+.sources{color:#5f566d}.sources h2{color:#281344}
+.hn-mobile-actions{display:none}
+@media(max-width:900px){.article-layout{grid-template-columns:minmax(0,1fr);gap:0}.article-sidebar{display:none}.license-hero-grid{gap:24px}.post{max-width:760px;margin:auto}}
+@media(max-width:650px){
+ .license-hero-grid{grid-template-columns:1fr;padding-top:25px;padding-bottom:24px;gap:18px}
+ .license-hero h1{font-size:34px;margin:13px 0 10px}
+ .hero-summary{font-size:16px}
+ .hero-meta{gap:9px 14px;margin-top:15px;font-size:11.5px}
+ .hero-trial-card{padding:18px;border-radius:17px}
+ .hero-trial-card h2{font-size:21px}
+ .article-layout{padding-top:22px}
+ .post .lead{font-size:16px}
+ .post h2{font-size:23px;margin-top:30px}
+ .post table{font-size:12px;min-width:580px}
+ .post th,.post td{padding:8px}
+ .hn-mobile-actions{position:fixed;z-index:9998;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px 9px 14px;background:#24113f;border:1px solid rgba(255,255,255,.12);border-radius:15px;box-shadow:0 8px 28px rgba(25,10,50,.25)}
+ .hn-mobile-actions span{font-size:11px;color:#fff;line-height:1.25;font-weight:650;max-width:120px}
+ .hn-mobile-actions a{display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;border-radius:999px;background:#ffc928;color:#21113f;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+ body{padding-bottom:78px}
+}
+
 </style>
 <script src="/hn-analytics.js" defer></script>
 <script src="/hn-chat.js" defer></script>
@@ -262,13 +344,33 @@ article.post{padding-top:40px;padding-bottom:24px}
   <div class="narrow"><a href="/">Home</a><span class="sep">›</span><a href="/blog/">Blog</a><span class="sep">›</span><span>Beauty Parlour License</span></div>
 </nav>
 <main>
-<article class="post narrow">
-  <h1>Beauty Parlour License in India: What You Need Before You Open</h1>
+<section class="license-hero">
+  <div class="wrap license-hero-grid">
+    <div class="license-hero-copy">
+      <div class="hero-kicker">✦ SALON BUSINESS GUIDE</div>
+      <h1>Beauty Parlour License in India: What You Need Before You Open</h1>
+      <p class="hero-summary">A practical guide to the licences, registrations, documents, fees and application steps for opening a beauty parlour or salon in India.</p>
+      <div class="hero-meta"><span>✍ HisaabNow Team</span><span>◷ 6 min read</span><span>Updated 12 Nov 2026</span></div>
+    </div>
+    <aside class="hero-trial-card">
+      <span class="trial-eyebrow">OPENING A SALON?</span>
+      <h2>Get your salon operations ready from day one.</h2>
+      <p>Manage billing, appointments, staff, inventory and business performance with HisaabNow Salon.</p>
+      <ul><li>✓ Salon billing &amp; GST invoices</li><li>✓ Appointments &amp; customer records</li><li>✓ Staff attendance &amp; commissions</li><li>✓ Inventory &amp; profit reports</li></ul>
+      <a class="hero-trial-btn" href="/salon-billing-software#try" data-hn-cta="license_hero_trial">Start Free Salon Trial <span>→</span></a>
+      <small>7-day free trial · No card needed</small>
+    </aside>
+  </div>
+</section>
+<div class="wrap article-layout">
+<article class="post">
+  <div class="article-intro">
   <div class="byline">By HisaabNow Team · <time datetime="2026-11-12">12 November 2026</time> · 6 min read</div>
   <p class="lead">There is no single "beauty parlour license" in India. A parlour usually needs a trade licence from the local municipality, a Shops and Establishments registration from the state, and GST registration once turnover crosses the limit. Which ones apply to you depends on your state and city.</p>
-<div class="callout"><p><strong>Quick answer:</strong> start with the local municipal office for the trade licence and the state labour portal for Shops and Establishments registration. Add GST registration if yearly turnover goes above ₹20 lakh (₹10 lakh in special category states). Fire safety clearance, a labour licence and other items depend on your premises size, staff count and state. Updated 12 November 2026.</p></div>
+  <div class="callout"><p><strong>Quick answer:</strong> start with the local municipal office for the trade licence and the state labour portal for Shops and Establishments registration. Add GST registration if yearly turnover goes above ₹20 lakh (₹10 lakh in special category states). Fire safety clearance, a labour licence and other items depend on your premises size, staff count and state. Updated 12 November 2026.</p></div>
+  </div>
 
-<h2>Licences and registrations a beauty parlour may need</h2>
+<h2 id="licences">Licences and registrations a beauty parlour may need</h2>
 <div style="overflow-x:auto"><table>
 <thead><tr><th>What</th><th>Who issues it</th><th>When you need it</th></tr></thead>
 <tbody>
@@ -298,7 +400,7 @@ article.post{padding-top:40px;padding-bottom:24px}
     <p class="hn-fine">We will also message you on WhatsApp with tips. No spam. Privacy: <a href="/legal/privacy.html">Privacy</a></p>
   </aside>
 <!-- HN_BLOG_CTA_END -->
-<h2>Documents you will usually need</h2>
+<h2 id="documents">Documents you will usually need</h2>
 <ul>
 <li>Your <strong>Aadhaar and PAN</strong> as identity proof.</li>
 <li><strong>Proof of the premises:</strong> a rent agreement or ownership deed, with a no-objection letter from the landlord if you rent.</li>
@@ -307,7 +409,7 @@ article.post{padding-top:40px;padding-bottom:24px}
 <li>A <strong>health or sanitation certificate</strong> and <strong>fire clearance,</strong> where your city asks for them.</li>
 </ul>
 
-<h2>How to apply: the usual steps</h2>
+<h2 id="application">How to apply: the usual steps</h2>
 <ol>
 <li><strong>Find your portal.</strong> Ask the municipal office or search your state's labour department site. The trade licence usually comes from the municipality, and the Shops and Establishments certificate from the state.</li>
 <li><strong>Upload the documents</strong> in the size and format the portal asks for.</li>
@@ -317,7 +419,7 @@ article.post{padding-top:40px;padding-bottom:24px}
 </ol>
 <p>Fees and timelines vary widely. One guide puts trade licence fees at ₹500 to ₹5,000, usually lower in smaller cities, with approval taking from about a week to a month. Treat that as a rough guide and ask your municipality for the actual fee. Each branch needs its own licence.</p>
 
-<h2>GST: do you need to register?</h2>
+<h2 id="gst">GST: do you need to register?</h2>
 <p>A service provider must register for GST when yearly turnover goes above ₹20 lakh (₹10 lakh in special category states). Salon and beauty services are taxed at 5% without input tax credit from 22 September 2025. If you are registered, put your GSTIN and the tax split on every bill: see our <a href="/tools/salon-bill-format">salon bill format</a> with a free Excel template. If you are not registered, you cannot charge GST, so issue a plain bill.</p>
 
 <aside class="hn-inline-cta" data-hn-block="inline">
@@ -325,7 +427,7 @@ article.post{padding-top:40px;padding-bottom:24px}
     <p>Track service-wise profit, stylist commission and repeat customers from the first bill with HisaabNow.</p>
     <div class="hn-row"><a class="hn-btn hn-btn-fill" href="/salon-billing-software#try" data-hn-cta="inline_salon_demo">Explore salon billing</a><a class="hn-btn hn-btn-line" href="#" data-hn-chat="demo" data-hn-cta="salon_chatbot_expert">Talk to a Salon Expert</a></div>
   </aside>
-<h2>Mistakes to avoid</h2>
+<h2 id="mistakes">Mistakes to avoid</h2>
 <ul>
 <li><strong>Signing the rent agreement before checking the rules.</strong> Some licences need premises of a certain type or size.</li>
 <li><strong>Relying on an agent's word.</strong> Ask for the fee receipt and the certificate in your own name.</li>
@@ -333,10 +435,10 @@ article.post{padding-top:40px;padding-bottom:24px}
 <li><strong>Mixing up GST and the licences.</strong> GST registration does not replace a trade licence.</li>
 </ul>
 
-<h2>What next</h2>
+<h2 id="next">What next</h2>
 <p>Once the paperwork is in place, plan your money: our <a href="/blog/beauty-parlour-business-plan">beauty parlour business plan</a> has start-up costs and a break-even example, and the <a href="/blog/salon-price-list">salon price list guide</a> shows how to price each service. When you start billing, <a href="/salon-billing-software">HisaabNow's salon billing software</a> handles GST bills, stylist commission and the profit on each service.</p>
 
-  <section class="faq">
+  <section class="faq" id="faqs">
     <h2>Frequently asked questions</h2>
     <details><summary>Which license is needed to open a beauty parlour in India?</summary><p>Usually a trade licence from the local municipality and a Shops and Establishments registration from the state. GST registration is needed once turnover crosses the limit. Other items depend on your city and premises.</p></details>
     <details><summary>Is GST registration compulsory for a beauty parlour?</summary><p>Only when yearly turnover goes above ₹20 lakh (₹10 lakh in special category states). Below that, registration is optional.</p></details>
@@ -374,11 +476,27 @@ article.post{padding-top:40px;padding-bottom:24px}
     <p class="hn-trust"><strong>✓</strong> Share your number and our team will help you get started.</p>
   </aside>
 </article>
+<aside class="article-sidebar">
+  <div class="sidebar-card sidebar-product">
+    <span class="sidebar-label">AFTER THE PAPERWORK</span>
+    <h2>Run your salon with HisaabNow</h2>
+    <p>Move from opening checklist to day-to-day salon management in one place.</p>
+    <div class="sidebar-feature-list"><span>✓ Professional bills &amp; GST invoices</span><span>✓ Appointments &amp; customer history</span><span>✓ Staff &amp; commission tracking</span><span>✓ Inventory &amp; profit reports</span></div>
+    <a href="/salon-billing-software#try" data-hn-cta="license_sidebar_trial" class="sidebar-trial-btn">Try Salon Free →</a>
+    <small>7-day free trial · No card needed</small>
+  </div>
+  <nav class="sidebar-card article-toc" aria-label="On this page">
+    <h3>On this page</h3>
+    <a href="#licences">Licences &amp; registrations</a><a href="#documents">Documents required</a><a href="#application">How to apply</a><a href="#gst">GST for beauty parlours</a><a href="#mistakes">Mistakes to avoid</a><a href="#next">What next</a><a href="#faqs">FAQs</a>
+  </nav>
+  <div class="sidebar-card sidebar-prompt"><strong>Ready to manage your salon?</strong><p>See how HisaabNow helps with billing, staff and daily operations.</p><a href="/salon-billing-software#try" data-hn-cta="license_sidebar_demo">Explore HisaabNow Salon →</a></div>
+</aside>
+</div>
 </main>
 <div class="hn-sticky" id="hn-sticky" data-hn-block="sticky" role="region" aria-label="Free template"><span>Free beauty parlour plan and break-even sheet (Excel)</span><a href="#free-template">Get it</a><button type="button" aria-label="Close">×</button></div>
-<div class="hn-mobile-actions" role="region" aria-label="Salon demo actions">
-  <a href="#" data-hn-chat="demo" data-hn-cta="mobile_chatbot_expert">Talk to a Salon Expert</a>
-  <a href="#salon-demo" data-hn-cta="mobile_salon_demo">Get Free Demo</a>
+<div class="hn-mobile-actions" role="region" aria-label="Start a free HisaabNow Salon trial">
+  <span>Ready to run your salon smarter?</span>
+  <a href="/salon-billing-software#try" data-hn-cta="mobile_license_trial">Start Free Salon Trial →</a>
 </div>
 <footer class="footer">
   <div class="wrap footer-inner">
