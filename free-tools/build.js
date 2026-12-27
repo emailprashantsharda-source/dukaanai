@@ -102,7 +102,7 @@ function page(l, o = {}) {
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/free-tools/gst.css?v=5">
+<link rel="stylesheet" href="/free-tools/gst.css?v=6">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/hn-analytics.js" defer></script>
 </head>
@@ -203,7 +203,8 @@ function page(l, o = {}) {
 
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
-<script src="/free-tools/gst-app.js?v=5"></script>
+${o.slug ? `<div class="saveprompt" id="savePrompt" role="dialog" aria-label="${t('spTitle')}" hidden><div class="sp-top"><span>${t('spDone')}</span><button type="button" class="sp-x" data-act="sp-close" aria-label="${t('spLater')}">×</button></div><h3>${t('spTitle')}</h3><p>${t('spSub')}</p><label class="sp-num"><b>+91</b><input id="spMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="${t('spMobile')}"></label><div id="spErr"></div><button type="button" class="sp-go" data-act="sp-save">${t('spSave')}</button><button type="button" class="sp-later" data-act="sp-close">${t('spLater')}</button></div>` : ''}
+<script src="/free-tools/gst-app.js?v=6"></script>
 </body>
 </html>
 `;
