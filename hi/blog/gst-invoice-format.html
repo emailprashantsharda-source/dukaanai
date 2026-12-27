@@ -366,7 +366,7 @@ article.post{padding-top:40px;padding-bottom:24px}
 <p class="hn-err" role="alert">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
 <p class="hn-ok" role="status">धन्यवाद! हमारी टीम इसी नंबर पर आपसे संपर्क करेगी।</p>
 <p class="hnb-fine"><a href="/legal/privacy.html">प्राइवेसी</a></p></div></details>
-<script>(function(a){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(/Android/.test(u)){a.href='https://play.google.com/store/apps/details?id=com.hisaabnow.app';a.textContent='⬇ Google Play से डाउनलोड करें'}else a.textContent='⬇ '+(ios?'iPhone पर इंस्टॉल करें':'कंप्यूटर के लिए डाउनलोड करें')})(document.querySelector('.hnb-dl'))</script>
+<script>(function(a){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(/Android/.test(u)){a.href='https://play.google.com/store/apps/details?id=com.hisaabnow.app';a.textContent='⬇ Google Play से डाउनलोड करें'}else if(ios)a.textContent='⬇ iPhone पर इंस्टॉल करें';else a.remove()})(document.querySelector('.hnb-dl'))</script>
 </section>
 <!--/hnb-->
 </main>

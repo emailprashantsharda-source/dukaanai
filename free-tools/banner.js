@@ -10,7 +10,7 @@ const T = {
     head: 'Are you a small business running your own shop?',
     sub: 'Bill faster, track stock and see your real profit with the HisaabNow App. In English or Hindi.',
     shops: ['Grocery / Kirana', 'Restaurant', 'Café', 'Sweet shop', 'Salon'],
-    trial: 'Start 7-day free trial', dl: 'Download App Now', dlA: 'Download from Google Play', dlI: 'Install on iPhone', dlD: 'Download for Computer', wa: 'Chat with us on WhatsApp', waText: 'Hi, I run a shop and want to know about HisaabNow.',
+    trial: 'Start 7-day free trial', dl: 'Download App Now', dlA: 'Download from Google Play', dlI: 'Install on iPhone', wa: 'Chat with us on WhatsApp', waText: 'Hi, I run a shop and want to know about HisaabNow.',
     call: 'Request a callback', phone: 'Your mobile number', send: 'Call me',
     bad: 'Please enter a valid 10-digit mobile number.', ok: 'Thanks! Our team will contact you on this number.', privacy: 'Privacy',
   },
@@ -18,7 +18,7 @@ const T = {
     head: 'क्या आप अपनी दुकान चलाने वाले छोटे कारोबारी हैं?',
     sub: 'HisaabNow ऐप से जल्दी बिल बनाएं, स्टॉक संभालें और असली मुनाफ़ा देखें। हिंदी या अंग्रेज़ी में।',
     shops: ['किराना / ग्रोसरी', 'रेस्टोरेंट', 'कैफ़े', 'मिठाई की दुकान', 'सैलून'],
-    trial: '7 दिन का फ्री ट्रायल शुरू करें', dl: 'ऐप डाउनलोड करें', dlA: 'Google Play से डाउनलोड करें', dlI: 'iPhone पर इंस्टॉल करें', dlD: 'कंप्यूटर के लिए डाउनलोड करें', wa: 'WhatsApp पर बात करें', waText: 'नमस्ते, मेरी दुकान है और मुझे HisaabNow के बारे में जानना है।',
+    trial: '7 दिन का फ्री ट्रायल शुरू करें', dl: 'ऐप डाउनलोड करें', dlA: 'Google Play से डाउनलोड करें', dlI: 'iPhone पर इंस्टॉल करें', wa: 'WhatsApp पर बात करें', waText: 'नमस्ते, मेरी दुकान है और मुझे HisaabNow के बारे में जानना है।',
     call: 'कॉल-बैक चाहिए?', phone: 'आपका मोबाइल नंबर', send: 'कॉल करें',
     bad: 'कृपया सही 10 अंकों का मोबाइल नंबर डालें।', ok: 'धन्यवाद! हमारी टीम इसी नंबर पर आपसे संपर्क करेगी।', privacy: 'प्राइवेसी',
   },
@@ -50,7 +50,7 @@ function banner(lang, slug) {
 <p class="hn-err" role="alert">${t.bad}</p>
 <p class="hn-ok" role="status">${t.ok}</p>
 <p class="hnb-fine"><a href="/legal/privacy.html">${t.privacy}</a></p></div></details>
-<script>(function(a){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(/Android/.test(u)){a.href='${PLAY}';a.textContent='⬇ ${t.dlA}'}else a.textContent='⬇ '+(ios?'${t.dlI}':'${t.dlD}')})(document.querySelector('.hnb-dl'))</script>
+<script>(function(a){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(/Android/.test(u)){a.href='${PLAY}';a.textContent='⬇ ${t.dlA}'}else if(ios)a.textContent='⬇ ${t.dlI}';else a.remove()})(document.querySelector('.hnb-dl'))</script>
 </section>`;
 }
 
