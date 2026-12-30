@@ -202,6 +202,17 @@
       if (window.gtag) window.gtag('event', 'inv_pdf_' + (src || 'other'));
     }).catch(function () {});
   }
+  // Use of the installed app, for Admin > GST Invoice > App users: by mobile number once verified,
+  // otherwise only counted, once a day per phone.
+  function appOpen() {
+    if (!(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)) return;
+    firebase().then(function (f) {
+      if (state.user) return f.call('ftAppOpen');
+      var day = today();
+      if (store('hn_inv_anon_day') === day || !window.gtag) return;
+      store('hn_inv_anon_day', day); window.gtag('event', 'inv_app_anon');
+    }).catch(function () {});
+  }
   // After a download, offer to save it: only when logged out, once per visit, never blocking the PDF.
   function offerSave() {
     var box = $('savePrompt'); if (!box) return;
@@ -294,7 +305,7 @@
       state.user = res.user; $('login').hidden = true;
       // Counted once per mobile number, with the page that brought the person here.
       var src = ''; try { src = JSON.parse(localStorage.getItem('hn_inv_src')).k; } catch (e) {}
-      firebase().then(function (f) { return f.call('ftSignup', { source: src }); }).catch(function () {});
+      firebase().then(function (f) { return f.call('ftSignup', { source: src }); }).then(appOpen).catch(function () {});
       return firebase().then(function (f) { paintPlan(); return refresh(f).catch(function () {}).then(function () { if (afterLogin) return afterLogin(f); }); });
     }).catch(function () { $('otpErr').textContent = t('badOtp'); }).finally(function () { $('verifyOtp').disabled = false; });
   }
@@ -402,6 +413,7 @@
   });
 
   fill(); preview(); paintPlan();
+  appOpen();
   if (window.innerWidth <= 860) document.querySelectorAll('.form details').forEach(function (d, i) { d.open = i < 3; });
   var payu = new URLSearchParams(location.search).get('payu');
   if (location.hash === '#create' || payu || handoff) openApp(!!handoff);

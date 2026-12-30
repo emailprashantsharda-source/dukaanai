@@ -212,7 +212,11 @@
       var fns = m[2].getFunctions(app, 'us-central1');
       call = function (name, data) { return m[2].httpsCallable(fns, name)(data).then(function (r) { return r.data; }); };
       sdk.onAuthStateChanged(auth, function (u) {
-        if (u && u.phoneNumber) { S.phone = u.phoneNumber; $('login').hidden = true; load(); }
+        if (u && u.phoneNumber) {
+          S.phone = u.phoneNumber; $('login').hidden = true; load();
+          // Use of the installed app, for Admin > GST Invoice > App users.
+          if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) call('ftAppOpen').catch(function () {});
+        }
         else if (fromApp) startNew(); // the installed app opens on a new bill until you sign in
         else { S.data = null; S.id = null; $('view').innerHTML = ''; $('login').hidden = false; }
       });
