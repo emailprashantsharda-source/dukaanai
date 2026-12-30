@@ -232,7 +232,7 @@ ${APP(l)}
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
 <script src="/free-tools/gst-paper.js?v=2"></script>
-<script src="/free-tools/pwa.js?v=3"></script>
+<script src="/free-tools/pwa.js?v=4"></script>
 <script src="/free-tools/gst-app.js?v=14"></script>
 </body>
 </html>
@@ -305,7 +305,7 @@ ${APP(l)}
 <script>window.HN_T=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>
 <script src="/free-tools/gst-core.js"></script>
 <script src="/free-tools/gst-paper.js?v=2"></script>
-<script src="/free-tools/pwa.js?v=3"></script>
+<script src="/free-tools/pwa.js?v=4"></script>
 <script src="/free-tools/my-invoices.js?v=6"></script>
 </body>
 </html>
@@ -316,13 +316,13 @@ const root = path.join(__dirname, '..');
 // ── installable app: one manifest and service worker per language folder ──
 const APP = (l) => `<link rel="manifest" href="${l ? '/hi' : ''}/free-tools/app.webmanifest">
 <meta name="theme-color" content="#5B25C9">
-<meta name="apple-mobile-web-app-title" content="Invoice">
+<meta name="apple-mobile-web-app-title" content="HisaabNow Bill">
 <link rel="apple-touch-icon" href="/free-tools/app-icon-180.png">`;
 for (const [l, dir] of [[0, 'free-tools'], [1, 'hi/free-tools']]) {
   const base = `/${dir}/`;
   fs.mkdirSync(path.join(root, dir), { recursive: true });
   fs.writeFileSync(path.join(root, dir, 'app.webmanifest'), JSON.stringify({
-    name: 'HisaabNow Invoice', short_name: 'Invoice', description: S.desc[l], lang: l ? 'hi-IN' : 'en-IN',
+    name: 'HisaabNow Bill', short_name: 'HisaabNow Bill', description: S.desc[l], lang: l ? 'hi-IN' : 'en-IN',
     id: base, scope: base, start_url: base + 'my-invoices?app=1', display: 'standalone', background_color: '#F8F7FD', theme_color: '#5B25C9',
     icons: [{ src: '/free-tools/app-icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/free-tools/app-icon-512.png', sizes: '512x512', type: 'image/png' },
       { src: '/free-tools/app-icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],

@@ -1,6 +1,6 @@
 {
-  "name": "HisaabNow Invoice",
-  "short_name": "Invoice",
+  "name": "HisaabNow Bill",
+  "short_name": "HisaabNow Bill",
   "description": "Create a GST invoice free, without signup. CGST, SGST and IGST calculated for you, live preview and PDF download. Verify your mobile only to save invoices.",
   "lang": "en-IN",
   "id": "/free-tools/",
