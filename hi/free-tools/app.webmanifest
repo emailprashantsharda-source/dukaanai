@@ -1,6 +1,6 @@
 {
-  "name": "HisaabNow Invoice",
-  "short_name": "Invoice",
+  "name": "HisaabNow Bill",
+  "short_name": "HisaabNow Bill",
   "description": "बिना साइन-अप के फ्री GST बिल बनाएं। CGST, SGST, IGST का हिसाब अपने आप, लाइव प्रीव्यू और PDF डाउनलोड। बिल सेव करने के लिए ही मोबाइल वेरिफ़ाई करें।",
   "lang": "hi-IN",
   "id": "/hi/free-tools/",

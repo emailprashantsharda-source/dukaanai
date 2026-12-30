@@ -82,7 +82,12 @@
     try { localStorage.setItem('hn_inv_src', JSON.stringify({ k: invPage + (lang === 'hi' ? '_hi' : '_en'), t: Date.now() })); } catch (e) {}
   }
   document.addEventListener('click', function (e) {
-    if (invPage && e.target.closest && e.target.closest('[data-install], a[href*="install=1"]')) track('inv_tap', {});
+    var hit = e.target.closest && e.target.closest('[data-install], a[href*="install=1"]');
+    // Other blog posts carry the app banner too: their installs and sign-ups count as "other", not as the generator page.
+    if (hit && !invPage && /^\/(hi\/)?blog\//.test(path) && !invSource()) {
+      try { localStorage.setItem('hn_inv_src', JSON.stringify({ k: 'other', t: Date.now() })); } catch (e2) {}
+    }
+    if (invPage && hit) track('inv_tap', {});
   }, true);
   window.addEventListener('appinstalled', function () { track('inv_install_' + (invSource() || 'other'), {}); });
   // iPhones don't report an install, so count the first time the app is opened from the Home Screen.
