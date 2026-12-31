@@ -7,6 +7,17 @@
   var installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+  // Counted once per phone: the first time the installed app is opened, with the page that brought them.
+  function firstOpen() {
+    try {
+      if (localStorage.getItem('hn_inv_opened') || !window.gtag) return;
+      var src = ''; try { src = JSON.parse(localStorage.getItem('hn_inv_src')).k; } catch (e) {}
+      window.gtag('event', 'inv_open_' + (/^(blog|gen|free)_(en|hi)$/.test(src) ? src : 'other'));
+      localStorage.setItem('hn_inv_opened', '1');
+    } catch (e) {}
+  }
+  // gtag comes from a deferred script, so wait for the page to finish loading.
+  if (installed) { if (document.readyState === 'complete') firstOpen(); else window.addEventListener('load', firstOpen); }
   function changed() { document.dispatchEvent(new Event('hn-install')); }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; changed(); });
   window.addEventListener('appinstalled', function () { prompt = null; installed = true; close(); changed(); if (/android/i.test(navigator.userAgent)) found(); });
