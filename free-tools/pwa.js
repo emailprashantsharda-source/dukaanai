@@ -12,8 +12,10 @@
     try {
       if (localStorage.getItem('hn_inv_opened') || !window.gtag) return;
       var src = ''; try { src = JSON.parse(localStorage.getItem('hn_inv_src')).k; } catch (e) {}
-      window.gtag('event', 'inv_open_' + (/^(blog|gen|free)_(en|hi)$/.test(src) ? src : 'other'));
-      localStorage.setItem('hn_inv_opened', '1');
+      // Marked as counted only once Analytics has taken the event, so a lost one is sent again on the next page.
+      window.gtag('event', 'inv_open_' + (/^(blog|gen|free)_(en|hi)$/.test(src) ? src : 'other'), {
+        event_callback: function () { try { localStorage.setItem('hn_inv_opened', '1'); } catch (e) {} },
+      });
     } catch (e) {}
   }
   // gtag comes from a deferred script, so wait for the page to finish loading.
